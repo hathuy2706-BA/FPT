@@ -72,12 +72,13 @@ Sheet `Report` là trái tim của đợt UAT, phục vụ ghi nhận kết qu�
 #### A. Dashboard Thống Kê Tiến Độ Vòng Test (Dòng 3 - 5)
 Bảng tổng hợp động sử dụng công thức tự động:
 - Cột: `NO.` | `ROUND` | `TOTAL` | `PASSED` | `FAILED` | `PENDING` | `N/A`
-- **Công thức tính dòng ROUND 1 (Row 4)**:
-  - `TOTAL`: `=SUM($E4:$H4)`
-  - `PASSED`: `=COUNTIF($J$10:$J$50,"PASSED")`
-  - `FAILED`: `=COUNTIF($J$10:$J$50,"FAILED")`
-  - `PENDING`: `=COUNTIF($J$10:$J$50,"PENDING")`
-  - `N/A`: `=COUNTIF($J$10:$J$50,"N/A")`
+- **Công thức tính dòng ROUND 1 (Row 4)** *(lọc trừ dòng ví dụ mẫu `VD`, không phân biệt hoa/thường)*:
+  - `TOTAL`: `=COUNTIFS($C$10:$C$<end>,"<>",$B$10:$B$<end>,"<>VD")` — Đếm **tổng số lượng test case thực tế** có trong bảng (hiển thị đúng tổng SL test case ngay cả khi chưa bắt đầu execute/chưa chọn `STATUS`).
+  - `PASSED`: `=COUNTIFS($<STATUS_COL>$10:$<STATUS_COL>$<end>,"PASSED",$B$10:$B$<end>,"<>VD")` — Tổng SL test case có trạng thái `"Passed"` / `"PASSED"`.
+  - `FAILED`: `=COUNTIFS($<STATUS_COL>$10:$<STATUS_COL>$<end>,"FAILED",$B$10:$B$<end>,"<>VD")` — Tổng SL test case có trạng thái `"Failed"` / `"FAILED"`.
+  - `PENDING`: `=COUNTIFS($<STATUS_COL>$10:$<STATUS_COL>$<end>,"PENDING",$B$10:$B$<end>,"<>VD")` — Tổng SL test case có trạng thái `"Pending"` / `"PENDING"`.
+  - `N/A`: `=COUNTIFS($<STATUS_COL>$10:$<STATUS_COL>$<end>,"N/A",$B$10:$B$<end>,"<>VD")` — Tổng SL test case có trạng thái `"N/A"`.
+  - *(Lưu ý: Trong template gốc không có cột `LOẠI CASE`, `<STATUS_COL>` là cột `J` và `<end>` mặc định là `50`; nếu bổ sung cột `LOẠI CASE / THAM CHIẾU` ở cột `D`, `<STATUS_COL>` là cột `K`.)*
 - **Công thức dòng TOTAL (Row 5)**:
   - `=SUM(D4)`, `=SUM(E4)`, `=SUM(F4)`, `=SUM(G4)`, `=SUM(H4)`
 
@@ -389,7 +390,7 @@ python3 .agent/skills/skill-qc/scripts/generate_uat_template.py docs/UAT_FPT_VN_
 Script sẽ tự động:
 1. Tạo đầy đủ 4 sheet (`Cover`, `Summary`, `Report`, `Guideline`).
 2. Định dạng font `Times New Roman` và phối màu chuẩn 3 màu FPT (Xanh dương, Cam, Xanh lá).
-3. Thiết lập sẵn công thức thống kê tự động `=SUM(...)` và `=COUNTIF(...)`.
+3. Thiết lập sẵn công thức thống kê tự động `=COUNTIFS(...)` (`TOTAL` = Tổng SL test case, `PASSED`, `FAILED`, `PENDING`, `N/A` không tính dòng `VD`) và `=SUM(...)`.
 4. Cài đặt sẵn Dropdown Data Validation cho cột `STATUS` và `ACTION`.
 5. Thiết lập Conditional Formatting tự động highlight màu khi người dùng chọn kết quả test.
 

@@ -253,20 +253,20 @@ def build_report_sheet(wb):
     ws.cell(4, 3).font = Font(name=FONT_FAMILY, size=11, bold=True, color=FPT_GREEN_HEX)
     ws.cell(4, 3).fill = PatternFill(start_color="E2EFDA", fill_type="solid")
 
-    ws.cell(4, 4, "=SUM($E4:$H4)").font = Font(name=FONT_FAMILY, size=11, bold=True, color=FPT_BLUE_HEX)
+    ws.cell(4, 4, '=COUNTIFS($C$10:$C$50,"<>",$B$10:$B$50,"<>VD")').font = Font(name=FONT_FAMILY, size=11, bold=True, color=FPT_BLUE_HEX)
     ws.cell(4, 4).alignment = Alignment(horizontal="center", vertical="center")
     ws.cell(4, 4).fill = PatternFill(start_color="FFF2CC", fill_type="solid")
 
-    ws.cell(4, 5, '=COUNTIF($J$10:$J$50,"PASSED")').alignment = Alignment(horizontal="center", vertical="center")
+    ws.cell(4, 5, '=COUNTIFS($J$10:$J$50,"PASSED",$B$10:$B$50,"<>VD")').alignment = Alignment(horizontal="center", vertical="center")
     ws.cell(4, 5).font = Font(name=FONT_FAMILY, size=11, bold=True, color=TEXT_PASSED)
 
-    ws.cell(4, 6, '=COUNTIF($J$10:$J$50,"FAILED")').alignment = Alignment(horizontal="center", vertical="center")
+    ws.cell(4, 6, '=COUNTIFS($J$10:$J$50,"FAILED",$B$10:$B$50,"<>VD")').alignment = Alignment(horizontal="center", vertical="center")
     ws.cell(4, 6).font = Font(name=FONT_FAMILY, size=11, bold=True, color=TEXT_FAILED)
 
-    ws.cell(4, 7, '=COUNTIF($J$10:$J$50,"PENDING")').alignment = Alignment(horizontal="center", vertical="center")
+    ws.cell(4, 7, '=COUNTIFS($J$10:$J$50,"PENDING",$B$10:$B$50,"<>VD")').alignment = Alignment(horizontal="center", vertical="center")
     ws.cell(4, 7).font = Font(name=FONT_FAMILY, size=11, bold=True, color=TEXT_PENDING)
 
-    ws.cell(4, 8, '=COUNTIF($J$10:$J$50,"N/A")').alignment = Alignment(horizontal="center", vertical="center")
+    ws.cell(4, 8, '=COUNTIFS($J$10:$J$50,"N/A",$B$10:$B$50,"<>VD")').alignment = Alignment(horizontal="center", vertical="center")
     ws.cell(4, 8).font = Font(name=FONT_FAMILY, size=11, bold=True, color=TEXT_NA)
 
     for c in range(2, 9):
@@ -557,5 +557,6 @@ def generate_template(output_file):
     print(f"✅ UAT Template generated successfully at: {output_file}")
 
 if __name__ == "__main__":
-    out_path = sys.argv[1] if len(sys.argv) > 1 else "/Users/hathuy/Documents/FPT-1/.agent/skills/Tester-QC/templates/uat_template_fpt_standard.xlsx"
+    default_out = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "templates", "uat_template_fpt_standard.xlsx")
+    out_path = sys.argv[1] if len(sys.argv) > 1 else default_out
     generate_template(out_path)
