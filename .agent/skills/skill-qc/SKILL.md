@@ -78,7 +78,7 @@ Bảng tổng hợp động sử dụng công thức tự động:
   - `FAILED`: `=COUNTIFS($<STATUS_COL>$10:$<STATUS_COL>$<end>,"FAILED",$B$10:$B$<end>,"<>VD")` — Tổng SL test case có trạng thái `"Failed"` / `"FAILED"`.
   - `PENDING`: `=COUNTIFS($<STATUS_COL>$10:$<STATUS_COL>$<end>,"PENDING",$B$10:$B$<end>,"<>VD")` — Tổng SL test case có trạng thái `"Pending"` / `"PENDING"`.
   - `N/A`: `=COUNTIFS($<STATUS_COL>$10:$<STATUS_COL>$<end>,"N/A",$B$10:$B$<end>,"<>VD")` — Tổng SL test case có trạng thái `"N/A"`.
-  - *(Lưu ý: Trong template gốc không có cột `LOẠI CASE`, `<STATUS_COL>` là cột `J` và `<end>` mặc định là `50`; nếu bổ sung cột `LOẠI CASE / THAM CHIẾU` thì đặt tại cột `J` (ngay sau `EXPECTED RESULT`, trước `STATUS` cột `K`) để khi ẩn cột nguồn không làm ẩn nhầm các cột Dashboard `TOTAL/PASSED/FAILED/PENDING/N/A` ở vùng `D3:H5`.)*
+  - *(Lưu ý: Trong template gốc không có cột `Nguồn`, `<STATUS_COL>` là cột `J` và `<end>` mặc định là `50`; nếu bổ sung cột `Nguồn` (tham chiếu trang, AC, US, FR, HDSD) thì đặt tại cột `J` (ngay sau `EXPECTED RESULT`, trước `STATUS` cột `K`) để khi ẩn cột `Nguồn` không làm ẩn nhầm các cột Dashboard `TOTAL/PASSED/FAILED/PENDING/N/A` ở vùng `D3:H5`.)*
 - **Công thức dòng TOTAL (Row 5)**:
   - `=SUM(D4)`, `=SUM(E4)`, `=SUM(F4)`, `=SUM(G4)`, `=SUM(H4)`
 
