@@ -32,6 +32,8 @@
 - Business Rules (Global Rule 23): chỉ dùng `BR-01, BR-02...` (không thêm tiền tố; reset lại từ `BR-01` cho mỗi bảng nghiệp vụ mới).
 - Cô lập chế độ sửa (Global Rule 24 & 25): chỉ sửa nội dung thì không đổi format; chỉ sửa format thì không đổi nội dung; chỉ sửa đúng file được yêu cầu.
 - Bắt buộc chạy `python3 .agent/scripts/audit_deliverable.py <đường_dẫn_file>` trước khi báo hoàn thành với mọi file `.doc`, `.docx`, `.xlsx`, `.svg`.
+- Sạch văn phong AI & ghi chú nội bộ (Anti-AI-Tone — Rule 27): không để sót câu chữ máy móc, nhãn nội bộ hay tên tài liệu thô (`URD`, `HDSD`) vào nội dung đặc tả hoặc cột `MODULE` của UAT.
+- Đồng bộ Online & MCP/Plugin (Rule 28): khi có link Google Docs/Sheets, Figma, Confluence/Jira thì đọc dữ liệu thực qua plugin/MCP (`gdocs`, `gsheets`, `figma_figma`, `confluence`); kiểm tra trigger cũ & bảo toàn `Data Validation` chip (ô `K2`) trước khi sửa Apps Script; chốt 1 Source of Truth khi đồng bộ offline/online.
 - Không tạo file README hay documentation không cần thiết trừ khi user yêu cầu rõ ràng.
 - Sau khi chỉnh sửa code thì tự động push code lên Git Hub 
 
