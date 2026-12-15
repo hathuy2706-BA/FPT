@@ -52,8 +52,9 @@ skill-po/roadmap/
 * **Màu sắc nền**: Màu Cam nhận diện thương hiệu FPT Telecom chuẩn (`#F37021`).
 * **Chiều cao**: Cố định chính xác **32 px** (đảm bảo không bị quá to, giữ nguyên tỷ lệ thẩm mỹ của bảng tính).
 * **Chữ Tiêu Đề**: `FPT TELECOM — PRODUCT ROADMAP QUÝ X/202X (TÊN DỰ ÁN)`, chữ Trắng (`#FFFFFF`), cỡ chữ 14pt Bold, Font Times New Roman, căn giữa hoàn hảo.
-* **Tích hợp Logo FPT Telecom**:
-  - Logo FPT Telecom được thiết kế sẵn d   - Text 2 dòng RichText chuyên nghiệp:
+* **Tích hợp Logo FPT Telecom & Nội dung Thẻ Task**:
+  - Logo FPT Telecom đặt ở góc trái banner (kích thước chuẩn, không tràn viền).
+  - Thân thẻ Task (Dòng 1 của card) dùng Text 2 dòng RichText chuyên nghiệp:
      - Dòng 1: `[Hệ thống] Tên Task` (Font Times New Roman 10pt Bold):
        * `[CMS]`: **Màu Xanh dương đậm (`#1E40AF`)**
        * `[Web]`: **Màu Xanh lá đậm (`#047857`)**
@@ -173,6 +174,7 @@ Trước khi gửi Product Roadmap cho Ban Giám đốc hoặc trình bày tại
 - [ ] **Thân thẻ Task**: Sử dụng đúng màu Pastel cấp độ 100 theo trạng thái, chữ Times New Roman 10pt Bold rõ ràng.
 - [ ] **Nội dung Detail**: Đã được tối ưu hoá, hiển thị trọn vẹn Acceptance Criteria, không bị dấu `...` khi ô còn trống.
 - [ ] **Thanh tiến trình 6px**: Chạy đúng tỷ lệ % theo mốc trạng thái; chỉ có task `Done` mới phủ kín 100% màu.
-- [ ] **Không tràn viền**: Toàn bộ bảng nằm gọn trong 12 cột (1.740px), các cột từ 13 trở đi đã được xóa sạch.
-- [ ] **Dòng Footer**: Hiển thị nguồn dữ liệu ngắn gọn: `Nguồn: Backlog Website & CMS FPT.vn (Q4/2026)`.
+- [ ] **Không tràn viền**: Toàn bộ bảng nằm gọn trong khung cột quy định (12 cột cho 1 quý hoặc mở rộng đồng bộ theo quý được yêu cầu), các cột thừa ngoài phạm vi đã được dọn sạch.
+- [ ] **Bảo toàn cấu hình Sheet & Script**: Không tạo file script mới thay thế file đang chạy; giữ nguyên cấu hình `Data Validation` multi-select chip (như ô `K2` bộ lọc trạng thái) và không để trigger cũ ghi đè mất dữ liệu tháng.
+- [ ] **Dòng Footer**: Hiển thị nguồn dữ liệu ngắn gọn đúng phạm vi quý/năm (VD: `Nguồn: Backlog Website & CMS FPT.vn (Q4/2026)`).
 - [ ] **Cơ chế tự động**: Menu `🚀 PRODUCT ROADMAP` hoạt động trơn tru khi click đồng bộ.

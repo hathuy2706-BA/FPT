@@ -25,17 +25,24 @@ The following templates are available in the `templates/` directory. Use them as
 
 ### 🎨 Figma Export (Sub-skill)
 Khi user yêu cầu đưa sơ đồ BPMN lên Figma board để lưu trữ/chia sẻ với team:
-1. Dùng skill **`figma-bpmn-exporter`** tại `.agent/skills/figma-bpmn-exporter/`
-2. Chạy: `python3 .agent/skills/figma-bpmn-exporter/scripts/build_plugin.py`
+1. Dùng skill **`figma-bpmn-exporter`** tại `.agent/skills/skill-ba/figma-bpmn-exporter/`
+2. Chạy: `python3 .agent/skills/skill-ba/figma-bpmn-exporter/scripts/build_plugin.py`
 3. Load plugin vào Figma Desktop → chạy plugin → sơ đồ được tạo dưới dạng vector native editable
-- SVG source: `diagrams/*.svg` (luôn cập nhật cùng repo)
+- SVG/PNG source: `thuyttdoc/pic-ba/*.svg` và `thuyttdoc/pic-ba/*.png` (kèm bản nguồn trong `diagrams/` nếu dùng generator)
 - Kết quả: Frame vector trong Figma, chỉnh sửa được trực tiếp, không cần redraw
 
-### ⚠️ Chuẩn bắt buộc khi tạo URD (cập nhật từ thực tế dự án FPT)
+### ⚠️ Chuẩn bắt buộc khi tạo & cập nhật tài liệu BA (URD / BRD / PRD)
+
+#### 0. Nguyên tắc 3 chế độ & Kiểm định trước khi bàn giao (BẮT BUỘC)
+- **Chỉ cập nhật nội dung**: TUYỆT ĐỐI giữ nguyên format/CSS/layout hiện có của file, chỉ sửa phần nội dung được yêu cầu và các phần liên quan trực tiếp (Global Rule 24 & 25).
+- **Chỉ chỉnh sửa format/layout**: TUYỆT ĐỐI giữ nguyên nội dung câu chữ, không thêm/bớt/viết lại nghiệp vụ.
+- **Tạo mới hoặc chuẩn hóa theo template**: Lưu vào `thuyttdoc/doc/`, copy đúng cấu trúc template (`prd_new.docx` cho PRD, `templates/urd-template.md` cho URD).
+- **Font & Cỡ chữ chuẩn (Global Rule 19)**: Toàn bộ tài liệu dùng **`Times New Roman`**; detail/nội dung bảng/TOC **`13pt`**; Tiêu đề cấp 1 **`16pt Bold`**; Tiêu đề cấp 2 **`15pt Bold`**; Tiêu đề cấp 3 **`14pt Bold`**.
+- **Chốt chặn kiểm định**: Sau khi xuất hoặc sửa file `.doc`/`.docx`, bắt buộc chạy `python3 .agent/scripts/audit_deliverable.py <file>` để xác nhận 0 lỗi font/cỡ chữ/bảng tràn lề/BR prefix/placeholder trước khi trả kết quả.
 
 #### 1. Định dạng file output
-- File `.doc` (HTML-based) — mở được bằng MS Word và in ấn đúng chuẩn
-- Copy toàn bộ HTML shell từ `templates/urd-template.md` — **không tự chế CSS**
+- File `.doc` (HTML-based hoặc OpenXML `.docx` xuất chuẩn Word khi làm theo `prd_new.docx`) — mở được bằng MS Word và in ấn đúng chuẩn, lưu tại `thuyttdoc/doc/`.
+- Với URD HTML-based: copy toàn bộ HTML shell từ `templates/urd-template.md` — **không tự chế CSS**.
 
 #### 2. Trang bìa (Cover Page) — chuẩn URD
 - **Logo FPT Telecom**: Nhúng dạng `base64 Data URI` — không dùng đường dẫn tương đối để tránh broken link. Kích thước chuẩn **4cm × 1.4cm**, đặt **góc trái trên** (dùng đơn vị `cm` để in đúng).
@@ -72,9 +79,9 @@ Khi user yêu cầu đưa sơ đồ BPMN lên Figma board để lưu trữ/chia 
 #### 4. Sơ đồ luồng nghiệp vụ — CHUẨN BPMN (bắt buộc)
 - Sơ đồ tổng quan phải theo **chuẩn BPMN**, không dùng flowchart tự do. Cách ổn định: viết generator sinh **SVG swimlane dọc** → `rsvg-convert -z 2` → PNG → nhúng base64 (chi tiết tại `templates/urd-template.md` PHẦN 5).
 - **Swimlane/Pool** theo tác nhân (VD: Khách hàng · Website/FE · Backend & Tích hợp).
-- Ký hiệu BPMN: **Start Event** = vòng tròn mảnh | **End Event** = vòng tròn đậm | **Task** = chữ nhật bo góc | **Exclusive Gateway** = hình thoi gắn ký hiệu **×** | **Text Annotation** = khối nét đứt gắn mã `[MODULE-BR-xx]` | **Sequence Flow** = mũi tên liền, luồng quay lui = mũi tên nét đứt.
-- Góc nhìn **Customer Journey** ở lane Khách hàng; quy tắc hệ thống → **Text Annotation** gắn mã BR, không phải step chính.
-- Lưu nguồn `diagrams/[tên_flow].svg` + PNG, nhúng bằng `<img class="diagram-img" style="max-width:100%;">`.
+- Ký hiệu BPMN: **Start Event** = vòng tròn mảnh | **End Event** = vòng tròn đậm | **Task** = chữ nhật bo góc | **Exclusive Gateway** = hình thoi gắn ký hiệu **×** | **Text Annotation** = khối nét đứt gắn mã `BR-xx` | **Sequence Flow** = mũi tên liền, luồng quay lui = mũi tên nét đứt.
+- Góc nhìn **Customer Journey** ở lane Khách hàng; quy tắc hệ thống → **Text Annotation** gắn mã `BR-01, BR-02...`, không phải step chính.
+- Lưu nguồn SVG/PNG vào `thuyttdoc/pic-ba/` (nền trắng bắt buộc), nhúng bằng `<img class="diagram-img" style="max-width:100%;">`. Tuân thủ `.agent/rules/bpmn-best-practices.md` (đường thẳng/vuông góc, không đè chữ).
 - **⚠️ KHÔNG thêm text/bullet mô tả TRƯỚC thẻ `<img>`** — đặt ghi chú "cách đọc sơ đồ" + nguyên tắc vận hành SAU ảnh.
 
 #### 5. Nội dung luồng nghiệp vụ (usecase-table)
@@ -87,10 +94,10 @@ Khi user yêu cầu đưa sơ đồ BPMN lên Figma board để lưu trữ/chia 
 - Mỗi case có bảng riêng: Điều kiện | Hành vi UI | Message chính xác | Hướng dẫn KH
 - **Message lỗi phải cụ thể** theo loại điều kiện — không dùng message generic
 - Dùng class `error-inline` (màu đỏ) cho lỗi, `success-inline` (màu xanh lá) cho thành công
-- Các rule hệ thống đặt trong `<div class="alert-box">` với mã `[MODULE-BR-XX]`
+- Các rule hệ thống đặt trong `<div class="alert-box">` hoặc bảng quy tắc nghiệp vụ với mã `BR-01`, `BR-02`...
 
 #### 7. Business Rules & Revision History
-- Mã Business Rule **liên tục, không gãy số** (`[MODULE]-BR-01 → -BR-0n`); khi thêm/xóa/gộp rule phải **cập nhật mọi cross-reference** (screen spec, annotation sơ đồ, ghi chú).
+- **Mã Business Rule chuẩn (Global Rule 23)**: Chỉ dùng đúng định dạng **`BR-01`, `BR-02`, ...**, tuyệt đối KHÔNG gắn thêm tiền tố/chữ cái khác (không dùng `CART-BR-01` hay `[MODULE]-BR-01`). Mỗi khi bắt đầu một bảng quy tắc nghiệp vụ của tính năng mới thì **reset lại từ `BR-01`**. Khi thêm/xóa/gộp rule trong bảng đó phải **cập nhật mọi cross-reference** trong tính năng tương ứng.
 - Revision History: cập nhật mỗi lần sửa: ngày + tác giả (tên thực) + mô tả chi tiết thay đổi.
 
 #### 7b. Chỉnh sửa file .doc (HTML-based) an toàn

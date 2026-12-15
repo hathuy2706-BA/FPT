@@ -20,8 +20,8 @@
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <title>FPT.VN URD - [TÊN HỆ THỐNG]</title>
 <style>
-    /* ===== TYPOGRAPHY ===== */
-    body { font-family: 'Times New Roman', Times, serif; line-height: 1.5; color: #000000; font-size: 12pt; }
+    /* ===== TYPOGRAPHY (Global Rule 19: Times New Roman; detail 13pt; H1 16pt, H2 15pt, H3 14pt Bold) ===== */
+    body { font-family: 'Times New Roman', Times, serif; line-height: 1.5; color: #000000; font-size: 13pt; }
 
     /* ===== ĐÁNH SỐ TRANG (MS WORD) ===== */
     @page Section1 {
@@ -33,47 +33,47 @@
         mso-footer: f1;
     }
     div.Section1 { page: Section1; }
-    p.MsoFooter, p.MsoHeader { margin: 0; font-family: 'Times New Roman', serif; font-size: 9pt; color: #666666; }
+    p.MsoFooter, p.MsoHeader { margin: 0; font-family: 'Times New Roman', Times, serif; font-size: 10pt; color: #666666; }
 
     /* ===== TRANG BÌA ===== */
     .cover-container { border: 4px double #1f4e78; padding: 50px 40px; margin: 10px; min-height: 800px; position: relative; }
     .cover-logo { width: 4cm; height: 1.4cm; display: block; margin: 0; }
-    .cover-badge { display: inline-block; border: 1.5px solid #c00000; color: #c00000; font-family: 'Arial', sans-serif; font-size: 9.5pt; font-weight: bold; letter-spacing: 0.5px; padding: 4px 12px; }
-    .cover-org { font-family: 'Arial', sans-serif; color: #808080; font-size: 10.5pt; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 18px; }
-    .cover-title-en { font-family: 'Arial', sans-serif; color: #1f4e78; font-size: 13pt; font-style: italic; margin-top: -6px; margin-bottom: 26px; }
-    .cover-scope { font-family: 'Arial', sans-serif; color: #595959; font-size: 11pt; margin-top: 8px; }
-    .cover-copyright { border-top: 1px solid #d0d0d0; margin-top: 28px; padding-top: 10px; text-align: center; font-family: 'Arial', sans-serif; font-size: 9pt; color: #808080; }
+    .cover-badge { display: inline-block; border: 1.5px solid #c00000; color: #c00000; font-family: 'Times New Roman', Times, serif; font-size: 10pt; font-weight: bold; letter-spacing: 0.5px; padding: 4px 12px; }
+    .cover-org { font-family: 'Times New Roman', Times, serif; color: #808080; font-size: 11pt; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 18px; }
+    .cover-title-en { font-family: 'Times New Roman', Times, serif; color: #1f4e78; font-size: 13pt; font-style: italic; margin-top: -6px; margin-bottom: 26px; }
+    .cover-scope { font-family: 'Times New Roman', Times, serif; color: #595959; font-size: 13pt; margin-top: 8px; }
+    .cover-copyright { border-top: 1px solid #d0d0d0; margin-top: 28px; padding-top: 10px; text-align: center; font-family: 'Times New Roman', Times, serif; font-size: 10pt; color: #808080; }
     .cover-title-box { text-align: center; margin-top: 40px; margin-bottom: 60px; }
-    .cover-title-main { font-family: 'Arial', sans-serif; color: #1f4e78; font-size: 24pt; font-weight: bold; text-transform: uppercase; line-height: 1.4; margin-bottom: 20px; }
-    .cover-title-sub { font-family: 'Arial', sans-serif; color: #e37222; font-size: 14pt; font-weight: bold; text-transform: uppercase; margin-top: 10px; letter-spacing: 0.5px; }
+    .cover-title-main { font-family: 'Times New Roman', Times, serif; color: #1f4e78; font-size: 24pt; font-weight: bold; text-transform: uppercase; line-height: 1.4; margin-bottom: 20px; }
+    .cover-title-sub { font-family: 'Times New Roman', Times, serif; color: #e37222; font-size: 15pt; font-weight: bold; text-transform: uppercase; margin-top: 10px; letter-spacing: 0.5px; }
     .cover-meta-box { margin-top: 60px; width: 100%; border-top: 2px solid #1f4e78; padding-top: 20px; }
     .cover-meta-table { width: 100%; border-collapse: collapse; border: none; }
-    .cover-meta-table td { border: none; padding: 6px 0; font-size: 11pt; color: #333333; }
+    .cover-meta-table td { border: none; padding: 6px 0; font-family: 'Times New Roman', Times, serif; font-size: 13pt; color: #333333; }
     .cover-meta-label { font-weight: bold; color: #1f4e78; width: 140px; }
 
     /* ===== HEADINGS ===== */
     /* h1 và h2 đều có page-break-before để xuống trang mới */
-    h1 { font-family: 'Arial', sans-serif; color: #1f4e78; font-size: 18pt; font-weight: bold; text-transform: uppercase; margin-top: 30px; margin-bottom: 15px; border-bottom: 2px solid #1f4e78; padding-bottom: 5px; page-break-before: always; mso-page-break-before: always; }
-    h2 { font-family: 'Arial', sans-serif; color: #2e75b6; font-size: 14pt; font-weight: bold; margin-top: 24px; margin-bottom: 12px; border-bottom: 1px solid #2e75b6; padding-bottom: 3px; page-break-before: always; mso-page-break-before: always; }
-    h3 { font-family: 'Arial', sans-serif; color: #5b9bd5; font-size: 12pt; font-weight: bold; margin-top: 18px; margin-bottom: 8px; }
-    h4 { font-family: 'Arial', sans-serif; color: #000000; font-size: 12pt; font-weight: bold; margin-top: 14px; margin-bottom: 6px; }
+    h1 { font-family: 'Times New Roman', Times, serif; color: #1f4e78; font-size: 16pt; font-weight: bold; text-transform: uppercase; margin-top: 30px; margin-bottom: 15px; border-bottom: 2px solid #1f4e78; padding-bottom: 5px; page-break-before: always; mso-page-break-before: always; }
+    h2 { font-family: 'Times New Roman', Times, serif; color: #2e75b6; font-size: 15pt; font-weight: bold; margin-top: 24px; margin-bottom: 12px; border-bottom: 1px solid #2e75b6; padding-bottom: 3px; page-break-before: always; mso-page-break-before: always; }
+    h3 { font-family: 'Times New Roman', Times, serif; color: #5b9bd5; font-size: 14pt; font-weight: bold; margin-top: 18px; margin-bottom: 8px; }
+    h4 { font-family: 'Times New Roman', Times, serif; color: #000000; font-size: 13pt; font-weight: bold; margin-top: 14px; margin-bottom: 6px; }
 
-    /* ===== BẢNG — ép co giãn đúng trong Word ===== */
+    /* ===== BẢNG — ép co giãn đều và không tràn viền trong Word ===== */
     table { max-width: 100%; box-sizing: border-box; }
     th, td { box-sizing: border-box; word-wrap: break-word; overflow-wrap: anywhere; word-break: break-word; }
     table.data-table { border-collapse: collapse; width: 100%; margin-top: 10px; margin-bottom: 15px; table-layout: fixed; mso-table-layout-alt: fixed; word-wrap: break-word; }
-    table.data-table th, table.data-table td { border: 1px solid #000000; padding: 6px 8px; text-align: left; vertical-align: top; font-size: 11pt; overflow-wrap: anywhere; word-break: break-word; }
-    table.data-table th { background-color: #d9e1f2; font-weight: bold; color: #1f4e78; font-size: 10.5pt; }
+    table.data-table th, table.data-table td { border: 1px solid #000000; padding: 6px 8px; text-align: left; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 13pt; overflow-wrap: anywhere; word-break: break-word; }
+    table.data-table th { background-color: #d9e1f2; font-weight: bold; color: #1f4e78; font-size: 13pt; }
 
     /* ===== BẢNG USE CASE ===== */
     table.usecase-table { border-collapse: collapse; width: 100%; margin-top: 8px; margin-bottom: 12px; table-layout: fixed; mso-table-layout-alt: fixed; }
-    table.usecase-table td { border: 1px solid #000000; padding: 8px; vertical-align: top; font-size: 11pt; overflow-wrap: anywhere; word-break: break-word; }
+    table.usecase-table td { border: 1px solid #000000; padding: 8px; vertical-align: top; font-family: 'Times New Roman', Times, serif; font-size: 13pt; overflow-wrap: anywhere; word-break: break-word; }
     table.usecase-table td.label { background-color: #f2f2f2; font-weight: bold; width: 170px; }
 
     /* ===== MỤC LỤC — WORD CLASSIC STYLE ===== */
     .toc-title { page-break-before: always; mso-page-break-before: always; font-family: 'Times New Roman', Times, serif; font-size: 16pt; font-weight: bold; text-align: center; color: #000000; text-transform: uppercase; margin-bottom: 18px; letter-spacing: 0; padding-bottom: 0; border-bottom: none; }
     .toc-list { width: 100%; margin-bottom: 2px; }
-    p.toc-entry { font-family: 'Times New Roman', Times, serif; color: #000000; font-size: 12pt; line-height: 1.25; margin-top: 0; margin-bottom: 6px; text-align: left; white-space: normal; overflow-wrap: normal; word-break: normal; mso-tab-count: 1; }
+    p.toc-entry { font-family: 'Times New Roman', Times, serif; color: #000000; font-size: 13pt; line-height: 1.25; margin-top: 0; margin-bottom: 6px; text-align: left; white-space: normal; overflow-wrap: normal; word-break: normal; mso-tab-count: 1; }
     p.toc-l1 { font-weight: bold; margin-left: 0; text-indent: 0; tab-stops: right dotted 16.8cm; }
     p.toc-l2 { font-weight: normal; margin-left: 0.75cm; text-indent: 0; tab-stops: right dotted 16.8cm; }
     p.toc-l3 { font-weight: normal; margin-left: 1.5cm; text-indent: 0; tab-stops: right dotted 16.8cm; }
@@ -81,17 +81,17 @@
 
     /* ===== TIỆN ÍCH ===== */
     ul, ol { margin-top: 5px; margin-bottom: 10px; padding-left: 20px; }
-    li { margin-bottom: 4px; overflow-wrap: anywhere; word-break: break-word; }
-    p { margin-top: 0; margin-bottom: 8px; text-align: justify; overflow-wrap: anywhere; word-break: break-word; }
+    li { margin-bottom: 4px; overflow-wrap: anywhere; word-break: break-word; font-family: 'Times New Roman', Times, serif; font-size: 13pt; }
+    p { margin-top: 0; margin-bottom: 8px; text-align: justify; overflow-wrap: anywhere; word-break: break-word; font-family: 'Times New Roman', Times, serif; font-size: 13pt; }
     .page-break { page-break-before: always; mso-page-break-before: always; }
-    .alert-box { background-color: #fce4d6; border-left: 6px solid #ed7d31; padding: 10px; margin-top: 10px; margin-bottom: 10px; }
-    .error-inline { color: #c00000; font-size: 10pt; font-style: italic; font-weight: bold; }
-    .success-inline { color: #385723; font-size: 10pt; font-weight: bold; }
+    .alert-box { background-color: #fce4d6; border-left: 6px solid #ed7d31; padding: 10px; margin-top: 10px; margin-bottom: 10px; font-family: 'Times New Roman', Times, serif; font-size: 13pt; }
+    .error-inline { color: #c00000; font-family: 'Times New Roman', Times, serif; font-size: 13pt; font-style: italic; font-weight: bold; }
+    .success-inline { color: #385723; font-family: 'Times New Roman', Times, serif; font-size: 13pt; font-weight: bold; }
     /* diagram-img: KHÔNG có border, padding — kích thước cố định 16cm */
     .diagram-img { width: 16.0cm; height: auto; display: block; margin: 10px auto; border: none; padding: 0; background: #fff; mso-style-priority: 100; }
-    .note-box { background-color: #fcf8e3; border: 1px solid #faebcc; color: #8a6d3b; padding: 12px; margin-bottom: 15px; }
+    .note-box { background-color: #fcf8e3; border: 1px solid #faebcc; color: #8a6d3b; padding: 12px; margin-bottom: 15px; font-family: 'Times New Roman', Times, serif; font-size: 13pt; }
     /* flow-band: nhãn loại luồng hiển thị đầu mỗi h2 luồng */
-    .flow-band { background-color: #1f4e78; color: #ffffff; font-family: 'Arial', sans-serif; font-weight: bold; padding: 3px 8px; font-size: 10pt; border-radius: 3px; }
+    .flow-band { background-color: #1f4e78; color: #ffffff; font-family: 'Times New Roman', Times, serif; font-weight: bold; padding: 3px 8px; font-size: 13pt; border-radius: 3px; }
 </style>
 </head>
 <body>
@@ -111,49 +111,49 @@
             <img src="[LOGO_BASE64]" width="110" height="39" style="width:110px; height:39px; max-width:110px; display:block; margin:auto;" alt="FPT Telecom">
         </td>
         <td style="border-bottom:1.5px solid #000000; padding:20px 24px; text-align:center; vertical-align:middle;">
-            <div style="font-family:'Arial', sans-serif; font-size:16pt; font-weight:bold; color:#000000; text-transform:uppercase; line-height:1.35;">FPT.VN URD &ndash; USER REQUIREMENTS DOCUMENT</div>
+            <div style="font-family:'Times New Roman', Times, serif; font-size:16pt; font-weight:bold; color:#000000; text-transform:uppercase; line-height:1.35;">FPT.VN URD &ndash; USER REQUIREMENTS DOCUMENT</div>
         </td>
     </tr>
     <tr>
         <td colspan="2" style="padding:10px 20px;">
-            <span style="font-family:'Arial', sans-serif; font-size:11pt; font-weight:bold;">Mã hiệu:</span>
-            <span style="font-family:'Times New Roman', serif; font-size:11pt;"> FPT-URD-[MODULE]-[SỐ]-01</span>
+            <span style="font-family:'Times New Roman', Times, serif; font-size:13pt; font-weight:bold;">Mã hiệu:</span>
+            <span style="font-family:'Times New Roman', Times, serif; font-size:13pt;"> FPT-URD-[MODULE]-[SỐ]-01</span>
             &nbsp;&nbsp;&nbsp;&nbsp;
-            <span style="font-family:'Arial', sans-serif; font-size:11pt; font-weight:bold;">Phiên bản:</span>
-            <span style="font-family:'Times New Roman', serif; font-size:11pt;"> V1.0</span>
+            <span style="font-family:'Times New Roman', Times, serif; font-size:13pt; font-weight:bold;">Phiên bản:</span>
+            <span style="font-family:'Times New Roman', Times, serif; font-size:13pt;"> V1.0</span>
             &nbsp;&nbsp;&nbsp;&nbsp;
-            <span style="font-family:'Arial', sans-serif; font-size:11pt; font-weight:bold;">Ngày:</span>
-            <span style="font-family:'Times New Roman', serif; font-size:11pt;"> [DD/MM/YYYY]</span>
+            <span style="font-family:'Times New Roman', Times, serif; font-size:13pt; font-weight:bold;">Ngày:</span>
+            <span style="font-family:'Times New Roman', Times, serif; font-size:13pt;"> [DD/MM/YYYY]</span>
         </td>
     </tr>
 </table>
 
 <!-- Bảng 2: Revision History — cách bảng header 2cm -->
 <div style="margin-top:2cm;">
-    <p style="font-family:'Arial', sans-serif; font-size:13pt; font-weight:bold; color:#1f4e78; margin:0 0 4px 0; text-transform:uppercase; letter-spacing:0.5px;">Revision History</p>
+    <p style="font-family:'Times New Roman', Times, serif; font-size:14pt; font-weight:bold; color:#1f4e78; margin:0 0 4px 0; text-transform:uppercase; letter-spacing:0.5px;">Revision History</p>
     <hr style="border:none; border-top:1.5px solid #1f4e78; margin:0 0 10px 0;">
-    <p style="font-family:'Times New Roman', serif; font-size:10pt; font-style:italic; color:#333333; margin:0 0 10px 0;">
+    <p style="font-family:'Times New Roman', Times, serif; font-size:13pt; font-style:italic; color:#333333; margin:0 0 10px 0;">
         [A]: Add &ndash; <u>Thêm mới</u> &nbsp;|&nbsp; [U]: Update &ndash; <u>Cập nhật, thay đổi</u> &nbsp;|&nbsp; [D]: Delete &ndash; <u>Xóa</u>
     </p>
     <table style="width:100%; border-collapse:collapse; table-layout:fixed;">
         <thead>
             <tr>
-                <th style="border:1px solid #000000; padding:8px 10px; font-family:'Arial', sans-serif; font-size:11pt; font-weight:bold; background-color:#dae3f3; text-align:center; width:90px;">Date</th>
-                <th style="border:1px solid #000000; padding:8px 10px; font-family:'Arial', sans-serif; font-size:11pt; font-weight:bold; background-color:#dae3f3; text-align:center; width:75px;">Version</th>
-                <th style="border:1px solid #000000; padding:8px 10px; font-family:'Arial', sans-serif; font-size:11pt; font-weight:bold; background-color:#dae3f3; text-align:center; width:110px;">Author</th>
-                <th style="border:1px solid #000000; padding:8px 10px; font-family:'Arial', sans-serif; font-size:11pt; font-weight:bold; background-color:#dae3f3; text-align:center; width:110px;">Reviewer</th>
-                <th style="border:1px solid #000000; padding:8px 10px; font-family:'Arial', sans-serif; font-size:11pt; font-weight:bold; background-color:#dae3f3; text-align:center; width:110px;">Approver</th>
-                <th style="border:1px solid #000000; padding:8px 10px; font-family:'Arial', sans-serif; font-size:11pt; font-weight:bold; background-color:#dae3f3; text-align:center;">Change Description</th>
+                <th style="border:1px solid #000000; padding:8px 10px; font-family:'Times New Roman', Times, serif; font-size:13pt; font-weight:bold; background-color:#dae3f3; text-align:center; width:90px;">Date</th>
+                <th style="border:1px solid #000000; padding:8px 10px; font-family:'Times New Roman', Times, serif; font-size:13pt; font-weight:bold; background-color:#dae3f3; text-align:center; width:75px;">Version</th>
+                <th style="border:1px solid #000000; padding:8px 10px; font-family:'Times New Roman', Times, serif; font-size:13pt; font-weight:bold; background-color:#dae3f3; text-align:center; width:110px;">Author</th>
+                <th style="border:1px solid #000000; padding:8px 10px; font-family:'Times New Roman', Times, serif; font-size:13pt; font-weight:bold; background-color:#dae3f3; text-align:center; width:110px;">Reviewer</th>
+                <th style="border:1px solid #000000; padding:8px 10px; font-family:'Times New Roman', Times, serif; font-size:13pt; font-weight:bold; background-color:#dae3f3; text-align:center; width:110px;">Approver</th>
+                <th style="border:1px solid #000000; padding:8px 10px; font-family:'Times New Roman', Times, serif; font-size:13pt; font-weight:bold; background-color:#dae3f3; text-align:center;">Change Description</th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td style="border:1px solid #000000; padding:8px 10px; font-family:'Times New Roman', serif; font-size:11pt; text-align:center;">[DD/MM/YYYY]</td>
-                <td style="border:1px solid #000000; padding:8px 10px; font-family:'Times New Roman', serif; font-size:11pt; text-align:center;">V1.0</td>
-                <td style="border:1px solid #000000; padding:8px 10px; font-family:'Times New Roman', serif; font-size:11pt; text-align:center;">[Tên tác giả]</td>
-                <td style="border:1px solid #000000; padding:8px 10px; font-family:'Times New Roman', serif; font-size:11pt; text-align:center;">[Reviewer]</td>
-                <td style="border:1px solid #000000; padding:8px 10px; font-family:'Times New Roman', serif; font-size:11pt; text-align:center;">&nbsp;</td>
-                <td style="border:1px solid #000000; padding:8px 10px; font-family:'Times New Roman', serif; font-size:11pt;">[A] Khởi tạo tài liệu URD [Tên hệ thống]</td>
+                <td style="border:1px solid #000000; padding:8px 10px; font-family:'Times New Roman', Times, serif; font-size:13pt; text-align:center;">[DD/MM/YYYY]</td>
+                <td style="border:1px solid #000000; padding:8px 10px; font-family:'Times New Roman', Times, serif; font-size:13pt; text-align:center;">V1.0</td>
+                <td style="border:1px solid #000000; padding:8px 10px; font-family:'Times New Roman', Times, serif; font-size:13pt; text-align:center;">[Tên tác giả]</td>
+                <td style="border:1px solid #000000; padding:8px 10px; font-family:'Times New Roman', Times, serif; font-size:13pt; text-align:center;">[Reviewer]</td>
+                <td style="border:1px solid #000000; padding:8px 10px; font-family:'Times New Roman', Times, serif; font-size:13pt; text-align:center;">&nbsp;</td>
+                <td style="border:1px solid #000000; padding:8px 10px; font-family:'Times New Roman', Times, serif; font-size:13pt;">[A] Khởi tạo tài liệu URD [Tên hệ thống]</td>
             </tr>
             <tr>
                 <td style="border:1px solid #000000; padding:20px 10px;">&nbsp;</td>
@@ -173,28 +173,28 @@
 <!-- ============================================================ -->
 <div class="toc-title" style="page-break-before: always; mso-page-break-before: always;">MỤC LỤC</div>
 <div class="toc-list">
-    <p class="toc-entry toc-l1" style="font-family:'Times New Roman', Times, serif; font-size:12pt; font-weight:bold; margin:0 0 6px 0; line-height:1.25; text-align:left; tab-stops:right dotted 16.8cm;">A. GIỚI THIỆU<span style="mso-tab-count:1 dotted">	</span>X</p>
-    <p class="toc-entry toc-l2" style="font-family:'Times New Roman', Times, serif; font-size:12pt; font-weight:normal; margin:0 0 6px 0.75cm; line-height:1.25; text-align:left; tab-stops:right dotted 16.8cm;">1. Mục đích tài liệu<span style="mso-tab-count:1 dotted">	</span>X</p>
-    <p class="toc-entry toc-l2" style="font-family:'Times New Roman', Times, serif; font-size:12pt; font-weight:normal; margin:0 0 6px 0.75cm; line-height:1.25; text-align:left; tab-stops:right dotted 16.8cm;">2. Thông tin chung &amp; Hiện trạng (AS-IS vs TO-BE)<span style="mso-tab-count:1 dotted">	</span>X</p>
-    <p class="toc-entry toc-l2" style="font-family:'Times New Roman', Times, serif; font-size:12pt; font-weight:normal; margin:0 0 6px 0.75cm; line-height:1.25; text-align:left; tab-stops:right dotted 16.8cm;">3. Thuật ngữ và viết tắt<span style="mso-tab-count:1 dotted">	</span>X</p>
-    <p class="toc-entry toc-l1" style="font-family:'Times New Roman', Times, serif; font-size:12pt; font-weight:bold; margin:0 0 6px 0; line-height:1.25; text-align:left; tab-stops:right dotted 16.8cm;">B. TỔNG QUAN HỆ THỐNG &amp; PHẠM VI<span style="mso-tab-count:1 dotted">	</span>X</p>
-    <p class="toc-entry toc-l2" style="font-family:'Times New Roman', Times, serif; font-size:12pt; font-weight:normal; margin:0 0 6px 0.75cm; line-height:1.25; text-align:left; tab-stops:right dotted 16.8cm;">1. Sơ đồ luồng nghiệp vụ tổng quan (BPMN)<span style="mso-tab-count:1 dotted">	</span>X</p>
-    <p class="toc-entry toc-l2" style="font-family:'Times New Roman', Times, serif; font-size:12pt; font-weight:normal; margin:0 0 6px 0.75cm; line-height:1.25; text-align:left; tab-stops:right dotted 16.8cm;">2. Phân loại nhóm luồng &amp; sơ đồ luồng chính<span style="mso-tab-count:1 dotted">	</span>X</p>
-    <p class="toc-entry toc-l2" style="font-family:'Times New Roman', Times, serif; font-size:12pt; font-weight:normal; margin:0 0 6px 0.75cm; line-height:1.25; text-align:left; tab-stops:right dotted 16.8cm;">3. Danh sách chức năng &amp; Ma trận phân quyền<span style="mso-tab-count:1 dotted">	</span>X</p>
-    <p class="toc-entry toc-l2" style="font-family:'Times New Roman', Times, serif; font-size:12pt; font-weight:normal; margin:0 0 6px 0.75cm; line-height:1.25; text-align:left; tab-stops:right dotted 16.8cm;">4. Đặc tả giao diện dùng chung &amp; trạng thái hệ thống<span style="mso-tab-count:1 dotted">	</span>X</p>
-    <p class="toc-entry toc-l1" style="font-family:'Times New Roman', Times, serif; font-size:12pt; font-weight:bold; margin:0 0 6px 0; line-height:1.25; text-align:left; tab-stops:right dotted 16.8cm;">C. ĐẶC TẢ CHI TIẾT CÁC LUỒNG NGHIỆP VỤ<span style="mso-tab-count:1 dotted">	</span>X</p>
-    <p class="toc-entry toc-l2" style="font-family:'Times New Roman', Times, serif; font-size:12pt; font-weight:normal; margin:0 0 6px 0.75cm; line-height:1.25; text-align:left; tab-stops:right dotted 16.8cm;">1. [Tên Luồng 1]<span style="mso-tab-count:1 dotted">	</span>X</p>
-    <p class="toc-entry toc-l3" style="font-family:'Times New Roman', Times, serif; font-size:12pt; font-weight:normal; margin:0 0 6px 1.5cm; line-height:1.25; text-align:left; tab-stops:right dotted 16.8cm;">1.1 Đặc tả chi tiết<span style="mso-tab-count:1 dotted">	</span>X</p>
-    <p class="toc-entry toc-l3" style="font-family:'Times New Roman', Times, serif; font-size:12pt; font-weight:normal; margin:0 0 6px 1.5cm; line-height:1.25; text-align:left; tab-stops:right dotted 16.8cm;">1.2 Quy tắc nghiệp vụ<span style="mso-tab-count:1 dotted">	</span>X</p>
-    <p class="toc-entry toc-l3" style="font-family:'Times New Roman', Times, serif; font-size:12pt; font-weight:normal; margin:0 0 6px 1.5cm; line-height:1.25; text-align:left; tab-stops:right dotted 16.8cm;">1.3 Đặc tả giao diện<span style="mso-tab-count:1 dotted">	</span>X</p>
-    <p class="toc-entry toc-l3" style="font-family:'Times New Roman', Times, serif; font-size:12pt; font-weight:normal; margin:0 0 6px 1.5cm; line-height:1.25; text-align:left; tab-stops:right dotted 16.8cm;">1.4 Edge cases &amp; Mã lỗi<span style="mso-tab-count:1 dotted">	</span>X</p>
-    <p class="toc-entry toc-l2" style="font-family:'Times New Roman', Times, serif; font-size:12pt; font-weight:normal; margin:0 0 6px 0.75cm; line-height:1.25; text-align:left; tab-stops:right dotted 16.8cm;">2. [Tên Luồng 2] (nếu có)<span style="mso-tab-count:1 dotted">	</span>X</p>
-    <p class="toc-entry toc-l1" style="font-family:'Times New Roman', Times, serif; font-size:12pt; font-weight:bold; margin:0 0 6px 0; line-height:1.25; text-align:left; tab-stops:right dotted 16.8cm;">D. TRƯỜNG HỢP LỖI &amp; THÔNG BÁO HỆ THỐNG<span style="mso-tab-count:1 dotted">	</span>X</p>
-    <p class="toc-entry toc-l2" style="font-family:'Times New Roman', Times, serif; font-size:12pt; font-weight:normal; margin:0 0 6px 0.75cm; line-height:1.25; text-align:left; tab-stops:right dotted 16.8cm;">1. Nguyên tắc hiển thị lỗi &amp; retry<span style="mso-tab-count:1 dotted">	</span>X</p>
-    <p class="toc-entry toc-l2" style="font-family:'Times New Roman', Times, serif; font-size:12pt; font-weight:normal; margin:0 0 6px 0.75cm; line-height:1.25; text-align:left; tab-stops:right dotted 16.8cm;">2. Trạng thái lỗi dùng chung<span style="mso-tab-count:1 dotted">	</span>X</p>
-    <p class="toc-entry toc-l2" style="font-family:'Times New Roman', Times, serif; font-size:12pt; font-weight:normal; margin:0 0 6px 0.75cm; line-height:1.25; text-align:left; tab-stops:right dotted 16.8cm;">3. Bảng mã lỗi dùng chung<span style="mso-tab-count:1 dotted">	</span>X</p>
-    <p class="toc-entry toc-l1" style="font-family:'Times New Roman', Times, serif; font-size:12pt; font-weight:bold; margin:0 0 6px 0; line-height:1.25; text-align:left; tab-stops:right dotted 16.8cm;">E. YÊU CẦU PHI CHỨC NĂNG<span style="mso-tab-count:1 dotted">	</span>X</p>
-    <p class="toc-entry toc-l1" style="font-family:'Times New Roman', Times, serif; font-size:12pt; font-weight:bold; margin:0 0 6px 0; line-height:1.25; text-align:left; tab-stops:right dotted 16.8cm;">F. PHỤ LỤC &amp; TÀI LIỆU THAM KHẢO<span style="mso-tab-count:1 dotted">	</span>X</p>
+    <p class="toc-entry toc-l1" style="font-family:'Times New Roman', Times, serif; font-size:13pt; font-weight:bold; margin:0 0 6px 0; line-height:1.25; text-align:left; tab-stops:right dotted 16.8cm;">A. GIỚI THIỆU<span style="mso-tab-count:1 dotted">	</span>X</p>
+    <p class="toc-entry toc-l2" style="font-family:'Times New Roman', Times, serif; font-size:13pt; font-weight:normal; margin:0 0 6px 0.75cm; line-height:1.25; text-align:left; tab-stops:right dotted 16.8cm;">1. Mục đích tài liệu<span style="mso-tab-count:1 dotted">	</span>X</p>
+    <p class="toc-entry toc-l2" style="font-family:'Times New Roman', Times, serif; font-size:13pt; font-weight:normal; margin:0 0 6px 0.75cm; line-height:1.25; text-align:left; tab-stops:right dotted 16.8cm;">2. Thông tin chung &amp; Hiện trạng (AS-IS vs TO-BE)<span style="mso-tab-count:1 dotted">	</span>X</p>
+    <p class="toc-entry toc-l2" style="font-family:'Times New Roman', Times, serif; font-size:13pt; font-weight:normal; margin:0 0 6px 0.75cm; line-height:1.25; text-align:left; tab-stops:right dotted 16.8cm;">3. Thuật ngữ và viết tắt<span style="mso-tab-count:1 dotted">	</span>X</p>
+    <p class="toc-entry toc-l1" style="font-family:'Times New Roman', Times, serif; font-size:13pt; font-weight:bold; margin:0 0 6px 0; line-height:1.25; text-align:left; tab-stops:right dotted 16.8cm;">B. TỔNG QUAN HỆ THỐNG &amp; PHẠM VI<span style="mso-tab-count:1 dotted">	</span>X</p>
+    <p class="toc-entry toc-l2" style="font-family:'Times New Roman', Times, serif; font-size:13pt; font-weight:normal; margin:0 0 6px 0.75cm; line-height:1.25; text-align:left; tab-stops:right dotted 16.8cm;">1. Sơ đồ luồng nghiệp vụ tổng quan (BPMN)<span style="mso-tab-count:1 dotted">	</span>X</p>
+    <p class="toc-entry toc-l2" style="font-family:'Times New Roman', Times, serif; font-size:13pt; font-weight:normal; margin:0 0 6px 0.75cm; line-height:1.25; text-align:left; tab-stops:right dotted 16.8cm;">2. Phân loại nhóm luồng &amp; sơ đồ luồng chính<span style="mso-tab-count:1 dotted">	</span>X</p>
+    <p class="toc-entry toc-l2" style="font-family:'Times New Roman', Times, serif; font-size:13pt; font-weight:normal; margin:0 0 6px 0.75cm; line-height:1.25; text-align:left; tab-stops:right dotted 16.8cm;">3. Danh sách chức năng &amp; Ma trận phân quyền<span style="mso-tab-count:1 dotted">	</span>X</p>
+    <p class="toc-entry toc-l2" style="font-family:'Times New Roman', Times, serif; font-size:13pt; font-weight:normal; margin:0 0 6px 0.75cm; line-height:1.25; text-align:left; tab-stops:right dotted 16.8cm;">4. Đặc tả giao diện dùng chung &amp; trạng thái hệ thống<span style="mso-tab-count:1 dotted">	</span>X</p>
+    <p class="toc-entry toc-l1" style="font-family:'Times New Roman', Times, serif; font-size:13pt; font-weight:bold; margin:0 0 6px 0; line-height:1.25; text-align:left; tab-stops:right dotted 16.8cm;">C. ĐẶC TẢ CHI TIẾT CÁC LUỒNG NGHIỆP VỤ<span style="mso-tab-count:1 dotted">	</span>X</p>
+    <p class="toc-entry toc-l2" style="font-family:'Times New Roman', Times, serif; font-size:13pt; font-weight:normal; margin:0 0 6px 0.75cm; line-height:1.25; text-align:left; tab-stops:right dotted 16.8cm;">1. [Tên Luồng 1]<span style="mso-tab-count:1 dotted">	</span>X</p>
+    <p class="toc-entry toc-l3" style="font-family:'Times New Roman', Times, serif; font-size:13pt; font-weight:normal; margin:0 0 6px 1.5cm; line-height:1.25; text-align:left; tab-stops:right dotted 16.8cm;">1.1 Đặc tả chi tiết<span style="mso-tab-count:1 dotted">	</span>X</p>
+    <p class="toc-entry toc-l3" style="font-family:'Times New Roman', Times, serif; font-size:13pt; font-weight:normal; margin:0 0 6px 1.5cm; line-height:1.25; text-align:left; tab-stops:right dotted 16.8cm;">1.2 Quy tắc nghiệp vụ<span style="mso-tab-count:1 dotted">	</span>X</p>
+    <p class="toc-entry toc-l3" style="font-family:'Times New Roman', Times, serif; font-size:13pt; font-weight:normal; margin:0 0 6px 1.5cm; line-height:1.25; text-align:left; tab-stops:right dotted 16.8cm;">1.3 Đặc tả giao diện<span style="mso-tab-count:1 dotted">	</span>X</p>
+    <p class="toc-entry toc-l3" style="font-family:'Times New Roman', Times, serif; font-size:13pt; font-weight:normal; margin:0 0 6px 1.5cm; line-height:1.25; text-align:left; tab-stops:right dotted 16.8cm;">1.4 Edge cases &amp; Mã lỗi<span style="mso-tab-count:1 dotted">	</span>X</p>
+    <p class="toc-entry toc-l2" style="font-family:'Times New Roman', Times, serif; font-size:13pt; font-weight:normal; margin:0 0 6px 0.75cm; line-height:1.25; text-align:left; tab-stops:right dotted 16.8cm;">2. [Tên Luồng 2] (nếu có)<span style="mso-tab-count:1 dotted">	</span>X</p>
+    <p class="toc-entry toc-l1" style="font-family:'Times New Roman', Times, serif; font-size:13pt; font-weight:bold; margin:0 0 6px 0; line-height:1.25; text-align:left; tab-stops:right dotted 16.8cm;">D. TRƯỜNG HỢP LỖI &amp; THÔNG BÁO HỆ THỐNG<span style="mso-tab-count:1 dotted">	</span>X</p>
+    <p class="toc-entry toc-l2" style="font-family:'Times New Roman', Times, serif; font-size:13pt; font-weight:normal; margin:0 0 6px 0.75cm; line-height:1.25; text-align:left; tab-stops:right dotted 16.8cm;">1. Nguyên tắc hiển thị lỗi &amp; retry<span style="mso-tab-count:1 dotted">	</span>X</p>
+    <p class="toc-entry toc-l2" style="font-family:'Times New Roman', Times, serif; font-size:13pt; font-weight:normal; margin:0 0 6px 0.75cm; line-height:1.25; text-align:left; tab-stops:right dotted 16.8cm;">2. Trạng thái lỗi dùng chung<span style="mso-tab-count:1 dotted">	</span>X</p>
+    <p class="toc-entry toc-l2" style="font-family:'Times New Roman', Times, serif; font-size:13pt; font-weight:normal; margin:0 0 6px 0.75cm; line-height:1.25; text-align:left; tab-stops:right dotted 16.8cm;">3. Bảng mã lỗi dùng chung<span style="mso-tab-count:1 dotted">	</span>X</p>
+    <p class="toc-entry toc-l1" style="font-family:'Times New Roman', Times, serif; font-size:13pt; font-weight:bold; margin:0 0 6px 0; line-height:1.25; text-align:left; tab-stops:right dotted 16.8cm;">E. YÊU CẦU PHI CHỨC NĂNG<span style="mso-tab-count:1 dotted">	</span>X</p>
+    <p class="toc-entry toc-l1" style="font-family:'Times New Roman', Times, serif; font-size:13pt; font-weight:bold; margin:0 0 6px 0; line-height:1.25; text-align:left; tab-stops:right dotted 16.8cm;">F. PHỤ LỤC &amp; TÀI LIỆU THAM KHẢO<span style="mso-tab-count:1 dotted">	</span>X</p>
 </div>
 
 <!-- ============================================================ -->
@@ -496,17 +496,17 @@
     </thead>
     <tbody>
         <tr>
-            <td style="text-align:center;">[MÔ-ĐUN]-BR-01</td>
+            <td style="text-align:center;">BR-01</td>
             <td>[Tên quy tắc 1]</td>
             <td>[Mô tả chi tiết logic, điều kiện, nguồn cấu hình]</td>
         </tr>
         <tr>
-            <td style="text-align:center;">[MÔ-ĐUN]-BR-02</td>
+            <td style="text-align:center;">BR-02</td>
             <td>[Tên quy tắc 2]</td>
             <td>[Mô tả chi tiết logic]</td>
         </tr>
         <tr>
-            <td style="text-align:center;">[MÔ-ĐUN]-BR-03</td>
+            <td style="text-align:center;">BR-03</td>
             <td>PTTT động &amp; COD vùng cấm</td>
             <td>Danh sách PTTT do QLCS/Backend khai báo; FE render theo dữ liệu trả về. COD ẩn/disable nếu địa chỉ thuộc vùng không hỗ trợ thu hộ.</td>
         </tr>
@@ -534,7 +534,7 @@
             <td><b>Phương thức thanh toán</b></td>
             <td>Checkout</td>
             <td style="text-align:center;">Có</td>
-            <td>Danh sách động từ QLCS; COD ẩn ở vùng cấm ([MÔ-ĐUN]-BR-03).</td>
+            <td>Danh sách động từ QLCS; COD ẩn ở vùng cấm (BR-03).</td>
         </tr>
         <tr>
             <td><b>Hoàn tất đơn hàng</b></td>
@@ -752,7 +752,7 @@
     <li>Sơ đồ BPMN: diagrams/[tên_flow]_bpmn.svg (generator: diagrams/gen_[tên]_bpmn.py)</li>
     <li>URD liên quan: [Danh sách các URD khác cùng hệ thống]</li>
     <li>Tài liệu đặc tả API tích hợp (SPF / CRM / Payment / Product Hub): [Chèn link]</li>
-    <li>Quy ước mã: BR theo luồng ([PREFIX]-BR-nn); mã lỗi ERR_{LUỒNG}_{NN}; thông điệp thành công MSG_{LUỒNG}_OK</li>
+    <li>Quy ước mã: BR bắt đầu từ BR-01, BR-02... (reset mỗi bảng nghiệp vụ mới, không thêm tiền tố); mã lỗi ERR_{LUỒNG}_{NN}; thông điệp thành công MSG_{LUỒNG}_OK</li>
 </ul>
 
 <!-- ============================================================ -->
@@ -817,7 +817,7 @@
 
 ### ✅ Business Rules
 - [ ] BR viết dạng **bảng 3 cột** (Mã | Tên quy tắc | Nội dung) — KHÔNG dùng `alert-box`
-- [ ] Mã BR theo prefix luồng: `[PREFIX]-BR-01`, `[PREFIX]-BR-02`... liên tục không gãy số
+- [ ] Mã BR chuẩn Global Rule 23: `BR-01`, `BR-02`... (không thêm tiền tố, bắt đầu lại từ `BR-01` cho mỗi bảng quy tắc nghiệp vụ của tính năng mới)
 - [ ] Cập nhật mọi cross-reference khi thêm/xóa rule
 
 ### ✅ Edge Cases & Mã lỗi
@@ -973,7 +973,7 @@ print('data:image/png;base64,' + b64)
 | End Event | Vòng tròn **đậm** (đỏ) | Mỗi kết cục một end riêng |
 | Task / Activity | Chữ nhật **bo góc** | Một hành động |
 | Exclusive Gateway | Hình **thoi** gắn ký hiệu **×** | Rẽ nhánh loại trừ (Yes/No) |
-| Text Annotation | Khối **nét đứt** | Gắn mã `[PREFIX-BR-nn]` cạnh bước liên quan |
+| Text Annotation | Khối **nét đứt** | Gắn mã `BR-xx` cạnh bước liên quan |
 | Sequence Flow | Mũi tên **liền** | Luồng tuần tự |
 | Back / Retry flow | Mũi tên **nét đứt** | Quay về điều chỉnh / thử lại |
 | Pool / Lane | Băng dọc có tiêu đề | 1 lane / tác nhân: KH · FE · BE & Tích hợp |
@@ -1142,7 +1142,7 @@ def build(title, N, E, BACK, ANNOT, nrows, outfile):
                      vẽ đi vòng ngoài bên trái lane 0
     ANNOT   : list — text annotation [(text, anchor_node_id, side)]
                      side: 'r' (phải lane) hoặc 'l' (trái lane)
-                     text: dùng '\n' xuống dòng; gắn mã [MODULE-BR-nn]
+                     text: dùng '\n' xuống dòng; gắn mã BR-nn
     nrows   : int  — số hàng tổng cộng (= max row trong N + 1)
     outfile : str  — đường dẫn SVG xuất ra
     """
@@ -1318,8 +1318,8 @@ BACK1 = [
 ]
 ANNOT1 = [
     # (text_annotation,                                          anchor_node, side)
-    ("[MODULE-BR-01] [Mô tả quy tắc nghiệp vụ liên quan].\n[Điều kiện áp dụng].", "f1", "r"),
-    ("[MODULE-BR-02] [Mô tả quy tắc thứ 2].\n[Logic xử lý].",                     "b1", "r"),
+    ("BR-01 [Mô tả quy tắc nghiệp vụ liên quan].\n[Điều kiện áp dụng].", "f1", "r"),
+    ("BR-02 [Mô tả quy tắc thứ 2].\n[Logic xử lý].",                     "b1", "r"),
 ]
 build(
     "SƠ ĐỒ BPMN TỔNG QUAN — [TÊN MODULE / LUỒNG NGHIỆP VỤ] (FPT.VN)",
@@ -1370,7 +1370,7 @@ build(
 ```python
 # Format: (text, anchor_node_id, side)
 # text: xuống dòng bằng \n; side: "r"=phải lane, "l"=trái lane
-("[MODULE-BR-03] Logic ràng buộc.\nĐiều kiện áp dụng thêm.", "node_id", "r"),
+("BR-03 Logic ràng buộc.\nĐiều kiện áp dụng thêm.", "node_id", "r"),
 ```
 
 #### Điều chỉnh khi sơ đồ bị lệch / tràn

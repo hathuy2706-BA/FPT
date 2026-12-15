@@ -27,9 +27,10 @@ skill-po/
 
 ---
 
-### ⚠️ QUY CHUẨN LƯU TRỮ HÌNH ẢNH NGHIỆP VỤ PO
-- **Thư mục lưu trữ duy nhất**: Toàn bộ hình ảnh, biểu đồ liên quan đến nghiệp vụ PO (Roadmap, Backlog Chart, Milestone, Release Timeline) sau này khi tạo mới **BẮT BUỘC PHẢI LƯU VÀO THƯ MỤC `docs/images/po/`**.
-- Không lưu ảnh rải rác ngoài thư mục gốc hay thư mục khác.
+### ⚠️ QUY CHUẨN LƯU TRỮ HÌNH ẢNH & TÀI LIỆU NGHIỆP VỤ PO
+- **Hình ảnh PO**: Toàn bộ hình ảnh, biểu đồ liên quan đến nghiệp vụ PO (Roadmap, Backlog Chart, Milestone, Release Timeline) **BẮT BUỘC lưu vào `thuyttdoc/pic-po/`**.
+- **Bảng tính, script & file Roadmap**: **BẮT BUỘC lưu vào `thuyttdoc/roadmap/`** (cập nhật trực tiếp trên file/script gốc, không tự ý tạo file script bản sao mới trừ khi có yêu cầu).
+- Không lưu ảnh hay file rải rác ngoài thư mục gốc hay thư mục khác.
 
 ## 2. NĂNG LỰC CỐT LÕI CỦA PRODUCT OWNER FPT
 

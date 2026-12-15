@@ -40,8 +40,17 @@ skill-ba/
 
 
 ### ⚠️ QUY CHUẨN LƯU TRỮ HÌNH ẢNH SƠ ĐỒ BA
-- **Thư mục lưu trữ duy nhất**: Toàn bộ sơ đồ luồng nghiệp vụ (Flowchart, BPMN 2.0, Sequence Diagram, State Machine) sau này khi render ra file ảnh (.png, .svg) **BẮT BUỘC PHẢI LƯU VÀO THƯ MỤC **.
-- Không lưu ảnh rải rác ngoài thư mục gốc hay thư mục khác.
+- **Thư mục lưu trữ duy nhất**:
+  - Sơ đồ & ảnh nghiệp vụ BA (Flowchart, BPMN 2.0, Sequence Diagram, State Machine) khi render ra `.png`, `.svg` **BẮT BUỘC lưu vào `thuyttdoc/pic-ba/`** (nền trắng `bgcolor="white"`).
+  - Toàn bộ tài liệu đặc tả nghiệp vụ (`BRD_*.doc`, `prd_*.doc`, `urd_*.doc`, Tech Spec) **BẮT BUỘC lưu vào `thuyttdoc/doc/`** (hoặc cập nhật trực tiếp file gốc theo yêu cầu, không tạo file bản sao dư thừa).
+- Không lưu ảnh hoặc tài liệu rải rác ngoài thư mục gốc hay thư mục khác.
+
+### 🛡️ CỔNG KIỂM SOÁT TRƯỚC & SAU KHI LÀM VIỆC (BẮT BUỘC)
+1. **Trước khi chạm vào file**: Đọc `~/.gemini/GEMINI.md`, `CLAUDE.md`, xác định rõ chế độ yêu cầu:
+   - *Chế độ A — Chỉ sửa nội dung*: GIỮ NGUYÊN 100% layout/CSS/style gốc của tài liệu.
+   - *Chế độ B — Chỉ sửa format/layout*: GIỮ NGUYÊN 100% nội dung câu chữ gốc.
+   - *Chế độ C — Tạo mới theo template*: Đọc đúng template chuẩn (`prd_new.docx` cho PRD, `urd-template.md` cho URD, `us-template.md` cho US).
+2. **Sau khi xuất/sửa file**: Bắt buộc chạy `python3 .agent/scripts/audit_deliverable.py <đường_dẫn_file>` để kiểm tra font (`Times New Roman`), cỡ chữ (`13pt` detail, `16/15/14pt Bold` tiêu đề), độ rộng bảng, mã `BR-01`, TOC và loại bỏ mọi lỗi trước khi báo cáo kết quả.
 
 ## 2. BẢN ĐỒ KỸ NĂNG & QUY TRÌNH BA STEP-BY-STEP
 
@@ -81,6 +90,6 @@ skill-ba/
 ---
 
 ## 3. BẢNG TRA CỨU TÀI LIỆU & TEMPLATES DÙNG CHUNG CỦA BA
-- **Template URD mẫu**: `skill-ba/ba-senior/templates/urd-template.md`
-- **Template User Story**: `skill-ba/ba-senior/templates/templateus.doc`
-- **Template PRD chuẩn**: `skill-ba/ba-senior/templates/prd_new.docx`
+- **Template URD mẫu**: `.agent/skills/skill-ba/ba-senior/templates/urd-template.md`
+- **Template User Story**: `.agent/skills/skill-ba/ba-senior/templates/templateus.doc` (và `us-template.md`)
+- **Template PRD chuẩn**: `.agent/skills/skill-ba/ba-senior/templates/prd_new.docx`

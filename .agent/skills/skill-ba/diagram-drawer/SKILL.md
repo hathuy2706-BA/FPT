@@ -5,7 +5,7 @@ description: Skill chuyên dụng để thiết kế và vẽ 3 loại sơ đồ
 
 # Skill Vẽ Sơ Đồ Hệ Thống & Trực Quan Hóa (Diagram Drawer)
 
-Skill này hướng dẫn chi tiết cách thiết kế sơ đồ dạng Mermaid (đặc biệt là Sequence Diagram) theo chuẩn giao diện nền tối (Dark Theme), xuất ra ảnh PNG/SVG chất lượng cao và trình bày tài liệu theo đúng cấu trúc template chuẩn của dự án.
+Skill này hướng dẫn chi tiết cách thiết kế sơ đồ BPMN 2.0, Flowchart Swimlane và UML Sequence Diagram theo **chuẩn NỀN TRẮNG (White Background — Global Rule 16)**, đường nét thẳng/vuông góc không đè chữ (tuân thủ `.agent/rules/bpmn-best-practices.md`), xuất ra ảnh PNG/SVG chất lượng cao vào `thuyttdoc/pic-ba/` và nhúng gọn trong khung tài liệu chuẩn của dự án.
 
 ---
 

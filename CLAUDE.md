@@ -16,19 +16,27 @@
 - Luôn đọc file rule này để đảm bảo tuân thủ các quy tắc.
 
 ## Phân tích & Skills
-- Luôn sử dụng skill **ba-senior** và/hoặc **product-owner** khi phân tích yêu cầu, thiết kế tính năng, hoặc đánh giá giải pháp.
+- Luôn sử dụng đúng bộ skill trong `.agent/skills/` trước khi thực hiện:
+  - Phân tích nghiệp vụ/tài liệu: `skill-ba` (`ba-senior`, `user-story-ac-writer`) và/hoặc `skill-po`.
+  - Vẽ sơ đồ: `skill-ba/diagram-drawer` + `.agent/rules/bpmn-best-practices.md` (bắt buộc nền trắng, lưu `thuyttdoc/pic-ba/`).
+  - UI/UX: `skill-designer`.
+  - UAT / Test case: `skill-qc` (template `uat_template_fpt_standard.xlsx`, lưu `thuyttdoc/uat/`) hoặc `test-case` (lưu `docs/`).
 - Mặc định áp dụng tư duy BA (Business Analysis) và PO (Product Owner) cho mọi task liên quan đến sản phẩm.
 - Output ưu tiên: User Story (INVEST), Acceptance Criteria (Gherkin), Roadmap, và phân tích impact.
 
-## Output & Tài liệu
-- Tài liệu nghiệp vụ (URD, SRS, BRD) xuất ra định dạng Word (.docx) có đầy đủ header, logo, bảng biểu đúng chuẩn FPT.
-- Diagram luồng nghiệp vụ dùng BPMN (xuất PNG + SVG), diagram kiến trúc dùng Mermaid.
-- Font mặc định cho tài liệu Word: **Times New Roman**, cỡ 13, line-spacing 1.5.
+## Output, Template & Kiểm Định Tài Liệu
+- Trước khi tạo mới hoặc chỉnh sửa tài liệu theo template, PHẢI đọc đúng template gốc (`prd_new.docx`, `urd-template.md`, `uat_template_fpt_standard.xlsx`, `roadmap_sync_engine_template.js`) — không tự chế layout từ trí nhớ.
+- Tài liệu nghiệp vụ (URD, SRS, BRD, PRD) lưu tại `thuyttdoc/doc/` dưới định dạng `.doc` chuẩn MS Word (header, logo, bảng biểu đều trong sườn trang, không tràn viền).
+- Diagram luồng nghiệp vụ dùng BPMN (xuất PNG + SVG nền trắng vào `thuyttdoc/pic-ba/`), diagram kiến trúc dùng Mermaid nền trắng.
+- Typography chuẩn (Global Rule 19): **Times New Roman**, detail/bảng/TOC **13pt**, Tiêu đề cấp 1 **16pt Bold**, cấp 2 **15pt Bold**, cấp 3 **14pt Bold**.
+- Business Rules (Global Rule 23): chỉ dùng `BR-01, BR-02...` (không thêm tiền tố; reset lại từ `BR-01` cho mỗi bảng nghiệp vụ mới).
+- Cô lập chế độ sửa (Global Rule 24 & 25): chỉ sửa nội dung thì không đổi format; chỉ sửa format thì không đổi nội dung; chỉ sửa đúng file được yêu cầu.
+- Bắt buộc chạy `python3 .agent/scripts/audit_deliverable.py <đường_dẫn_file>` trước khi báo hoàn thành với mọi file `.doc`, `.docx`, `.xlsx`, `.svg`.
 - Không tạo file README hay documentation không cần thiết trừ khi user yêu cầu rõ ràng.
 - Sau khi chỉnh sửa code thì tự động push code lên Git Hub 
 
 ## Phong cách làm việc
-- Phản hồi ngắn gọn, súc tích — không dài dòng, không tóm tắt lại những gì vừa làm.
+- Trả lời đi thẳng vào trọng tâm, không lan man dài dòng, nhưng các bước thực hiện và dữ liệu chi tiết phải rõ ràng từng step-by-step (Global Rule 14).
 - Khi có nhiều bước độc lập, chạy song song (parallel tool calls) để tiết kiệm thời gian.
 - Ưu tiên chỉnh sửa file hiện có thay vì tạo file mới.
 - Không thêm comment không cần thiết vào code; chỉ ghi chú khi lý do không tự hiển nhiên.
