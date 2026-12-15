@@ -28,7 +28,7 @@
 - Trước khi tạo mới hoặc chỉnh sửa tài liệu theo template, PHẢI đọc đúng template gốc (`prd_new.docx`, `urd-template.md`, `uat_template_fpt_standard.xlsx`, `roadmap_sync_engine_template.js`) — không tự chế layout từ trí nhớ.
 - Tài liệu nghiệp vụ (URD, SRS, BRD, PRD) lưu tại `thuyttdoc/doc/` dưới định dạng `.doc` chuẩn MS Word (header, logo, bảng biểu đều trong sườn trang, không tràn viền).
 - Diagram luồng nghiệp vụ dùng BPMN (xuất PNG + SVG nền trắng vào `thuyttdoc/pic-ba/`), diagram kiến trúc dùng Mermaid nền trắng.
-- Typography chuẩn (Global Rule 19): **Times New Roman**, detail/bảng/TOC **13pt**, Tiêu đề cấp 1 **16pt Bold**, cấp 2 **15pt Bold**, cấp 3 **14pt Bold**.
+- Typography chuẩn (Global Rule 19): **Times New Roman**, **line-spacing 1.15**, detail/bảng/TOC **13pt**, Tiêu đề cấp 1 **16pt Bold**, cấp 2 **15pt Bold**, cấp 3 **14pt Bold**.
 - Business Rules (Global Rule 23): chỉ dùng `BR-01, BR-02...` (không thêm tiền tố; reset lại từ `BR-01` cho mỗi bảng nghiệp vụ mới).
 - Cô lập chế độ sửa (Global Rule 24 & 25): chỉ sửa nội dung thì không đổi format; chỉ sửa format thì không đổi nội dung; chỉ sửa đúng file được yêu cầu.
 - Bắt buộc chạy `python3 .agent/scripts/audit_deliverable.py <đường_dẫn_file>` trước khi báo hoàn thành với mọi file `.doc`, `.docx`, `.xlsx`, `.svg`.

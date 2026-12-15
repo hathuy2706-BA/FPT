@@ -37,7 +37,7 @@ Khi user yêu cầu đưa sơ đồ BPMN lên Figma board để lưu trữ/chia 
 - **Chỉ cập nhật nội dung**: TUYỆT ĐỐI giữ nguyên format/CSS/layout hiện có của file, chỉ sửa phần nội dung được yêu cầu và các phần liên quan trực tiếp (Global Rule 24 & 25).
 - **Chỉ chỉnh sửa format/layout**: TUYỆT ĐỐI giữ nguyên nội dung câu chữ, không thêm/bớt/viết lại nghiệp vụ.
 - **Tạo mới hoặc chuẩn hóa theo template**: Lưu vào `thuyttdoc/doc/`, copy đúng cấu trúc template (`prd_new.docx` cho PRD, `templates/urd-template.md` cho URD).
-- **Font & Cỡ chữ chuẩn (Global Rule 19)**: Toàn bộ tài liệu dùng **`Times New Roman`**; detail/nội dung bảng/TOC **`13pt`**; Tiêu đề cấp 1 **`16pt Bold`**; Tiêu đề cấp 2 **`15pt Bold`**; Tiêu đề cấp 3 **`14pt Bold`**.
+- **Font & Cỡ chữ chuẩn (Global Rule 19)**: Toàn bộ tài liệu dùng **`Times New Roman`**, **`line-spacing 1.15`**; detail/nội dung bảng/TOC **`13pt`**; Tiêu đề cấp 1 **`16pt Bold`**; Tiêu đề cấp 2 **`15pt Bold`**; Tiêu đề cấp 3 **`14pt Bold`**.
 - **Chốt chặn kiểm định**: Sau khi xuất hoặc sửa file `.doc`/`.docx`, bắt buộc chạy `python3 .agent/scripts/audit_deliverable.py <file>` để xác nhận 0 lỗi font/cỡ chữ/bảng tràn lề/BR prefix/placeholder trước khi trả kết quả.
 
 #### 1. Định dạng file output

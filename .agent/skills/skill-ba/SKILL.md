@@ -50,7 +50,7 @@ skill-ba/
    - *Chế độ A — Chỉ sửa nội dung*: GIỮ NGUYÊN 100% layout/CSS/style gốc của tài liệu.
    - *Chế độ B — Chỉ sửa format/layout*: GIỮ NGUYÊN 100% nội dung câu chữ gốc.
    - *Chế độ C — Tạo mới theo template*: Đọc đúng template chuẩn (`prd_new.docx` cho PRD, `urd-template.md` cho URD, `us-template.md` cho US).
-2. **Sau khi xuất/sửa file**: Bắt buộc chạy `python3 .agent/scripts/audit_deliverable.py <đường_dẫn_file>` để kiểm tra font (`Times New Roman`), cỡ chữ (`13pt` detail, `16/15/14pt Bold` tiêu đề), độ rộng bảng, mã `BR-01`, TOC và loại bỏ mọi lỗi trước khi báo cáo kết quả.
+2. **Sau khi xuất/sửa file**: Bắt buộc chạy `python3 .agent/scripts/audit_deliverable.py <đường_dẫn_file>` để kiểm tra font (`Times New Roman`), giãn dòng (`line-spacing 1.15`), cỡ chữ (`13pt` detail, `16/15/14pt Bold` tiêu đề), độ rộng bảng, mã `BR-01`, TOC và loại bỏ mọi lỗi trước khi báo cáo kết quả.
 
 ## 2. BẢN ĐỒ KỸ NĂNG & QUY TRÌNH BA STEP-BY-STEP
 

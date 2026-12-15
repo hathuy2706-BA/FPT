@@ -13,7 +13,7 @@
 16. Các sơ đồ phải sử dụng skill `skill-ba/diagram-drawer` và `.agent/rules/bpmn-best-practices.md` để vẽ cho đúng tiêu chuẩn (sử dụng nền trắng, lưu vào `thuyttdoc/pic-ba/`)
 17. Khi sử dụng template về các phần format hãy đọc đúng skill và file template gốc (`prd_new.docx`, `urd-template.md`, `uat_template_fpt_standard.xlsx`, `roadmap_sync_engine_template.js`) để thực hiện cho giống template mẫu
 18. Sau khi thực hiện yêu cầu, kiểm tra các file rác và xoá bỏ dữ liệu rác
-19. Toàn bộ tài liệu URD, BRD, PRD (tài liệu của BA) sử dụng Fonts "Times New Roman", font size 13 cho detail/bảng/mục lục, còn các tiêu đề tăng dần theo cấp: Tiêu đề 1 size 16, Tiêu đề level 2 size 15, level 3 size 14, các tiêu đề phải in đậm (Bold)
+19. Toàn bộ tài liệu URD, BRD, PRD (tài liệu của BA) sử dụng Fonts "Times New Roman", line-spacing 1.15, font size 13 cho detail/bảng/mục lục, còn các tiêu đề tăng dần theo cấp: Tiêu đề 1 size 16, Tiêu đề level 2 size 15, level 3 size 14, các tiêu đề phải in đậm (Bold)
 21. Các tác vụ của file tài liệu (sơ đồ, mục lục, bảng...) phải được cố định đồng đều về canh lề trang, đủ trong sườn tài liệu, không thụt ra/vào và không tràn viền
 22. Trước khi xoá 1 tác vụ nào đó phải hỏi ý kiến tôi trước, và chỉ được xoá nội dung thuộc về ứng dụng, không được xoá thông tin/file riêng máy tính cá nhân
 23. Đối với quy tắc nghiệp vụ chỉ dùng `BR-01`, `BR-02`..., không đặt thêm bất kỳ text/tiền tố nào thêm; bắt đầu 1 bảng quy tắc nghiệp vụ mới là reset lại từ `BR-01`

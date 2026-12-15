@@ -38,7 +38,7 @@ def main():
             "5) CHỐT CHẶN KIỂM ĐỊNH TRƯỚC KHI TRẢ KẾT QUẢ:\n"
             "   - Với mọi file .doc/.docx/.xlsx/.svg vừa tạo hoặc sửa, PHẢI chạy:\n"
             "     python3 /Users/hathuy/Documents/FPT-1/.agent/scripts/audit_deliverable.py <đường_dẫn_file>\n"
-            "   - Khắc phục hết ERROR (font Times New Roman, detail 13pt, H1/H2/H3 16/15/14pt Bold, bảng không tràn viền, mã BR-01 không tiền tố, SVG nền trắng) trước khi báo hoàn tất."
+            "   - Khắc phục hết ERROR (font Times New Roman, line-spacing 1.15, detail 13pt, H1/H2/H3 16/15/14pt Bold, bảng không tràn viền, mã BR-01 không tiền tố, SVG nền trắng, UAT Excel đủ 4 sheet & công thức Dashboard chuẩn) trước khi báo hoàn tất."
         )
         response = {
             "injectSteps": [

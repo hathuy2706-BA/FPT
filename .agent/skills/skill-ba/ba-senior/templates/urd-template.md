@@ -20,8 +20,8 @@
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <title>FPT.VN URD - [TÊN HỆ THỐNG]</title>
 <style>
-    /* ===== TYPOGRAPHY (Global Rule 19: Times New Roman; detail 13pt; H1 16pt, H2 15pt, H3 14pt Bold) ===== */
-    body { font-family: 'Times New Roman', Times, serif; line-height: 1.5; color: #000000; font-size: 13pt; }
+    /* ===== TYPOGRAPHY (Global Rule 19: Times New Roman; line-spacing 1.15; detail 13pt; H1 16pt, H2 15pt, H3 14pt Bold) ===== */
+    body { font-family: 'Times New Roman', Times, serif; line-height: 1.15; color: #000000; font-size: 13pt; }
 
     /* ===== ĐÁNH SỐ TRANG (MS WORD) ===== */
     @page Section1 {
