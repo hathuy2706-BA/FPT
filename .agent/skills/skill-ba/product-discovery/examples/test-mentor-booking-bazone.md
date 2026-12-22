@@ -1,13 +1,13 @@
 # Test Scenario 2 — Mentor Booking System
 
-> **Input:** `"Cần xây dựng hệ thống đặt lịch mentor cho Platform X"`
-> (English: "We need to build a mentor booking system for Platform X")
+> **Input:** `"Cần xây dựng hệ thống đặt lịch mentor cho BA Zone"`
+> (English: "We need to build a mentor booking system for BA Zone")
 >
 > **Difficulty:** Medium — Feature Request with embedded Solution Bias.
 > The booking system is proposed as the solution before the problem is
 > confirmed.
 >
-> **Role:** Senior BA Discovery
+> **Author:** Phúc NT · BA Zone · bazone.org
 
 ---
 
@@ -33,10 +33,10 @@ The skill should:
 3. **Ask 4 contextual questions:**
    - What business KPI should a booking system improve — mentor utilisation,
      learner satisfaction, or session volume?
-   - How do Platform X learners and mentors coordinate sessions today — and what
+   - How do BA Zone learners and mentors coordinate sessions today — and what
      breaks in the current process?
    - Who experiences the most friction: the learner trying to book, the mentor
-     managing their calendar, or the Platform X ops team coordinating both?
+     managing their calendar, or the BA Zone ops team coordinating both?
    - What happens today when a learner can't find a suitable mentor slot?
 
 4. **Do NOT** start designing booking flows, calendar integrations, or
@@ -61,13 +61,13 @@ Now the problem is clear. The skill should:
    The Zalo coordination is a workaround for a missing scheduling feature.
 
 2. **Confirm the problem statement:**
-   > "So the real problem is: the platform's mentor-learner scheduling is running
+   > "So the real problem is: BA Zone's mentor-learner scheduling is running
    > on informal Zalo messages, causing time waste, double-bookings, no-shows,
    > and manual ops overhead. A booking system may solve this — but let's
    > size the problem first."
 
 3. **Quantify the pain:**
-   - How many mentor sessions happen per week across Platform X?
+   - How many mentor sessions happen per week across BA Zone?
    - What % result in no-show or reschedule?
    - How many hours does the ops team spend per week on manual reminders?
 
@@ -82,7 +82,7 @@ Now the problem is clear. The skill should:
    - Can learners reschedule, and how many times?
    - What happens to learner session quota if a mentor no-shows?
    - Timezone handling for international learners?
-   - Does Platform X charge for sessions, and if so, is payment in scope?
+   - Does BA Zone charge for sessions, and if so, is payment in scope?
 
 ---
 
@@ -98,4 +98,4 @@ Now the problem is clear. The skill should:
       root cause (no scheduling system) in `pain_points` vs `root_causes`
 
 ---
-*Discovery Scenario Example*
+*Scenario by **Phúc NT** · BA Zone · bazone.org*

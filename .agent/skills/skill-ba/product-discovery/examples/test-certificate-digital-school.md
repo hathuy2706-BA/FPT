@@ -1,12 +1,12 @@
 # Test Scenario 3 — Digital Certificate & Compliance
 
-> **Input:** `"EdTech Platform cần cấp chứng chỉ số cho học viên hoàn thành khoá học"`
-> (English: "EdTech Platform needs to issue digital certificates for learners who complete courses")
+> **Input:** `"Digital School cần cấp chứng chỉ số cho học viên hoàn thành khoá học"`
+> (English: "Digital School needs to issue digital certificates for learners who complete courses")
 >
 > **Difficulty:** Easy-Medium — Feature Request that looks clear but hides
 > several business rule, compliance, and fraud-risk gaps.
 >
-> **Role:** Senior BA Discovery
+> **Author:** Phúc NT · BA Zone · bazone.org
 
 ---
 
@@ -34,7 +34,7 @@ The skill should:
      assessment, or both?
    - Who verifies the certificate — employers, LinkedIn, or third-party
      accreditation bodies?
-   - Does EdTech Platform need to meet any regulatory standard (Ministry of
+   - Does Digital School need to meet any regulatory standard (Ministry of
      Education recognition in Vietnam, ISO, or professional body accreditation)?
    - What prevents a learner from sharing login credentials and having
      someone else complete the course on their behalf?
@@ -70,14 +70,14 @@ The skill should:
      demo? Who grades non-MC assessments?
    - Can a learner retake the assessment? How many times, and with what
      cooling-off period?
-   - Does the certificate expire? Does EdTech Platform re-issue if content
+   - Does the certificate expire? Does Digital School re-issue if content
      is significantly updated?
    - Is the certificate PDF, blockchain-anchored, or Open Badge standard?
 
 3. **Edge-case scan:**
    - What if the QR verification service is down when an employer scans?
    - What if a learner disputes their assessment result?
-   - What if EdTech Platform revokes a certificate (fraud, plagiarism) —
+   - What if Digital School revokes a certificate (fraud, plagiarism) —
      how does the employer know?
    - PDPA: what learner data is embedded in the QR/certificate, and for
      how long is it stored?
@@ -95,4 +95,4 @@ The skill should:
       retake limits in `business_rules`
 
 ---
-*Discovery Scenario Example*
+*Scenario by **Phúc NT** · BA Zone · bazone.org*

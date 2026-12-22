@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """
-BPMN Generator Template — Chuẩn Nghiệp Vụ BA
+BPMN Generator Template — Chuẩn FPT Telecom
 ============================================
+Nguồn gốc: chuẩn hoá từ diagrams/gen_cart_bpmn.py (URD Giỏ hàng & Checkout đa SP).
 
 Cách dùng:
   1. Copy file này → diagrams/gen_[tên]_bpmn.py
@@ -29,9 +30,9 @@ LANE_X    = {0: LEFT_PAD, 1: LEFT_PAD + LANE_W, 2: LEFT_PAD + 2 * LANE_W}
 LANES = [
     ("[LANE 0 — VD: KHÁCH HÀNG (CUSTOMER)]",
      LANE_X[0], LANE_W, "#1f4e78", "#eef3fb"),
-    ("[LANE 1 — VD: WEBSITE / APP (FRONTEND)]",
+    ("[LANE 1 — VD: WEBSITE FPT.VN (FRONTEND)]",
      LANE_X[1], LANE_W, "#2e75b6", "#eef7fd"),
-    ("[LANE 2 — VD: BACKEND & TÍCH HỢP]",
+    ("[LANE 2 — VD: BACKEND & TÍCH HỢP (SPF · CRM · Payment · Product Hub)]",
      LANE_X[2], LANE_W, "#7030a0", "#f6f0fb"),
 ]
 LANE_COLOR = {0: "#1f4e78", 1: "#2e75b6", 2: "#7030a0"}  # màu viền node khớp lane
@@ -261,7 +262,7 @@ N1 = {
     "g_check":    (2,    4,   "c",  "gw",    "[Điều kiện\nrẽ nhánh?]"),
     "k2":         (0,    5,   "c",  "task",  "[Hành động KH 2]\n[Sau rẽ nhánh]"),
     "f2":         (1,    6,   "c",  "task",  "[Hiển thị kết quả\nFE]"),
-    "b2":         (2,    7,   "c",  "task",  "[Tạo đơn / Kích hoạt\ntrên hệ thống lõi]"),
+    "b2":         (2,    7,   "c",  "task",  "[Tạo đơn / Kích hoạt\ntrên SPF]"),
     "f3":         (1,    8,   "c",  "task",  "Thank You / Xác nhận\n[Mã đơn · Trạng thái]"),
     "end":        (0,    9,   "c",  "end",   "Hoàn tất\n[Mô tả kết thúc]"),
 }
@@ -292,7 +293,7 @@ ANNOT1 = [
 ]
 
 build(
-    title="SƠ ĐỒ BPMN TỔNG QUAN — [TÊN MODULE / LUỒNG NGHIỆP VỤ]",
+    title="SƠ ĐỒ BPMN TỔNG QUAN — [TÊN MODULE / LUỒNG NGHIỆP VỤ] (FPT.VN)",
     N=N1, E=E1, BACK=BACK1, ANNOT=ANNOT1,
     nrows=10,   # = max(row trong N1) + 1
     outfile="diagrams/[tên]_overview_bpmn.svg",

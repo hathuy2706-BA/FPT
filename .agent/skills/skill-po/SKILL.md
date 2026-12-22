@@ -1,12 +1,12 @@
 ---
 name: skill-po
-description: Bộ kỹ năng toàn diện dành cho Product Owner (PO) chuyên nghiệp. Hợp nhất các năng lực cốt lõi: Định hình Tầm nhìn Sản phẩm (Product Vision & Strategy), Quản trị & Ưu tiên Product Backlog (Value-driven Prioritization), Thiết kế Product Roadmap Pixel-Perfect & Luồng Đồng Bộ Tự Động Data (Roadmap & Realtime Sync Engine), Định nghĩa Tiêu chí Chấp nhận Kinh doanh, và Ký duyệt Nghiệm thu Chấp thuận Người dùng (Overall UAT Decision).
+description: Bộ kỹ năng toàn diện dành cho Product Owner (PO) chuyên nghiệp tại FPT Telecom. Hợp nhất các năng lực cốt lõi: Định hình Tầm nhìn Sản phẩm (Product Vision & Strategy), Quản trị & Ưu tiên Product Backlog (Value-driven Prioritization), Thiết kế Product Roadmap Pixel-Perfect & Luồng Đồng Bộ Tự Động Data (Roadmap & Realtime Sync Engine), Định nghĩa Tiêu chí Chấp nhận Kinh doanh, và Ký duyệt Nghiệm thu Chấp thuận Người dùng (Overall UAT Decision).
 ---
 
 # BỘ KỸ NĂNG PRODUCT OWNER (SKILL-PO)
 
-> **Mã hiệu vai trò**: `PO-CORE`  
-> **Phạm vi**: Quản trị sản phẩm số & Hệ sinh thái doanh nghiệp  
+> **Mã hiệu vai trò**: `PO-CORE-FTEL`  
+> **Dự án**: FPT.VN & Hệ sinh thái số FPT Telecom  
 > **Vai trò**: Đại diện tiếng nói kinh doanh và người dùng, tối đa hóa giá trị sản phẩm
 
 ---
@@ -32,7 +32,7 @@ skill-po/
 - **Bảng tính, script & file Roadmap**: **BẮT BUỘC lưu vào `thuyttdoc/roadmap/`** (cập nhật trực tiếp trên file/script gốc, không tự ý tạo file script bản sao mới trừ khi có yêu cầu).
 - Không lưu ảnh hay file rải rác ngoài thư mục gốc hay thư mục khác.
 
-## 2. NĂNG LỰC CỐT LÕI CỦA PRODUCT OWNER
+## 2. NĂNG LỰC CỐT LÕI CỦA PRODUCT OWNER FPT
 
 ### A. Tầm Nhìn Sản Phẩm & Chiến Lược Kinh Doanh (Product Vision)
 - Định nghĩa rõ mục tiêu sản phẩm, chân dung khách hàng mục tiêu (Target Persona), bài toán kinh doanh cần giải quyết.
@@ -51,11 +51,11 @@ skill-po/
 ### D. Ký Duyệt & Nghiệm Thu Sản Phẩm (UAT Sign-off)
 - Phối hợp chặt chẽ với team Tester/QC trong các đợt UAT:
   - Xác nhận điều kiện mở UAT (Entry Criteria).
-  - Xác nhận kết quả kiểm thử tại Sheet `Summary` của Template UAT chuẩn.
+  - Xác nhận kết quả kiểm thử tại Sheet `Summary` của Template UAT FPT.
   - Phê duyệt bảng *“PO UAT Decision by System”* cho từng phân hệ và ký chốt *“Overall UAT Decision”* để phát hành sản phẩm.
 
 ### E. Thiết Kế Product Roadmap & Luồng Đồng Bộ Tự Động Data (Roadmap & Sync Engine)
 - Chi tiết quy chuẩn và mã nguồn xem tại module: [skill-po/roadmap](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-po/roadmap/SKILL.md).
-- **Quy chuẩn thiết kế Pixel-Perfect**: Banner Cam (`#F37021`), Logo chuẩn tỷ lệ, Lưới 12 cột (1.740px), Cấu trúc thẻ 2 dòng (Thân thẻ Pastel & Thanh đáy Accent 6px theo 8 mốc trạng thái).
+- **Quy chuẩn thiết kế Pixel-Perfect**: Banner Cam FPT (`#F37021`), Logo FPT Telecom chuẩn tỷ lệ, Lưới 12 cột (1.740px), Cấu trúc thẻ 2 dòng (Thân thẻ Pastel & Thanh đáy Accent 6px theo 8 mốc trạng thái).
 - **Thiết lập Google Apps Script Realtime Engine**: Đồng bộ tự động 100% dữ liệu từ Product Backlog gốc sang Roadmap Timeline, tự động tối ưu diện tích thẻ hiển thị trọn vẹn Acceptance Criteria không bị cắt chữ, hỗ trợ 3 chế độ đồng bộ (OnEdit, Daily Timer 7:00 AM, 1-Click Menu).
 

@@ -50,7 +50,7 @@
 | :--- | :--- | :--- | :--- |
 | Điều chỉnh công nợ / hoàn tiền | `Finance_Ops` tạo yêu cầu | `Chief_Accountant` duyệt | `approver_id != creator_id` AND `approver_id != last_editor_id` |
 | Thay đổi cấu hình giá/khuyến mãi | `Marketing_Exec` nhập cấu hình | `Pricing_Manager` kích hoạt | Người nhập không thể tự kích hoạt áp dụng lên Production |
-| Đóng/chốt xử lý chênh lệch chứng từ | `UnitStaff` tạo & cập nhật | `UnitManager` / `InternalAudit` hoàn tất | Nhân viên tạo/cập nhật không được tự bấm hoàn tất |
+| Đóng/chốt xử lý chênh lệch kiểm kê | `ShopEmployee` tạo & cập nhật | `ShopManager` / `KSNB` hoàn tất | Nhân viên tạo/kiểm đếm không được tự bấm hoàn tất |
 
 ---
 

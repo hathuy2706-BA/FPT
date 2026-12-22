@@ -1,14 +1,14 @@
 ---
 name: skill-roadmap
-description: Bộ kỹ năng chuyên sâu dành cho Product Owner (PO) và Senior BA: Thiết kế Product Roadmap trực quan (Pixel-perfect Timeline), Quy chuẩn màu sắc chủ đạo (Xanh - Cam - Xanh lá, Banner Cam kèm Logo), và Xây dựng Luồng Đồng bộ Tự động Data Realtime từ Product Backlog gốc sang Roadmap qua Apps Script Engine. Tự động chia tỷ lệ màu theo 8 mốc trạng thái, tối ưu diện tích thẻ hiển thị trọn vẹn Acceptance Criteria không bị cắt chữ, và tích hợp 3 chế độ đồng bộ (OnEdit, Daily Cron, 1-Click Menu).
+description: Bộ kỹ năng chuyên sâu dành cho Product Owner (PO) và Senior BA tại FPT Telecom: Thiết kế Product Roadmap trực quan (Pixel-perfect Timeline), Quy chuẩn nhận diện thương hiệu FPT (Xanh - Cam - Xanh lá, Banner Cam kèm Logo FPT Telecom), và Xây dựng Luồng Đồng bộ Tự động Data Realtime từ Product Backlog gốc sang Google Sheets Roadmap qua Google Apps Script Engine. Tự động chia tỷ lệ màu theo 8 mốc trạng thái, tối ưu diện tích thẻ hiển thị trọn vẹn Acceptance Criteria không bị cắt chữ, và tích hợp 3 chế độ đồng bộ (OnEdit, Daily Cron, 1-Click Menu).
 ---
 
 # BỘ KỸ NĂNG PRODUCT ROADMAP & REALTIME SYNC ENGINE (SKILL-ROADMAP)
 
-> **Mã hiệu vai trò**: `PO-ROADMAP`  
+> **Mã hiệu vai trò**: `PO-ROADMAP-FTEL`  
 > **Áp dụng cho**: Product Owner (PO), Technical Product Manager (TPM), Senior Business Analyst (BA)  
-> **Phạm vi**: Product Roadmap đa phân hệ (Web, CMS, Core Services)  
-> **Nền tảng triển khai**: Bảng tính trực tuyến + Apps Script Realtime Engine  
+> **Dự án**: Website FPT.vn, CMS Quản trị Nội dung, Hệ sinh thái số FPT Telecom  
+> **Nền tảng triển khai**: Google Sheets + Google Apps Script Realtime Engine  
 
 ---
 
@@ -16,9 +16,9 @@ description: Bộ kỹ năng chuyên sâu dành cho Product Owner (PO) và Senio
 
 Product Roadmap không chỉ là một bảng tiến độ, mà là **bản đồ chiến lược định hướng toàn bộ nguồn lực công nghệ và kinh doanh** của sản phẩm trong từng giai đoạn (Quý/Năm). 
 
-Một Product Roadmap đạt chuẩn cao cấp phải giải quyết đồng thời 3 bài toán:
+Một Product Roadmap đạt chuẩn cao cấp tại FPT Telecom phải giải quyết đồng thời 3 bài toán:
 1. **Truyền thông Chiến lược (Executive Communication)**: Ban Giám đốc và Stakeholders nhìn vào có thể nắm bắt ngay bức tranh toàn cảnh, tiến độ từng phân hệ (Web, CMS, Giỏ hàng, Bán chéo) chỉ trong 30 giây.
-2. **Nhận Diện Chuyên Nghiệp (Brand Identity)**: Thiết kế chuẩn xác theo bộ màu chuẩn (Banner màu cam `#F37021`, Logo sắc nét, 3 màu tháng Xanh - Tím - Xanh lá, Thẻ task Pastel êm dịu, Font Times New Roman).
+2. **Nhận Diện Thương Hiệu Chuyên Nghiệp (Brand Identity)**: Thiết kế chuẩn xác theo nhận diện FPT (Banner màu cam `#F37021`, Logo FPT Telecom sắc nét, 3 màu tháng Xanh - Tím - Xanh lá, Thẻ task Pastel êm dịu, Font Times New Roman chuẩn tài liệu FPT).
 3. **Đồng Bộ Dữ Liệu Tự Động 100% (Realtime Automation)**: Không nhập tay thủ công; mọi thay đổi trạng thái, ưu tiên, mô tả từ file Google Sheet Backlog gốc đều tự động phản ánh tức thì lên Roadmap Timeline.
 
 ---
@@ -48,12 +48,12 @@ skill-po/roadmap/
   - **Tháng thứ ba (Tháng 12)**: Cột 9 đến 12 (W1 - W4) ➔ Màu Header Xanh lá đậm (`#047857`).
 * **Đóng khung bảng gọn gàng**: Tự động xóa sạch các cột thừa từ Cột 13 trở đi (`deleteColumns(13, ...)`).
 
-### B. Banner Tiêu Đề Dòng 1 (Màu Cam Chuẩn & Logo Chuẩn Kích Thước)
-* **Màu sắc nền**: Màu Cam chủ đạo (`#F37021`).
+### B. Banner Tiêu Đề Dòng 1 (Màu Cam FPT Telecom & Logo Chuẩn Kích Thước)
+* **Màu sắc nền**: Màu Cam nhận diện thương hiệu FPT Telecom chuẩn (`#F37021`).
 * **Chiều cao**: Cố định chính xác **32 px** (đảm bảo không bị quá to, giữ nguyên tỷ lệ thẩm mỹ của bảng tính).
-* **Chữ Tiêu Đề**: `PRODUCT ROADMAP QUÝ X/202X ([TÊN DỰ ÁN])`, chữ Trắng (`#FFFFFF`), cỡ chữ 14pt Bold, Font Times New Roman, căn giữa hoàn hảo.
-* **Tích hợp Logo & Nội dung Thẻ Task**:
-  - Logo đặt ở góc trái banner (kích thước chuẩn, không tràn viền).
+* **Chữ Tiêu Đề**: `FPT TELECOM — PRODUCT ROADMAP QUÝ X/202X (TÊN DỰ ÁN)`, chữ Trắng (`#FFFFFF`), cỡ chữ 14pt Bold, Font Times New Roman, căn giữa hoàn hảo.
+* **Tích hợp Logo FPT Telecom & Nội dung Thẻ Task**:
+  - Logo FPT Telecom đặt ở góc trái banner (kích thước chuẩn, không tràn viền).
   - Thân thẻ Task (Dòng 1 của card) dùng Text 2 dòng RichText chuyên nghiệp:
      - Dòng 1: `[Hệ thống] Tên Task` (Font Times New Roman 10pt Bold):
        * `[CMS]`: **Màu Xanh dương đậm (`#1E40AF`)**
@@ -108,7 +108,7 @@ Hệ thống hoạt động theo mô hình 4 tầng khép kín:
 
 ```mermaid
 graph TD
-    A[Sheet Backlog Gốc<br/>Product Backlog] -->|Apps Script Service| B(Tầng 1: Đọc & Trích Xuất Dữ Liệu)
+    A[Google Sheet Backlog Gốc<br/>Product Backlog VH / FCP] -->|Apps Script Service| B(Tầng 1: Đọc & Trích Xuất Dữ Liệu)
     B --> C(Tầng 2: Chuẩn Hóa Text & Phân Loại Timeline)
     C --> D(Tầng 3: Render Lưới Timeline Pixel-Perfect)
     C --> E(Tầng 3: Đồng Bộ Bảng Dữ Liệu Chi Tiết Backlog_Data_Sync)
@@ -169,12 +169,12 @@ graph TD
 
 Trước khi gửi Product Roadmap cho Ban Giám đốc hoặc trình bày tại cuộc họp Sprint Planning, PO cần kiểm tra các tiêu chí sau:
 
-- [ ] **Banner Tiêu Đề**: Dòng 1 có màu Cam (`#F37021`), Logo hiển thị sắc nét bên góc trái, chiều cao cố định 32px, không bị to hay vỡ layout.
+- [ ] **Banner Tiêu Đề**: Dòng 1 có màu Cam FPT (`#F37021`), Logo FPT Telecom hiển thị sắc nét bên góc trái, chiều cao cố định 32px, không bị to hay vỡ layout.
 - [ ] **Tiêu đề Tháng**: Tháng 10 (Xanh dương), Tháng 11 (Tím), Tháng 12 (Xanh lá) phân chia rõ 4 cột/tháng.
 - [ ] **Thân thẻ Task**: Sử dụng đúng màu Pastel cấp độ 100 theo trạng thái, chữ Times New Roman 10pt Bold rõ ràng.
 - [ ] **Nội dung Detail**: Đã được tối ưu hoá, hiển thị trọn vẹn Acceptance Criteria, không bị dấu `...` khi ô còn trống.
 - [ ] **Thanh tiến trình 6px**: Chạy đúng tỷ lệ % theo mốc trạng thái; chỉ có task `Done` mới phủ kín 100% màu.
 - [ ] **Không tràn viền**: Toàn bộ bảng nằm gọn trong khung cột quy định (12 cột cho 1 quý hoặc mở rộng đồng bộ theo quý được yêu cầu), các cột thừa ngoài phạm vi đã được dọn sạch.
 - [ ] **Bảo toàn cấu hình Sheet & Script**: Không tạo file script mới thay thế file đang chạy; giữ nguyên cấu hình `Data Validation` multi-select chip (như ô `K2` bộ lọc trạng thái) và không để trigger cũ ghi đè mất dữ liệu tháng.
-- [ ] **Dòng Footer**: Hiển thị ghi chú phạm vi quý/năm ngắn gọn (VD: `Phạm vi: Backlog Q4/2026`).
+- [ ] **Dòng Footer**: Hiển thị nguồn dữ liệu ngắn gọn đúng phạm vi quý/năm (VD: `Nguồn: Backlog Website & CMS FPT.vn (Q4/2026)`).
 - [ ] **Cơ chế tự động**: Menu `🚀 PRODUCT ROADMAP` hoạt động trơn tru khi click đồng bộ.

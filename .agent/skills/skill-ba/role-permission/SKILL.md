@@ -1,13 +1,13 @@
 ---
 name: role-permission
 description: >-
-  Kỹ năng thiết kế, phân tích và đặc tả phân quyền hệ thống (Role & Permission, Access Control, IAM) dành cho Business Analyst (`skill-ba`). Kích hoạt bắt buộc bất cứ khi nào người dùng nhắc đến: phân quyền, ma trận phân quyền, role permission, RBAC, ABAC, ReBAC, PBAC, ACL, SoD (Segregation of Duties), Data Scope / Row-level permission, kiểm soát truy cập API/UI, hoặc khi cần chọn mô hình phân quyền phù hợp cho hệ thống lớn/vừa.
+  Kỹ năng thiết kế, phân tích và đặc tả phân quyền hệ thống (Role & Permission, Access Control, IAM) dành cho Business Analyst trong hệ sinh thái FPT (`skill-ba`). Kích hoạt bắt buộc bất cứ khi nào người dùng nhắc đến: phân quyền, ma trận phân quyền, role permission, RBAC, ABAC, ReBAC, PBAC, ACL, SoD (Segregation of Duties), Data Scope / Row-level permission, kiểm soát truy cập API/UI, hoặc khi cần chọn mô hình phân quyền phù hợp cho hệ thống lớn/vừa.
 ---
 
 # KỸ NĂNG THIẾT KẾ & ĐẶC TẢ PHÂN QUYỀN HỆ THỐNG (`role-permission`)
 
 > **Thuộc bộ kỹ năng**: `skill-ba` (Business Analysis Core)  
-> **Tài liệu mẫu minh họa**: [`references/hybrid-rbac-case-study.md`](references/hybrid-rbac-case-study.md) *(Mẫu Ma trận Phân quyền Hybrid RBAC + Data Scope)*  
+> **Tham chiếu thực tế nội bộ**: [`references/ict-app-inventory-case-study.md`](references/ict-app-inventory-case-study.md) *(Mẫu Ma trận Phân quyền App Inventory ICT)*  
 > **Tham chiếu chuẩn quốc tế**: [`references/access-control-models.md`](references/access-control-models.md)  
 > **Bộ Template chuẩn theo từng mô hình**: `templates/Role-*.md` (xem bảng điều phối tại Mục 3 bên dưới)
 
@@ -33,7 +33,7 @@ Vì vậy, một thiết kế phân quyền chuẩn mực do BA chủ trì phả
 | Đặc thù bài toán / Hệ thống | Mô hình khuyến nghị | Lý do & Ví dụ thực tế |
 | :--- | :--- | :--- |
 | Hệ thống nghiệp vụ chuẩn theo vai trò tổ chức (Admin, CSKH, Kế toán) | **RBAC** *(chuẩn NIST/INCITS 359)* | Đơn giản, dễ audit, bám sát vai trò nghiệp vụ. |
-| Hệ thống chuỗi nhiều chi nhánh / nhiều phòng ban | **Hybrid: RBAC + Data Scope (ABAC nhẹ)** | Role quyết định *được làm gì* (`O/X`), thuộc tính *Đơn vị/Chi nhánh/Khu vực* quyết định *trên dữ liệu nào*. |
+| Hệ thống chuỗi cửa hàng / nhiều chi nhánh / nhiều phòng ban (App Kiểm kê, POS, CRM) | **Hybrid: RBAC + Data Scope (ABAC nhẹ)** | Role quyết định *được làm gì* (`O/X`), thuộc tính *Shop/Chi nhánh/Khu vực* quyết định *trên dữ liệu nào*. |
 | Quy tắc động phức tạp (giờ làm việc, hạn mức tiền, phân loại bảo mật, IP/VPN, thiết bị) | **ABAC / PBAC** *(NIST SP 800-162, OPA/Cedar)* | Tách policy ra khỏi code, tránh bùng nổ Role khi nhiều điều kiện giao thoa. |
 | Hệ thống cộng tác chia sẻ tài nguyên lồng nhau (Folder/Doc/Project/Workspace nhiều cấp) | **ReBAC** *(Google Zanzibar, OpenFGA, SpiceDB)* | Quyền thừa kế theo đồ thị quan hệ (`User → Team → Folder → File`). |
 | Quy trình tài chính, duyệt chi, kho vận cần chống gian lận | **Constrained RBAC + SoD (Maker-Checker)** | Cấm 1 user đồng thời giữ 2 vai trò xung đột hoặc tự duyệt phiếu do mình tạo. |
@@ -45,7 +45,7 @@ Vì vậy, một thiết kế phân quyền chuẩn mực do BA chủ trì phả
 ### Bước 2: Định nghĩa Danh mục Vai trò (Role Catalog)
 Xác định tập Role cốt lõi của hệ thống ở mức vừa đủ, tránh tạo dư thừa gây *Role Explosion*:
 
-1. **Chuẩn hóa mã Role (`Role Code`)**: Đặt mã tiếng Anh ngắn gọn, nhất quán (`PascalCase` hoặc `UPPER_SNAKE_CASE`), kèm tên tiếng Việt và phạm vi trách nhiệm chính trong hệ thống (VD: `UnitStaff` — Nhân viên đơn vị; `UnitManager` — Quản lý đơn vị; `InternalAudit` — Kiểm soát nội bộ; `SystemAdmin` — Quản trị hệ thống).
+1. **Chuẩn hóa mã Role (`Role Code`)**: Đặt mã tiếng Anh ngắn gọn, nhất quán (`PascalCase` hoặc `UPPER_SNAKE_CASE`), kèm tên tiếng Việt và phạm vi trách nhiệm chính trong hệ thống (VD: `ShopEmployee` — Nhân viên shop; `ShopManager` — Quản lý shop; `KSNB` — Kiểm soát nội bộ; `Admin` — Admin hệ thống).
 2. **Xác định quan hệ kế thừa (nếu dùng Hierarchical RBAC)**: Ghi rõ Role cấp trên có mặc định thừa hưởng quyền của Role cấp dưới hay tách biệt độc lập để phục vụ SoD.
 
 ---
@@ -54,12 +54,12 @@ Xác định tập Role cốt lõi của hệ thống ở mức vừa đủ, tr�
 Tuân thủ quy ước nhất quán để FE, BE và QA map trực tiếp được sang code/test case:
 
 1. **Quy ước đặt mã Permission (`Permission Name (EN)`)**:
-   - Dùng cấu trúc phân cấp: `<Domain>_<Entity>_[SubEntity]_<Action>` (VD: `Auth_Login`, `Document_Create`, `Document_Detail_Update`, `Document_Approve`).
+   - Dùng cấu trúc phân cấp: `<Domain>_<Entity>_[SubEntity]_<Action>` (VD theo mẫu App Inventory ICT: `Inventory_Login`, `Inventory_Slip_Create`, `Inventory_Slip_Detail_Update`, `Inventory_Deviation_Slip_Complete`).
    - Action chuẩn hóa: `View`, `List`, `Search`, `Filter`, `Detail_View`, `Create`, `Update`, `Delete`, `Complete`, `Approve`, `Reject`, `Cancel`, `Export`, `Import`, `Config`.
 2. **Ký hiệu rõ ràng trong Ma trận**:
-   - Dùng **`O` (Có quyền)** và **`X` (Không có quyền)**, hoặc **`Có` / `Không`** (khi nhúng trong tài liệu URD/PRD theo `urd-template.md`), kèm bảng **Legend** ở đầu mục.
+   - Dùng **`O` (Có quyền)** và **`X` (Không có quyền)** *(theo quy ước FRT ICT)*, hoặc **`Có` / `Không`** (khi nhúng trong URD chuẩn FPT theo `urd-template.md`), kèm bảng **Legend** ở đầu mục.
    - **Bắt buộc có cột `Note` / `Ràng buộc Data Scope & Business Rule`** cạnh bảng ma trận — tuyệt đối không tách rời ràng buộc dữ liệu khỏi permission.
-3. **Tỷ lệ cột khi đưa vào tài liệu đặc tả (URD/PRD)**:
+3. **Tỷ lệ cột khi đưa vào tài liệu Word (URD/PRD FPT)**:
    - Canh tổng bề rộng = **100%**, cột mô tả/tên chức năng chiếm tỷ lệ chính (khoảng 40%–55%), mỗi cột Role chia đều phần còn lại (`ba-senior/SKILL.md`).
 
 ---
@@ -71,7 +71,7 @@ Với mỗi chức năng nhạy cảm hoặc liên quan dữ liệu nhiều đơ
    - `Own`: Chỉ bản ghi do chính user tạo (`created_by == current_user`).
    - `Unit / Shop`: Tất cả bản ghi thuộc đơn vị/cửa hàng user được phân quyền (`record.shop_code IN user.assigned_shops`). Lưu ý tách rõ trường hợp *người tạo ≠ người sửa/lưu nhưng cùng thuộc 1 đơn vị*.
    - `Hierarchy`: Đơn vị hiện tại + các đơn vị con bên dưới (Vùng → Khu vực → Shop).
-   - `Global`: Toàn hệ thống (thường chỉ dành cho `InternalAudit`, `SystemAdmin`, `Audit`).
+   - `Global`: Toàn hệ thống (thường chỉ dành cho `KSNB`, `Admin`, `Audit`).
 2. **Column / Field-Level Security**: Có trường dữ liệu nhạy cảm nào cần che/ẩn hoặc chỉ cho đọc theo Role không? (VD: giá vốn, chiết khấu nội bộ, số CCCD/tài khoản ngân hàng mask `****4821`, PII).
 3. **State-Based / Context Constraints (TBAC/ABAC)**: Quyền có phụ thuộc **trạng thái phiếu** hay điều kiện ngữ cảnh không?
    - VD: Chỉ được `Update`/`Cancel` khi phiếu ở trạng thái `Nháp / Mở`; khi phiếu `Đã đóng` chỉ còn `View`.
@@ -123,4 +123,4 @@ Sau khi hoàn thành **Bước 1 (Chọn mô hình)**, mở đúng template tư�
 
 **Tài liệu nền tảng tham khảo thêm:**
 - Toàn bộ lý thuyết chuẩn quốc tế & so sánh hệ thống lớn: [`references/access-control-models.md`](references/access-control-models.md)
-- Mẫu Ma trận Phân quyền minh họa (`O/X`, `Domain_Entity_Action`, `SoD`, `Data Scope`): [`references/hybrid-rbac-case-study.md`](references/hybrid-rbac-case-study.md)
+- Mẫu Ma trận Phân quyền thực tế (`O/X`, `Domain_Entity_Action`, `SoD`, `Data Scope`): [`references/ict-app-inventory-case-study.md`](references/ict-app-inventory-case-study.md)

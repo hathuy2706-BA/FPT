@@ -1,8 +1,8 @@
 # Discovery Findings — `{{project_name}}`
 
 > **Status:** Draft v{{version}} · {{date}}
-> **BA:** <Tên BA phụ trách>
-> **Discovery Workshop Output**
+> **BA:** Phúc NT · BA Zone · bazone.org
+> **Digital School — BA/PO Discovery Workshop Output**
 
 ---
 
@@ -108,8 +108,8 @@
 - [ ] Resolve open questions (assign owners + deadlines)
 - [ ] Hand off to PRD / BRD / Use Case writer
 - [ ] Schedule edge-case review with engineering
-- [ ] Share findings with Platform X EdTech Platform cohort (if applicable)
+- [ ] Share findings with BA Zone Digital School cohort (if applicable)
 
 ---
-*Discovery Output Template*
-*Template from the Ask-Why Elicitation Skill*
+*Discovery output by **Phúc NT** · BA Zone · bazone.org*
+*Template from the Ask-Why Elicitation Skill — Digital School edition*

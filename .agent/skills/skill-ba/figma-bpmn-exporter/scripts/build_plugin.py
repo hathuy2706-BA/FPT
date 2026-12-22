@@ -34,9 +34,16 @@ def load_svgs(diagrams_dir, include_filter=None):
             svg = f.read().strip()
         label = (stem
                  .replace('_bpmn', '')
+                 .replace('camcart', 'Giỏ hàng — Camera')
+                 .replace('fplcart', 'Giỏ hàng — FPT Play')
+                 .replace('ulfcart', 'Giỏ hàng — Ultrafast')
+                 .replace('cart_overview', 'Tổng quan — Giỏ hàng (BPMN)')
+                 .replace('cart_single',   'Luồng GIỎ LẺ (thêm từng sản phẩm)')
+                 .replace('cart_merge',    'Luồng GỘP GIỎ (đa sản phẩm)')
                  .replace('_', ' ')
                  .strip())
-        label = label.title()
+        if label == stem.replace('_bpmn', '').replace('_', ' ').strip():
+            label = label.title()
         result.append({'stem': stem, 'label': label, 'svg': svg, 'path': path})
 
     return result

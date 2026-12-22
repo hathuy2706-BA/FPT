@@ -1,8 +1,10 @@
 {
   "$schema": "https://json-schema.org/draft-07/schema#",
-  "$id": "ask-why/question-library.json",
+  "$id": "ba-zone-ask-why/question-library.json",
   "version": "1.0.0",
-  "description": "Starter library of contextual elicitation questions keyed by domain, curated for discovery workshops. Adapt wording to context — these are seeds, not scripts. Advanced question sequencing and follow-up logic taught in advanced BA elicitation practice.",
+  "author": "Phúc NT — Founder, BA Zone",
+  "website": "https://bazone.org",
+  "description": "Starter library of contextual elicitation questions keyed by domain, curated for BA Zone Digital School. Adapt wording to context — these are seeds, not scripts. Advanced question sequencing and follow-up logic taught in Digital School BA Advanced program.",
 
   "feature_request": [
     "What business problem are we solving — and who feels the pain most?",
@@ -20,7 +22,7 @@
     "Is the problem content quality, engagement, scheduling, or pricing?"
   ],
 
-  "course_enrollment": [
+  "digital_school_enrollment": [
     "What's the current conversion rate from visit to enrollment?",
     "Where in the funnel do most drop-offs happen?",
     "What objections do prospective learners raise before buying?",
@@ -80,7 +82,7 @@
     "Which external system is the integration target?",
     "Is it real-time (sync API), near-real-time (webhook), or batch?",
     "What's the fallback when the external system is down?",
-    "Who owns the integration contract — Platform X or the partner?"
+    "Who owns the integration contract — BA Zone or the partner?"
   ],
 
   "ai_feature": [

@@ -2,9 +2,9 @@
 # -*- coding: utf-8 -*-
 """
 Script: generate_uat_template.py
-Mục đích: Tự động sinh file Excel UAT Template chuẩn (4 sheets: Cover, Summary, Report, Guideline)
+Mục đích: Tự động sinh file Excel UAT Template chuẩn FPT Telecom (4 sheets: Cover, Summary, Report, Guideline)
 Đặc điểm:
-- Ứng dụng chuẩn 3 màu chủ đạo (Xanh dương #0054A6, Cam #F26522, Xanh lá #009E49)
+- Ứng dụng chuẩn 3 màu nhận diện thương hiệu FPT (Xanh dương #0054A6, Cam #F26522, Xanh lá #009E49)
 - Vận dụng tư duy Designer: trực quan, phân cấp thị giác rõ ràng, font Times New Roman, dễ thao tác
 - Tích hợp công thức tính tự động SUM/COUNTIF, Dropdown Data Validation và Conditional Formatting
 """
@@ -17,10 +17,10 @@ from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.datavalidation import DataValidation
 from openpyxl.formatting.rule import CellIsRule
 
-# --- BẢNG MÀU CHUẨN & DESIGN SYSTEM ---
-PRIMARY_BLUE_HEX = "0054A6"    # Xanh dương chủ đạo - Công nghệ, độ tin cậy, vững bền
-ACCENT_ORANGE_HEX = "F26522"   # Cam điểm nhấn - Nhiệt huyết, năng động, sáng tạo
-SUCCESS_GREEN_HEX = "009E49"   # Xanh lá thành công - Đổi mới, hoàn tất
+# --- BẢNG MÀU CHUẨN THƯƠNG HIỆU FPT & DESIGN SYSTEM ---
+FPT_BLUE_HEX = "0054A6"        # Xanh dương FPT - Đại diện cho công nghệ, độ tin cậy, vững bền
+FPT_ORANGE_HEX = "F26522"      # Cam FPT - Đại diện cho nhiệt huyết, năng động, sáng tạo
+FPT_GREEN_HEX = "009E49"       # Xanh lá FPT - Đại diện cho sức sống, đổi mới, thành công
 
 # Bảng màu hỗ trợ (Neutral & Semantic Soft Tints theo tiêu chuẩn Designer)
 BG_LIGHT_BLUE = "F0F4F9"       # Nền xanh dịu cho dòng chẵn hoặc ô tiêu đề phụ
@@ -71,26 +71,26 @@ def build_cover_sheet(wb):
     # Dòng 10: Tiêu đề lớn
     ws.merge_cells("B10:O10")
     ws["B10"] = "USER ACCEPTANCE TEST - UAT"
-    ws["B10"].font = Font(name=FONT_FAMILY, size=24, bold=True, color=ACCENT_ORANGE_HEX)
+    ws["B10"].font = Font(name=FONT_FAMILY, size=24, bold=True, color=FPT_ORANGE_HEX)
     ws["B10"].alignment = Alignment(horizontal="center", vertical="center")
     ws.row_dimensions[10].height = 50
 
     # Dòng 12: Mã hiệu
     ws.merge_cells("F12:H12")
     ws["F12"] = "Mã hiệu"
-    ws["F12"].font = Font(name=FONT_FAMILY, size=12, bold=True, color=PRIMARY_BLUE_HEX)
+    ws["F12"].font = Font(name=FONT_FAMILY, size=12, bold=True, color=FPT_BLUE_HEX)
     ws["F12"].alignment = Alignment(horizontal="center", vertical="center")
     ws["F12"].fill = PatternFill(start_color=BG_LIGHT_BLUE, fill_type="solid")
     
     ws.merge_cells("I12:K12")
-    ws["I12"] = "<DOCUMENT_CODE>"
+    ws["I12"] = "4.0-BM/PM/HDCV/FTEL"
     ws["I12"].font = Font(name=FONT_FAMILY, size=12, bold=True, color=TEXT_DARK)
     ws["I12"].alignment = Alignment(horizontal="center", vertical="center")
 
     # Dòng 13: Phiên bản
     ws.merge_cells("F13:H13")
     ws["F13"] = "Phiên bản"
-    ws["F13"].font = Font(name=FONT_FAMILY, size=12, bold=True, color=PRIMARY_BLUE_HEX)
+    ws["F13"].font = Font(name=FONT_FAMILY, size=12, bold=True, color=FPT_BLUE_HEX)
     ws["F13"].alignment = Alignment(horizontal="center", vertical="center")
     ws["F13"].fill = PatternFill(start_color=BG_LIGHT_BLUE, fill_type="solid")
 
@@ -118,15 +118,15 @@ def build_summary_sheet(wb):
 
     # Dòng 1: Tiêu đề Sheet
     ws["D1"] = "UAT SUMMARY"
-    ws["D1"].font = Font(name=FONT_FAMILY, size=20, bold=True, color=ACCENT_ORANGE_HEX)
+    ws["D1"].font = Font(name=FONT_FAMILY, size=20, bold=True, color=FPT_ORANGE_HEX)
     ws["D1"].alignment = Alignment(horizontal="left", vertical="center")
     ws.row_dimensions[1].height = 35
 
     # Bảng Metadata dự án (Dòng 3 - 6)
     meta_fields = [
-        (3, "Project name", "<Project Name>", "Testing start date", ""),
+        (3, "Project name", "FPT.VN", "Testing start date", ""),
         (4, "Version", "1.0", "Testing end date", ""),
-        (5, "PO - Product Owner", "<Product Owner>", "Account Test - Division", "QA / Tester"),
+        (5, "PO - Product Owner", "ThuyTT104", "Account Test - Division", "ISC / Tester"),
         (6, "PM - Project Manager", "", "", "")
     ]
 
@@ -136,7 +136,7 @@ def build_summary_sheet(wb):
     for r, label_c, val_d, label_e, val_f in meta_fields:
         ws.row_dimensions[r].height = 24
         # Cột C
-        ws.cell(r, 3, label_c).font = Font(name=FONT_FAMILY, size=12, bold=True, color=PRIMARY_BLUE_HEX)
+        ws.cell(r, 3, label_c).font = Font(name=FONT_FAMILY, size=12, bold=True, color=FPT_BLUE_HEX)
         ws.cell(r, 3).fill = header_fill
         ws.cell(r, 3).border = thin_border
         ws.cell(r, 3).alignment = Alignment(vertical="center")
@@ -148,7 +148,7 @@ def build_summary_sheet(wb):
 
         # Cột E
         if label_e:
-            ws.cell(r, 5, label_e).font = Font(name=FONT_FAMILY, size=12, bold=True, color=PRIMARY_BLUE_HEX)
+            ws.cell(r, 5, label_e).font = Font(name=FONT_FAMILY, size=12, bold=True, color=FPT_BLUE_HEX)
             ws.cell(r, 5).fill = header_fill
             ws.cell(r, 5).border = thin_border
             ws.cell(r, 5).alignment = Alignment(vertical="center")
@@ -169,7 +169,7 @@ def build_summary_sheet(wb):
     # Merge E9:F9 cho Comments rộng rãi
     ws.merge_cells("E9:F9")
 
-    blue_fill = PatternFill(start_color=PRIMARY_BLUE_HEX, fill_type="solid")
+    blue_fill = PatternFill(start_color=FPT_BLUE_HEX, fill_type="solid")
     white_bold = Font(name=FONT_FAMILY, size=12, bold=True, color=WHITE)
 
     for col_idx, text in headers_summary:
@@ -186,7 +186,7 @@ def build_summary_sheet(wb):
         ws.row_dimensions[r].height = 22
         ws.merge_cells(f"E{r}:F{r}")
         ws.cell(r, 2, f"{float(idx):.1f}").alignment = Alignment(horizontal="center", vertical="center")
-        ws.cell(r, 2).font = Font(name=FONT_FAMILY, size=11, bold=True, color=PRIMARY_BLUE_HEX)
+        ws.cell(r, 2).font = Font(name=FONT_FAMILY, size=11, bold=True, color=FPT_BLUE_HEX)
         
         for c in range(2, 7):
             ws.cell(r, c).border = thin_border
@@ -227,7 +227,7 @@ def build_report_sheet(wb):
 
     # Dòng 1: Tiêu đề Sheet
     ws["D1"] = "UAT REPORT"
-    ws["D1"].font = Font(name=FONT_FAMILY, size=24, bold=True, color=ACCENT_ORANGE_HEX)
+    ws["D1"].font = Font(name=FONT_FAMILY, size=24, bold=True, color=FPT_ORANGE_HEX)
     ws["D1"].alignment = Alignment(horizontal="left", vertical="center")
     ws.row_dimensions[1].height = 40
 
@@ -236,7 +236,7 @@ def build_report_sheet(wb):
     ws.row_dimensions[3].height = 26
     
     header_blue_light = PatternFill(start_color="DCE6F1", fill_type="solid")
-    font_dash_hdr = Font(name=FONT_FAMILY, size=11, bold=True, color=PRIMARY_BLUE_HEX)
+    font_dash_hdr = Font(name=FONT_FAMILY, size=11, bold=True, color=FPT_BLUE_HEX)
     thin_border = create_thin_border()
 
     for idx, text in enumerate(dash_headers, start=2):
@@ -250,10 +250,10 @@ def build_report_sheet(wb):
     ws.row_dimensions[4].height = 24
     ws.cell(4, 2, 1.0).alignment = Alignment(horizontal="center", vertical="center")
     ws.cell(4, 3, "ROUND 1").alignment = Alignment(horizontal="center", vertical="center")
-    ws.cell(4, 3).font = Font(name=FONT_FAMILY, size=11, bold=True, color=SUCCESS_GREEN_HEX)
+    ws.cell(4, 3).font = Font(name=FONT_FAMILY, size=11, bold=True, color=FPT_GREEN_HEX)
     ws.cell(4, 3).fill = PatternFill(start_color="E2EFDA", fill_type="solid")
 
-    ws.cell(4, 4, '=COUNTIFS($C$10:$C$50,"<>",$B$10:$B$50,"<>VD")').font = Font(name=FONT_FAMILY, size=11, bold=True, color=PRIMARY_BLUE_HEX)
+    ws.cell(4, 4, '=COUNTIFS($C$10:$C$50,"<>",$B$10:$B$50,"<>VD")').font = Font(name=FONT_FAMILY, size=11, bold=True, color=FPT_BLUE_HEX)
     ws.cell(4, 4).alignment = Alignment(horizontal="center", vertical="center")
     ws.cell(4, 4).fill = PatternFill(start_color="FFF2CC", fill_type="solid")
 
@@ -282,7 +282,7 @@ def build_report_sheet(wb):
 
     for idx, col_letter in enumerate(["D", "E", "F", "G", "H"], start=4):
         cell = ws.cell(5, idx, f"=SUM({col_letter}4)")
-        cell.font = Font(name=FONT_FAMILY, size=11, bold=True, color=PRIMARY_BLUE_HEX)
+        cell.font = Font(name=FONT_FAMILY, size=11, bold=True, color=FPT_BLUE_HEX)
         cell.alignment = Alignment(horizontal="center", vertical="center")
         cell.fill = PatternFill(start_color="FFF2CC" if col_letter == "D" else "E9EEF4", fill_type="solid")
         cell.border = thin_border
@@ -309,12 +309,12 @@ def build_report_sheet(wb):
     # Dòng 8: Nhóm kết quả và Phản hồi ISC
     ws.row_dimensions[8].height = 30
     sub_headers = [
-        ("J8:K8", "TEST RESULT\n(Đơn vị tham gia Test thông báo kết quả)", PRIMARY_BLUE_HEX, WHITE),
-        ("L8:M8", "DEV FEEDBACK\n(Đội phát triển phản hồi xử lý)", SUCCESS_GREEN_HEX, WHITE),
-        ("N8:O8", "TEST RESULT\n(Đơn vị tham gia Test thông báo kết quả)", PRIMARY_BLUE_HEX, WHITE),
-        ("P8:Q8", "DEV FEEDBACK\n(Đội phát triển phản hồi xử lý)", SUCCESS_GREEN_HEX, WHITE),
-        ("R8:S8", "TEST RESULT\n(Đơn vị tham gia Test thông báo kết quả)", PRIMARY_BLUE_HEX, WHITE),
-        ("T8:U8", "DEV FEEDBACK\n(Đội phát triển phản hồi xử lý)", SUCCESS_GREEN_HEX, WHITE)
+        ("J8:K8", "TEST RESULT\n(Đơn vị tham gia Test thông báo kết quả)", FPT_BLUE_HEX, WHITE),
+        ("L8:M8", "ISC FEEDBACK\n(Đội phát triển phản hồi xử lý)", FPT_GREEN_HEX, WHITE),
+        ("N8:O8", "TEST RESULT\n(Đơn vị tham gia Test thông báo kết quả)", FPT_BLUE_HEX, WHITE),
+        ("P8:Q8", "ISC FEEDBACK\n(Đội phát triển phản hồi xử lý)", FPT_GREEN_HEX, WHITE),
+        ("R8:S8", "TEST RESULT\n(Đơn vị tham gia Test thông báo kết quả)", FPT_BLUE_HEX, WHITE),
+        ("T8:U8", "ISC FEEDBACK\n(Đội phát triển phản hồi xử lý)", FPT_GREEN_HEX, WHITE)
     ]
     for span, title, bg_color, txt_color in sub_headers:
         ws.merge_cells(span)
@@ -348,8 +348,8 @@ def build_report_sheet(wb):
         (21, "NOTE")
     ]
 
-    fill_col_blue = PatternFill(start_color=PRIMARY_BLUE_HEX, fill_type="solid")
-    fill_col_green = PatternFill(start_color=SUCCESS_GREEN_HEX, fill_type="solid")
+    fill_col_blue = PatternFill(start_color=FPT_BLUE_HEX, fill_type="solid")
+    fill_col_green = PatternFill(start_color=FPT_GREEN_HEX, fill_type="solid")
 
     for col_idx, label in cols_d9:
         cell = ws.cell(9, col_idx, label)
@@ -372,13 +372,13 @@ def build_report_sheet(wb):
     ws.merge_cells("G10:I10")
 
     ws.cell(10, 2, "VD").alignment = Alignment(horizontal="center", vertical="center")
-    ws.cell(10, 2).font = Font(name=FONT_FAMILY, size=11, bold=True, color=ACCENT_ORANGE_HEX)
+    ws.cell(10, 2).font = Font(name=FONT_FAMILY, size=11, bold=True, color=FPT_ORANGE_HEX)
     ws.cell(10, 2).fill = PatternFill(start_color="FFF3E0", fill_type="solid")
 
     ws.cell(10, 3, "Gửi và xác thực mã OTP").alignment = Alignment(vertical="center", wrap_text=True)
     ws.cell(10, 3).font = Font(name=FONT_FAMILY, size=11, bold=True, color=TEXT_DARK)
 
-    sample_steps = "1. Truy cập trang đăng ký / xác thực.\n2. Nhập số điện thoại hợp lệ (10 số, bắt đầu 03, 05, 07, 08, 09).\n3. Bấm 'Xác nhận'."
+    sample_steps = "1. Truy cập trang fpt.vn/nang-cap.\n2. Nhập số điện thoại hợp lệ (10 số, bắt đầu 03, 05, 07, 08, 09).\n3. Bấm 'Xác nhận'."
     ws.cell(10, 4, sample_steps).alignment = Alignment(vertical="top", wrap_text=True)
     ws.cell(10, 4).font = Font(name=FONT_FAMILY, size=10, color=TEXT_DARK)
 
@@ -392,7 +392,7 @@ def build_report_sheet(wb):
 
     ws.cell(10, 11, "OTP nhận đúng trong 5s, countdown hiển thị chuẩn").alignment = Alignment(vertical="center", wrap_text=True)
     ws.cell(10, 12, "DONE").alignment = Alignment(horizontal="center", vertical="center")
-    ws.cell(10, 12).font = Font(name=FONT_FAMILY, size=11, bold=True, color=SUCCESS_GREEN_HEX)
+    ws.cell(10, 12).font = Font(name=FONT_FAMILY, size=11, bold=True, color=FPT_GREEN_HEX)
     ws.cell(10, 13, "Đã verify trên môi trường Staging").alignment = Alignment(vertical="center", wrap_text=True)
 
     for c in range(2, 22):
@@ -409,7 +409,7 @@ def build_report_sheet(wb):
         # Cột B: NO.
         cell_no = ws.cell(r, 2, f"{float(idx):.1f}")
         cell_no.alignment = Alignment(horizontal="center", vertical="center")
-        cell_no.font = Font(name=FONT_FAMILY, size=11, bold=True, color=PRIMARY_BLUE_HEX)
+        cell_no.font = Font(name=FONT_FAMILY, size=11, bold=True, color=FPT_BLUE_HEX)
         
         # Zebra striping nền xám rất nhẹ cho dễ theo dõi
         row_fill = PatternFill(start_color=BG_LIGHT_GRAY if idx % 2 == 1 else WHITE, fill_type="solid")
@@ -494,20 +494,20 @@ def build_guideline_sheet(wb):
     # Dòng 2: Tiêu đề Hướng dẫn
     ws.row_dimensions[2].height = 40
     ws["C2"] = "Hướng dẫn sử dụng Template UAT"
-    ws["C2"].font = Font(name=FONT_FAMILY, size=22, bold=True, color=ACCENT_ORANGE_HEX)
+    ws["C2"].font = Font(name=FONT_FAMILY, size=22, bold=True, color=FPT_ORANGE_HEX)
     ws["C2"].alignment = Alignment(vertical="center")
 
     guidelines = [
-        (4, "1. Phạm vi áp dụng", True, PRIMARY_BLUE_HEX, 14),
+        (4, "1. Phạm vi áp dụng", True, FPT_BLUE_HEX, 14),
         (5, "- Áp dụng cho các dự án mới/nâng cấp có thay đổi Impact từ Medium trở lên (Medium/High).", False, TEXT_DARK, 12),
         (6, "- Áp dụng cho PO, User UAT.", False, TEXT_DARK, 12),
-        (8, "2. Cấu trúc file", True, PRIMARY_BLUE_HEX, 14),
+        (8, "2. Cấu trúc file", True, FPT_BLUE_HEX, 14),
         (9, "- Cover: Thông tin chung Template.", False, TEXT_DARK, 12),
         (10, "- Summary: Tổng hợp kết quả và xác nhận UAT cuối cùng của PO.", False, TEXT_DARK, 12),
         (11, "- Report 1_Module: Mẫu UAT khi tổ chức theo Module/Chức năng.", False, TEXT_DARK, 12),
         (12, "- Report 2_Process: Mẫu UAT khi tổ chức theo Quy trình end-to-end.", False, TEXT_DARK, 12),
         (13, "  Thường áp dụng cho UAT theo luồng nghiệp vụ hoặc các dự án cần đáp ứng nhanh yêu cầu kinh doanh (biz demand), ad-hoc.", False, TEXT_MUTED, 11),
-        (15, "3. Cách sử dụng", True, PRIMARY_BLUE_HEX, 14),
+        (15, "3. Cách sử dụng", True, FPT_BLUE_HEX, 14),
         (16, "3.1 Thống nhất với PO về phạm vi và cách tổ chức UAT:", True, TEXT_DARK, 12),
         (17, "- Chọn 1 trong 2 dạng: theo Module (Report 1) hoặc theo Process (Report 2).", False, TEXT_DARK, 12),
         (19, "3.2 Điền thông tin chung tại sheet Summary.", True, TEXT_DARK, 12),
@@ -519,11 +519,11 @@ def build_guideline_sheet(wb):
         (28, "3.5 Thiết kế UAT theo nghiệp vụ & hệ thống:", True, TEXT_DARK, 12),
         (29, "- Ưu tiên thiết kế case theo nghiệp vụ/ý nghĩa hệ thống, không chỉ theo màn hình đơn lẻ.", False, TEXT_DARK, 12),
         (30, "- Dự án nhiều hệ thống/nhóm chức năng: dùng 1 file UAT, BA/PIC có thể Duplicate sheet Report 1/Report 2 và đặt tên theo hệ thống/nhóm chức năng (VD: Report_CRM, Report_Billing...).", False, TEXT_DARK, 12),
-        (31, "- Với cross system, mỗi nhóm phải có cả Happy case và Unhappy case (data sai, lỗi tích hợp…) để kiểm tra ràng buộc các hệ thống.", False, ACCENT_ORANGE_HEX, 12),
+        (31, "- Với cross system, mỗi nhóm phải có cả Happy case và Unhappy case (data sai, lỗi tích hợp…) để kiểm tra ràng buộc các hệ thống.", False, FPT_ORANGE_HEX, 12),
         (33, "- Trường hợp có nhiều PO theo hệ thống:", True, TEXT_DARK, 12),
         (34, "  + PO từng hệ thống xác nhận kết quả tại bảng “PO UAT Decision by System” trên Summary.", False, TEXT_DARK, 12),
         (35, "  + Business Owner/Lead PO cập nhật “Overall UAT Decision” cho toàn bộ phạm vi UAT.", False, TEXT_DARK, 12),
-        (37, "4. Xác nhận & lưu trữ", True, PRIMARY_BLUE_HEX, 14),
+        (37, "4. Xác nhận & lưu trữ", True, FPT_BLUE_HEX, 14),
         (38, "4.1 Sau khi hoàn tất UAT:", True, TEXT_DARK, 12),
         (39, "- PO confirm kết quả UAT tại sheet Summary và các thông tin tại Sheet Report phải được update Latest Update (để mapping với thông tin PO confirm).", False, TEXT_DARK, 12),
         (40, "- PO confirm kết quả UAT & đính kèm link/file qua Email.", False, TEXT_DARK, 12),

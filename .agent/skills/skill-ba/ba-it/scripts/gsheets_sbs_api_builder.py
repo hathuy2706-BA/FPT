@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-# Standard color palette
+# FPT Telecom standard palette
 C_NAVY = {"red": 0.0, "green": 0.329, "blue": 0.651}        # #0054A6
 C_DARK_NAVY = {"red": 0.047, "green": 0.176, "blue": 0.337}  # #0C2D56
 C_ORANGE = {"red": 0.949, "green": 0.396, "blue": 0.133}    # #F26522
@@ -35,14 +35,16 @@ C_BORDER = {"red": 0.816, "green": 0.843, "blue": 0.871}
 STATUS_PALETTE: dict[str, tuple[dict[str, float], dict[str, float]]] = {
     "Đủ": ({"red": 0.863, "green": 0.988, "blue": 0.906}, {"red": 0.086, "green": 0.396, "blue": 0.204}),
     "Hiện có": ({"red": 0.863, "green": 0.988, "blue": 0.906}, {"red": 0.086, "green": 0.396, "blue": 0.204}),
-    "Từ mã nguồn FE": ({"red": 0.878, "green": 0.949, "blue": 0.996}, {"red": 0.012, "green": 0.412, "blue": 0.631}),
+    "Từ JS Bundle": ({"red": 0.878, "green": 0.949, "blue": 0.996}, {"red": 0.012, "green": 0.412, "blue": 0.631}),
     "Cần mở rộng": ({"red": 0.996, "green": 0.953, "blue": 0.780}, {"red": 0.573, "green": 0.251, "blue": 0.055}),
     "Thiếu một phần": ({"red": 0.996, "green": 0.953, "blue": 0.780}, {"red": 0.573, "green": 0.251, "blue": 0.055}),
     "Lệch cấu trúc": ({"red": 0.996, "green": 0.953, "blue": 0.780}, {"red": 0.573, "green": 0.251, "blue": 0.055}),
-    "Thiếu dữ liệu": ({"red": 0.996, "green": 0.886, "blue": 0.886}, {"red": 0.600, "green": 0.106, "blue": 0.106}),
+    "Thiếu FCP & CMS": ({"red": 0.996, "green": 0.886, "blue": 0.886}, {"red": 0.600, "green": 0.106, "blue": 0.106}),
+    "Thiếu FCP": ({"red": 0.996, "green": 0.886, "blue": 0.886}, {"red": 0.600, "green": 0.106, "blue": 0.106}),
     "Thiếu / Null": ({"red": 0.996, "green": 0.886, "blue": 0.886}, {"red": 0.600, "green": 0.106, "blue": 0.106}),
-    "Bổ sung hệ thống nguồn": ({"red": 0.996, "green": 0.886, "blue": 0.886}, {"red": 0.600, "green": 0.106, "blue": 0.106}),
-    "Bổ sung cấu hình": ({"red": 0.996, "green": 0.914, "blue": 0.835}, {"red": 0.604, "green": 0.204, "blue": 0.071}),
+    "Bổ sung FCP": ({"red": 0.996, "green": 0.886, "blue": 0.886}, {"red": 0.600, "green": 0.106, "blue": 0.106}),
+    "Thiếu CMS": ({"red": 0.996, "green": 0.914, "blue": 0.835}, {"red": 0.604, "green": 0.204, "blue": 0.071}),
+    "Bổ sung CMS": ({"red": 0.996, "green": 0.914, "blue": 0.835}, {"red": 0.604, "green": 0.204, "blue": 0.071}),
     "Đề xuất mới": ({"red": 0.933, "green": 0.910, "blue": 0.996}, {"red": 0.357, "green": 0.129, "blue": 0.714}),
     "Chờ làm rõ": ({"red": 0.945, "green": 0.961, "blue": 0.976}, {"red": 0.278, "green": 0.333, "blue": 0.412}),
     "Y": ({"red": 0.996, "green": 0.886, "blue": 0.886}, {"red": 0.600, "green": 0.106, "blue": 0.106}),
@@ -53,7 +55,7 @@ STATUS_PALETTE: dict[str, tuple[dict[str, float], dict[str, float]]] = {
 }
 
 DROPDOWN_SETS: dict[str, list[str]] = {
-    "api_status": ["Hiện có", "Từ mã nguồn FE", "Cần mở rộng", "Bổ sung hệ thống nguồn", "Bổ sung cấu hình", "Đề xuất mới", "Chờ làm rõ"],
+    "api_status": ["Hiện có", "Từ JS Bundle", "Cần mở rộng", "Bổ sung FCP", "Bổ sung CMS", "Đề xuất mới", "Chờ làm rõ"],
     "severity": ["Bắt buộc", "Cao", "Trung bình"],
     "yn": ["Y", "N"],
 }

@@ -1,7 +1,7 @@
 # Requirement Layers — BABOK v3 Taxonomy
 
-> Tài liệu tham chiếu Discovery & Elicitation
-> *Aligned with IIBA BABOK v3 §3*
+> Compiled by **Phúc NT** · BA Zone · bazone.org
+> *Aligned with IIBA BABOK v3 §3 — Digital School edition*
 
 The skill classifies every requirement into one of five layers. Most user
 input starts at the Business or Stakeholder layer — lower layers are empty.
@@ -16,8 +16,8 @@ the business value.
 
 **Owner:** Executive sponsor / Product Owner / Founder.
 
-**EdTech Platform example:**
-> "Increase EdTech Platform course completion rate from 42% to 65% by Q4,
+**Digital School example:**
+> "Increase Digital School course completion rate from 42% to 65% by Q4,
 > to improve learner outcome and reduce churn."
 
 **Empty-layer signal:** user describes a feature but cannot state why it
@@ -32,8 +32,8 @@ matters to the business.
 
 **Owner:** End-user / Business stakeholder.
 
-**EdTech Platform example:**
-> "As a EdTech Platform learner in week 2 of a cohort, I need a structured
+**Digital School example:**
+> "As a Digital School learner in week 2 of a cohort, I need a structured
 > check-in from my mentor so I don't fall behind without realising it."
 
 **Empty-layer signal:** user describes system behaviour but no specific
@@ -49,7 +49,7 @@ inputs, outputs.
 
 **Owner:** BA / Product / Engineering.
 
-**EdTech Platform example:**
+**Digital School example:**
 > "System shall send an automated check-in nudge to any learner who has not
 > logged in for 5 consecutive days, with a personalised message from their
 > assigned mentor."
@@ -68,7 +68,7 @@ security, scalability, usability, compliance.
 
 **Owner:** Architecture / Security / SRE / Compliance.
 
-**EdTech Platform example:**
+**Digital School example:**
 > "Nudge emails must be delivered within 15 minutes of trigger. System must
 > support 50,000 active learners. Learner data must comply with Vietnam PDPA
 > and not be stored outside Vietnam."
@@ -87,9 +87,9 @@ state — data migration, training, change management, cutover plan.
 
 **Owner:** PMO / Change manager / Ops lead.
 
-**EdTech Platform example:**
+**Digital School example:**
 > "Migrate 6 months of learner progress data to the new LMS. Run old and new
-> systems in parallel for 30 days. Train 15 Platform X instructors on the new
+> systems in parallel for 30 days. Train 15 BA Zone instructors on the new
 > mentor portal before go-live."
 
 **Empty-layer signal:** team has agreed on the future state but no discussion
@@ -118,8 +118,8 @@ state visible:
 
 This table turns the conversation from "answer my question" to
 "let's fill the gaps together" — a key technique from
-standard discovery workshop methodology.
+BA Zone's discovery workshop methodology.
 
 ---
-*Ask Why Elicitation Reference*
-*Full layer-mapping reference for Business Analysis.*
+*Compiled by **Phúc NT** · BA Zone · bazone.org*
+*Full layer-mapping exercises and case studies available in Digital School BA Advanced.*

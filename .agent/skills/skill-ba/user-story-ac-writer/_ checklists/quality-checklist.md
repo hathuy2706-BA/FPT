@@ -3,7 +3,7 @@
 > Skill phải tự kiểm tra theo checklist này trước khi xuất output cuối cùng.
 > Nếu fail bất kỳ mục nào → fix trước khi trả về cho user.
 >
-> Checklist tự kiểm định chất lượng User Story & AC trước khi bàn giao
+> Biên soạn bởi **Phúc NT** · BA Zone · Digital School
 
 ---
 
@@ -23,7 +23,7 @@
 ### Business Value (So that...)
 - [ ] Khác biệt rõ với phần "I want to"
 - [ ] Mô tả outcome cho user/business, không phải feature
-- [ ] Trả lời được câu "Nếu không làm thì học viên / Platform X mất gì?"
+- [ ] Trả lời được câu "Nếu không làm thì học viên / BA Zone mất gì?"
 - [ ] Tránh lặp lại nội dung của Goal
 
 ---
@@ -140,5 +140,5 @@ Khi mọi checklist đã pass, format output theo cấu trúc:
 ```
 
 ---
-*Chuẩn thực hành INVEST + Gherkin*  
+*Biên soạn bởi **Phúc NT** · BA Zone · Digital School*  
 *Vui lòng dẫn nguồn khi sử dụng hoặc chia sẻ tài liệu này.*

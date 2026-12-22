@@ -1,17 +1,18 @@
 ---
 name: ba-it
-description: "Bổ trợ kỹ thuật IT BA chuyên sâu: Decision Table, State Transition Matrix, Data Dictionary, Cross-System API Field Mapping, Đặc tả API Song Song (Request | Response động theo depth JSON), Brownfield [CODE-DRIFT], Change Request Impact 6 chiều, 3-Lens Adversarial Spec Audit, AI/LLM Feature Spec, Data Migration/Cut-over, và script kiểm chứng check_traceability.py / financial_case_calc.py / gsheets_sbs_api_builder.py. Không dùng để ghi đè template/format của ba-senior, user-story-ac-writer, diagram-drawer, skill-po hay skill-qc."
+description: "Bổ trợ kỹ thuật IT BA chuyên sâu cho hệ sinh thái FPT-1: Decision Table, State Transition Matrix, Data Dictionary, Cross-System API Field Mapping, Đặc tả API Song Song (Request | Response động theo depth JSON & xuất Google Sheets), Brownfield [CODE-DRIFT], Change Request Impact 6 chiều, 3-Lens Adversarial Spec Audit, AI/LLM Feature Spec, Data Migration/Cut-over, và script kiểm chứng check_traceability.py / financial_case_calc.py / gsheets_sbs_api_builder.py. Không dùng để ghi đè template/format của ba-senior, user-story-ac-writer, diagram-drawer, skill-po hay skill-qc."
 license: MIT
 compatibility: "Portable across Agent Skills-compatible runtimes (Claude Code, Codex, Cursor, GitHub Copilot, OpenCode, Gemini CLI, Antigravity). Optional Python 3.8+ for deterministic verification scripts."
 metadata:
+  author: tmquang-dev
   version: "2.2.0"
 ---
 
 # BA Copilot Pro v2.2 — Agentic Business Analysis Operating System
 
-> **QUY TẮC CÔ LẬP & CHỐNG XUNG ĐỘT (BẮT BUỘC):**
+> **QUY TẮC CÔ LẬP & CHỐNG XUNG ĐỘT TẠI FPT-1 (BẮT BUỘC):**
 > 1. **Vai trò bổ trợ, không thay thế skill hiện hữu**:
->    - Viết URD/PRD/BRD xuất `.doc`/`.docx` → nhường cho `ba-senior` + template chuẩn (`urd-template.md`, `prd_new.docx`, lưu `thuyttdoc/doc/`, kiểm định `audit_deliverable.py`).
+>    - Viết URD/PRD/BRD xuất `.doc`/`.docx` chuẩn FPT → nhường cho `ba-senior` + template gốc (`urd-template.md`, `prd_new.docx`, lưu `thuyttdoc/doc/`, kiểm định `audit_deliverable.py`).
 >    - Viết User Story & AC → nhường cho `user-story-ac-writer` (INVEST + Gherkin).
 >    - Vẽ sơ đồ BPMN / Sequence / Flowchart → nhường cho `diagram-drawer` + `.agent/rules/bpmn-best-practices.md` (nền trắng, lưu `thuyttdoc/pic-ba/`).
 >    - Quản trị Roadmap / Backlog / Prioritization → nhường cho `skill-po`.
@@ -54,7 +55,7 @@ Read **only** the playbook(s) matching the current task **before** drafting outp
 | :--- | :--- | :--- |
 | Problem framing (JTBD/Impact Mapping), pre-meeting intel, agenda, guided interview, roleplay, raw notes/transcript to REQs, elicitation plan | [01_discovery_elicitation.md](playbooks/01_discovery_elicitation.md) | — |
 | User Stories (INVEST + Gherkin), SPIDR slicing, BRD/PRD/SRS, Business Rules, Decision Tables, Data Dictionary, API Field Mapping, Enterprise NFRs, Telemetry | [02_specs_stories_rules.md](playbooks/02_specs_stories_rules.md) | [user_story_spec.md](templates/user_story_spec.md), [brd_prd_agent_ready.md](templates/brd_prd_agent_ready.md), `check_traceability.py --strict` |
-| Đặc tả API chi tiết chuẩn IT BA & BE (kiểm chứng môi trường thực tế, tách Master Data / Detail / Checkout, ma trận luồng theo nhóm dịch vụ, bảng Request \| Response song song co giãn cấp Field level N) | [08_api_spec_sbs.md](playbooks/08_api_spec_sbs.md) | [api_spec_sbs.md](templates/api_spec_sbs.md), `gsheets_sbs_api_builder.py` |
+| Đặc tả API chi tiết chuẩn IT BA & BE (kiểm chứng Prod/JS Bundle, tách Master Data / Detail / Checkout, ma trận luồng SPDV, bảng Request \| Response song song co giãn cấp Field level N, xuất Google Sheets) | [08_api_spec_sbs.md](playbooks/08_api_spec_sbs.md) | [api_spec_sbs.md](templates/api_spec_sbs.md), `gsheets_sbs_api_builder.py` |
 | Brownfield As-Is (`[CODE-DRIFT]`), BPMN, To-Be redesign, 5 Whys RCA, SOP, safe Mermaid diagrams, UI gap review, standalone HTML prototypes | [03_process_visuals_prototypes.md](playbooks/03_process_visuals_prototypes.md) | — |
 | Stakeholder Map, RACI authority audit, Conflict mediation, MoSCoW/RICE/WSJF, Buy vs. Build / RFP, CFO Business Case (ROI/IRR/Ramp-Up), BLUF Comms | [04_strategy_finance_governance.md](playbooks/04_strategy_finance_governance.md) | `financial_case_calc.py` |
 | 6-dimension Change Request impact, 3-Lens Spec Audit, Assumptions danger rating, Scope creep, Risk register, Sprint/Retro, 12-Month Pre-Mortem | [05_audit_safeguards_impact.md](playbooks/05_audit_safeguards_impact.md) | [change_impact_report.md](templates/change_impact_report.md), `check_traceability.py --strict` |

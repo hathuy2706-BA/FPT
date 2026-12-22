@@ -341,13 +341,13 @@ Khi phân tích một yêu cầu nghiệp vụ để trực quan hóa thành sơ
 Áp dụng khi cần mô tả **luồng công việc liên phòng ban (Cross-functional)** hoặc các hoạt động có sự tham gia của cả con người và hệ thống tự động.
 1. **Xác định Đối tượng (Who/What)**: Liệt kê tất cả các bộ phận tham gia (ví dụ: PO, MKT, Khách hàng, DVKH, Hệ thống, Kỹ thuật viên). Mỗi đối tượng sẽ tương ứng với một `subgraph` (làn) trong Mermaid.
 2. **Xác định các sự kiện Tự động hóa**: Phân biệt rõ các tác vụ thủ công (do con người làm) và các tác vụ tự động (hệ thống tự duyệt hợp đồng, tự tạo phiếu thi công, tự gạch nợ, tự phát hành hóa đơn). Các node tự động nên được gom vào làn `HỆ THỐNG`.
-3. **Mẫu phân tích**: Sử dụng file [flowchart-swimlane-template.md](templates/flowchart-swimlane-template.md) để bắt đầu.
+3. **Mẫu phân tích**: Sử dụng file [flowchart-swimlane-template.md](file:///Users/hathuy/Documents/FPT-1/.agent/skills/diagram-drawer/templates/flowchart-swimlane-template.md) để bắt đầu.
 
 ### B. Phân tích để vẽ Sequence Diagram
 Áp dụng khi cần mô tả **tương tác kỹ thuật chi tiết giữa các hệ thống (System Interaction)**, các cuộc gọi API, và xử lý logic của Back-end.
-1. **Xác định Actor & Participants**: Actor là con người hoặc hệ thống bên ngoài. Participants là các thành phần hệ thống nội bộ (FE, BE Gateway, các dịch vụ nghiệp vụ như Catalog, Order Service, Service Platform, v.v.).
-2. **Xác định Logic rẽ nhánh (Decision Logic)**: Thể hiện rõ các kịch bản kiểm tra điều kiện (ví dụ: Kiểm tra điều kiện thời hạn > 7 ngày thì báo lỗi, <= 7 ngày thì đề xuất gói phù hợp). Sử dụng các khối `alt/else` trong Mermaid.
-3. **Mẫu phân tích**: Sử dụng file [sequence-ba-template.md](templates/sequence-ba-template.md) để bắt đầu.
+1. **Xác định Actor & Participants**: Actor là con người hoặc hệ thống bên ngoài. Participants là các thành phần hệ thống nội bộ (FE, BE Gateway, Microservices như PIM, OMS, Bảo hành APP, v.v.).
+2. **Xác định Logic rẽ nhánh (Decision Logic)**: Thể hiện rõ các kịch bản kiểm tra điều kiện (ví dụ: Kiểm tra IMEI có ngày xuất bán > 7 ngày thì báo lỗi, <= 7 ngày thì đề xuất gói bảo hành). Sử dụng các khối `alt/else` trong Mermaid.
+3. **Mẫu phân tích**: Sử dụng file [sequence-ba-template.md](file:///Users/hathuy/Documents/FPT-1/.agent/skills/diagram-drawer/templates/sequence-ba-template.md) để bắt đầu.
 
 ---
 
@@ -360,15 +360,15 @@ Khi phân tích một yêu cầu nghiệp vụ để trực quan hóa thành sơ
 $name = "[tên-sơ-đồ]"; $md = Get-Content -Path "diagrams/$name.md" -Raw -Encoding UTF8; if ($md -match '(?s)```mermaid\s*\r?\n(.*?)\r?\n```') { $code = $Matches[1].Trim(); $bytes = [System.Text.Encoding]::UTF8.GetBytes($code); $b64 = [Convert]::ToBase64String($bytes).Replace('+', '-').Replace('/', '_').Replace('=', ''); Invoke-WebRequest -Uri "https://mermaid.ink/img/${b64}?bgColor=121212&type=png" -OutFile "diagrams/$name.png" -UserAgent "Mozilla/5.0" }
 ```
 
-Hoặc chạy script dùng chung `generate-images-template.ps1` trong thư mục `templates/` (nếu có) bằng cách truyền tên sơ đồ làm tham số.
+Hoặc bạn có thể chạy file script PowerShell dùng chung [generate_images.ps1](file:///c:/Users/Admin/OneDrive/Desktop/FPT/diagrams/generate_images.ps1) (nếu có) bằng cách truyền tên sơ đồ làm tham số.
 
 ---
 
-## 6. Thư Mục Templates & Mẫu Minh Họa Cho BA
+## 6. Thư Mục Templates & Case Studies Cho BA
 
 Skill này đi kèm thư mục `templates/` chứa các file mẫu sẵn sàng dùng ngay:
 
-### 🔷 BPMN Swimlane (Python SVG Generator — chuẩn URD)
+### 🔷 BPMN Swimlane (Python SVG Generator — chuẩn URD FPT)
 > Dùng cho: sơ đồ luồng nghiệp vụ tổng quan, Customer Journey, nhúng vào URD Word
 
 | File | Mô tả |
@@ -391,6 +391,8 @@ rsvg-convert -w 1600 diagrams/[module]_bpmn.svg -o diagrams/[module]_bpmn.png
 
 # 5. Nhúng vào URD: xem ba-senior/templates/urd-template.md PHẦN 5
 ```
+
+**Ví dụ thực tế đã kiểm chứng:** [`diagrams/gen_cart_bpmn.py`](../../../../diagrams/gen_cart_bpmn.py) (URD Giỏ hàng & Checkout đa SP)
 
 ---
 

@@ -1,6 +1,6 @@
 # TEMPLATE PHÂN QUYỀN: ROLE-HYBRID (KIẾN TRÚC LAI ĐA TẦNG CHO HỆ THỐNG LỚN)
 
-> **Chuẩn tham chiếu**: Kiến trúc Phân quyền Đa tầng Doanh nghiệp (Multi-Layer Enterprise Authorization)  
+> **Chuẩn tham chiếu**: Enterprise Multi-Layer Authorization (AWS/GCP IAM + Microsoft Entra + Salesforce + Modern B2B SaaS)  
 > **Khi nào dùng**: Hệ thống lớn, đa người thuê (Multi-Tenant B2B SaaS) hoặc hệ thống chuỗi nhiều cấp (Tập đoàn → Vùng → Chi nhánh → Cửa hàng) cần kết hợp cả **RBAC** (vai trò công việc), **ABAC/Data Scope** (phạm vi dữ liệu & ngữ cảnh), **SoD** (tách duyệt) và/hoặc **ReBAC** (chia sẻ cộng tác).
 
 ---

@@ -43,7 +43,7 @@ sequenceDiagram
 
 Dưới đây là sơ đồ trực quan luồng tự động hiển thị bài viết liên quan (Thông tin hay) dựa trên Tag sản phẩm.
 
-![Sơ đồ Sequence Diagram](./related-articles-by-tag-sequence.png)
+![Sơ đồ Sequence Diagram](file:///c:/Users/Admin/OneDrive/Desktop/FPT/diagrams/related-articles-by-tag-sequence.png)
 
 ## Giải thích luồng nghiệp vụ chi tiết
 

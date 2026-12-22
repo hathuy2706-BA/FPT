@@ -1,16 +1,16 @@
-﻿# Ask Why — BA Elicitation Skill 
+﻿# Ask Why — BA Elicitation Skill · BA Zone
 
 > A Claude AI skill that turns vague feature requests into structured business
 > requirements — by asking the right questions before anyone writes a single
 > line of spec.
 >
-> Developed by **Author** · Founder, [example.com](https://example.com)
-> *For the EdTech Platform BA/PO practitioner community — Vietnam & Southeast Asia*
+> Developed by **Phúc NT** · Founder, BA Zone · [bazone.org](https://bazone.org)
+> *For the Digital School BA/PO practitioner community — Vietnam & Southeast Asia*
 
 [![Claude Skill](https://img.shields.io/badge/Claude-Skill-orange)](https://claude.ai)
 [![License](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
 [![Author](https://img.shields.io/badge/Author-Ph%C3%BAc%20NT-purple)](#)
-[![Discovery](https://img.shields.io/badge/BA-Discovery-orange)](https://example.com)
+[![BA Zone](https://img.shields.io/badge/BA-Zone-orange)](https://bazone.org)
 [![BABOK](https://img.shields.io/badge/Framework-BABOK%20v3-green)](#)
 [![Method](https://img.shields.io/badge/Method-5--Whys%20%2B%20Cockburn-blue)](#)
 
@@ -37,7 +37,7 @@ Most BA mistakes happen **before** any document is written:
 
 **Ask Why** enforces the discipline of discovery-first elicitation. It won't let you skip to solutioning.
 
-> *"The most expensive mistake in BA work is building the right solution to the wrong problem."* — Author, Platform X
+> *"The most expensive mistake in BA work is building the right solution to the wrong problem."* — Phúc NT, BA Zone
 
 ---
 
@@ -82,7 +82,7 @@ Copy SKILL.md content into the system prompt of your Claude API call or custom G
 
 #### Option 3: /mnt/skills/user/ (skill-runner environments)
 
-Copy the folder to /mnt/skills/user/platform-x-ask-why/.
+Copy the folder to /mnt/skills/user/ba-zone-ask-why/.
 
 ---
 
@@ -99,10 +99,10 @@ Copy the folder to /mnt/skills/user/platform-x-ask-why/.
 
 The question-library.json includes starter question sets for:
 
-| Domain | Examples in EdTech Platform context |
+| Domain | Examples in Digital School context |
 |---|---|
 | EdTech platform | Completion rate, learner journey, drop-off |
-| EdTech Platform enrollment | Funnel conversion, payment friction |
+| Digital School enrollment | Funnel conversion, payment friction |
 | Mentor matching | Booking, availability, satisfaction |
 | Loyalty / retention | Churn, engagement, rewards |
 | Reporting | Dashboard vs export, decision-driven data |
@@ -114,11 +114,11 @@ The question-library.json includes starter question sets for:
 
 ### Attribution
 
-Developed by **Author** · Founder, [Platform X](https://example.com) · EdTech Platform
+Developed by **Phúc NT** · Founder, [BA Zone](https://bazone.org) · Digital School
 
-This is intellectual property of **Platform X**. Free to use and fork under MIT License, provided you **keep the author attribution** in all distributed copies.
+This is intellectual property of **BA Zone**. Free to use and fork under MIT License, provided you **keep the author attribution** in all distributed copies.
 
-> Note: The full question-sequencing methodology, advanced follow-up logic, and live elicitation practice are taught in the **EdTech Platform BA Advanced** program at [example.com](https://example.com).
+> Note: The full question-sequencing methodology, advanced follow-up logic, and live elicitation practice are taught in the **Digital School BA Advanced** program at [bazone.org](https://bazone.org).
 
 ---
 
@@ -136,8 +136,8 @@ MIT — see [LICENSE](LICENSE). Attribution required on redistribution.
 > Bộ skill Claude AI hỗ trợ làm rõ những yêu cầu mơ hồ thành yêu cầu nghiệp vụ có cấu trúc —
 > bằng cách đặt đúng câu hỏi trước khi viết bất kỳ dòng spec nào.
 >
-> Phát triển bởi **Author** · Founder, [example.com](https://example.com)
-> *Dành cho cộng đồng BA/PO, đây là sản phẩm cá nhân cho cộng đồng Platform X không liên quan đến cá nhân hoặc tổ chức nào khác, các ví dụ không liên quan đến sản phẩm thực tế nào trên thị trường để đảm bảo tuân thủ bảo mật và bản quyền*
+> Phát triển bởi **Phúc NT** · Founder, BA Zone · [bazone.org](https://bazone.org)
+> *Dành cho cộng đồng BA/PO, đây là sản phẩm cá nhân cho cộng đồng BA Zone không liên quan đến cá nhân hoặc tổ chức nào khác, các ví dụ không liên quan đến sản phẩm thực tế nào trên thị trường để đảm bảo tuân thủ bảo mật và bản quyền*
 
 ---
 
@@ -151,7 +151,7 @@ Một sai lầm thường gặp của BA, PO khi phân tích nghiệp vụ đó 
 
 **Ask Why - Product discovery** đề cao kỷ luật elicitation theo hướng khám phá trước theo framework của Babok v3 chuẩn quốc tế IIBA.Skill không cho phép bạn bỏ qua bước này để đi thẳng vào giải pháp khi chưa làm rõ yêu cầu.
 
-> *"Sai lầm tốn kém nhất trong công việc BA, PO là xây dựng đúng giải pháp cho một vấn đề sai."* — Author, Founder Platform X
+> *"Sai lầm tốn kém nhất trong công việc BA, PO là xây dựng đúng giải pháp cho một vấn đề sai."* — Phúc NT, Founder BA Zone
 
 ### Skill này giúp BA, PO làm gì
 
@@ -194,7 +194,7 @@ Copy nội dung SKILL.md vào system prompt trong Claude API call hoặc cấu h
 
 #### Tùy chọn 3: /mnt/skills/user/ (môi trường skill-runner)
 
-Copy thư mục vào /mnt/skills/user/platform-x-ask-why/.
+Copy thư mục vào /mnt/skills/user/ba-zone-ask-why/.
 
 ---
 
@@ -211,10 +211,10 @@ Copy thư mục vào /mnt/skills/user/platform-x-ask-why/.
 
 `question-library.json` bao gồm bộ câu hỏi khởi đầu cho:
 
-| Domain | Ví dụ trong bối cảnh EdTech Platform |
+| Domain | Ví dụ trong bối cảnh Digital School |
 |---|---|
 | Nền tảng EdTech | Tỷ lệ hoàn thành, hành trình học viên, drop-off |
-| Tuyển sinh EdTech Platform | Chuyển đổi funnel, ma sát thanh toán |
+| Tuyển sinh Digital School | Chuyển đổi funnel, ma sát thanh toán |
 | Kết nối Mentor | Đặt lịch, thời gian rảnh, sự hài lòng |
 | Loyalty / giữ chân | Churn, tương tác, phần thưởng |
 | Báo cáo | Dashboard vs xuất dữ liệu, dữ liệu hỗ trợ quyết định |
@@ -235,10 +235,10 @@ Sau đó kích hoạt skill Product discovery. Không viết mô tả yêu cầu
 Đừng nên quá chi tiết vì sẽ giới hạn sự sáng tạo nếu có.
 
 ### Bản quyền
-Phát triển bởi **Author** · Founder, [Platform X](https://example.com) ·
-Đây là tài sản trí tuệ của **Platform X**. Tự do sử dụng và fork theo giấy phép MIT, với điều kiện bạn **giữ nguyên thông tin tác giả** trong tất cả bản phân phối. 
-Cần hỗ trợ các bạn hãy nhắn tin vào fanpage Platform X để được tư vấn.
-> Lưu ý: Tài liệu này chỉ cung cấp khung câu hỏi nền tảng cho hoạt động khai phá yêu cầu nghiệp vụ.
+Phát triển bởi **Phúc NT** · Founder, [BA Zone](https://bazone.org) ·
+Đây là tài sản trí tuệ của **BA Zone**. Tự do sử dụng và fork theo giấy phép MIT, với điều kiện bạn **giữ nguyên thông tin tác giả** trong tất cả bản phân phối. 
+Cần hỗ trợ các bạn hãy nhắn tin vào fanpage BA Zone để được tư vấn.
+> Lưu ý: Skill này nếu được phối lại không đúng tiêu chuẩn sẽ có chất lượng đầu ra kém. Phương pháp luận xếp chuỗi câu hỏi đầy đủ, logic follow-up nâng cao, và luyện tập elicitation trực tiếp được dạy trong chương trình **AI for BA** tại [bazone.org](https://digitalschool.vn/courses/ai-cho-businss-analyst-va-product-owner/).
 
 ---
 Nếu thấy repo này hữu ích, nhờ anh em đăng nhập và tặng mình 1 ngôi sao và forks về trang github của các bạn nhé.
@@ -247,5 +247,5 @@ Nếu thấy repo này hữu ích, nhờ anh em đăng nhập và tặng mình 1
 MIT — xem [LICENSE](LICENSE). Yêu cầu ghi rõ tác giả khi phân phối lại.
 
 ---
-*Platform X — Cộng đồng BA/PO Việt Nam từ 2017*
-*by Author · example.com*
+*BA Zone — Cộng đồng BA/PO Việt Nam từ 2017*
+*by Phúc NT · bazone.org*
