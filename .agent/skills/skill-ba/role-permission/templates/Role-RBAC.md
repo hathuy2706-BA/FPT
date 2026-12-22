@@ -1,6 +1,6 @@
 # TEMPLATE PHÂN QUYỀN: ROLE-RBAC (ROLE-BASED ACCESS CONTROL)
 
-> **Chuẩn tham chiếu**: NIST / ANSI/INCITS 359 (Core, Hierarchical, Constrained, Symmetric RBAC) + OWASP Authorization Cheat Sheet  
+> **Chuẩn tham chiếu**: **ANSI/INCITS 359-2012** (Core RBAC, Hierarchical RBAC, Static Separation of Duty, Dynamic Separation of Duty) + OWASP Authorization Cheat Sheet  
 > **Khi nào dùng**: Hệ thống nghiệp vụ có vai trò công việc ổn định theo chức năng (ERP, CRM, Kho/Kiểm kê, CMS, Back-office).  
 > **Khi nào KHÔNG nên dùng đơn lẻ**: Khi phát sinh quá nhiều biến thể theo thuộc tính động (giờ giấc, hạn mức, IP) → chuyển sang [`Role-ABAC.md`](Role-ABAC.md) hoặc [`Role-Hybrid.md`](Role-Hybrid.md).
 
@@ -10,7 +10,7 @@
 
 | Bước | Tên bước | Mục tiêu & Đầu ra |
 | :---: | :--- | :--- |
-| **Bước 1** | Xác định cấp độ RBAC | Chọn mức chuẩn NIST: *Flat* (phẳng), *Hierarchical* (kế thừa), *Constrained* (có SoD), hay *Symmetric* (tra cứu 2 chiều phục vụ audit). |
+| **Bước 1** | Xác định thành phần RBAC theo ANSI/INCITS 359 | Chọn mức chuẩn: **Core RBAC** (kèm *Session*), **Hierarchical RBAC** (*General* đa kế thừa hay *Limited* cây đơn), **SSD** (Static SoD) và **DSD** (Dynamic SoD theo Session). |
 | **Bước 2** | Chuẩn hóa Danh mục Vai trò (Role Catalog) | Gom nhóm trách nhiệm thành các `Role Code` tinh gọn, tránh *Role Explosion* (không tạo role theo tên người hoặc theo từng màn hình nhỏ). |
 | **Bước 3** | Thiết kế Phân cấp Kế thừa (Role Hierarchy) | Xác định Role cấp trên có kế thừa quyền Role cấp dưới không; tách riêng các Role kiểm soát nội bộ/duyệt độc lập. |
 | **Bước 4** | Chuẩn hóa Mã quyền & Ma trận `Role × Permission` | Đặt mã quyền `<Domain>_<Entity>_[SubEntity]_<Action>`, điền `O/X` và gắn cột `Note / Data Scope` cho từng dòng. |
@@ -32,13 +32,13 @@
 
 ## PHẦN 3: CHI TIẾT ĐẶC TẢ TỪNG HẠNG MỤC
 
-### Hạng mục 1: Kiến trúc & Cấp độ RBAC áp dụng
+### Hạng mục 1: Kiến trúc & Thành phần RBAC áp dụng (ANSI/INCITS 359)
 - **Hệ thống / Phân hệ**: `[Tên hệ thống]`
-- **Cấp độ RBAC (NIST INCITS 359)**:
-  - `[ ]` Flat RBAC *(User ↔ Role ↔ Permission)*
-  - `[ ]` Hierarchical RBAC *(Role cha kế thừa toàn bộ quyền Role con)*
-  - `[ ]` Constrained RBAC *(Có kiểm soát Static/Dynamic SoD)*
-  - `[ ]` Symmetric RBAC *(Hỗ trợ tra cứu ngược: từ 1 Permission liệt kê tất cả Role/User đang giữ)*
+- **4 Thành phần chuẩn ANSI/INCITS 359**:
+  - `[ ]` **Core RBAC (`RBAC0`)**: `Users ↔ Roles ↔ Permissions` và **`Sessions`** *(mỗi phiên kết nối chỉ kích hoạt tập con các Role được gán theo nguyên tắc Least Privilege)*.
+  - `[ ]` **Hierarchical RBAC (`RBAC1`)**: Chọn **`Limited Hierarchy`** *(cây đơn kế thừa)* hoặc **`General Hierarchy`** *(đa kế thừa — partial order)*.
+  - `[ ]` **Static Separation of Duty (`SSD` / `RBAC2`)**: Cấm gán đồng thời các Role xung đột cho cùng 1 User.
+  - `[ ]` **Dynamic Separation of Duty (`DSD` / `RBAC3`)**: Cấm kích hoạt đồng thời các Role xung đột trong cùng 1 **Session**.
 - **Nguyên tắc mặc định**: *Deny by Default* — Mọi quyền không được gán tường minh `O` đều mặc định là `X` (từ chối).
 
 ---
@@ -71,12 +71,14 @@
 
 ---
 
-### Hạng mục 4: Bảng Ràng buộc Tách biệt Nhiệm vụ (Constrained RBAC / SoD)
+### Hạng mục 4: Bảng Ràng buộc Tách biệt Nhiệm vụ (SSD / DSD) & Giới hạn Số lượng (Cardinality)
 
-| Mã SoD | Loại SoD | Cặp Role / Quyền xung đột | Cơ chế kiểm soát |
+| Mã ràng buộc | Loại chuẩn | Đối tượng / Cặp Role xung đột | Cơ chế kiểm soát |
 | :---: | :--- | :--- | :--- |
-| **SOD-01** | Static SoD | `[SysAdmin]` vs `[Manager / Kế toán duyệt chi]` | Hệ thống cấm gán đồng thời 2 Role này cho cùng 1 tài khoản. |
-| **SOD-02** | Dynamic SoD | `[Domain_Record_Create]` vs `[Domain_Record_Approve]` | Trong cùng 1 giao dịch/phiếu, tài khoản đã tạo hoặc sửa cuối không được tự bấm duyệt/hoàn tất. |
+| **SOD-01** | **Static SoD (SSD)** | `[SysAdmin]` vs `[Manager / Kế toán duyệt chi]` | Hệ thống cấm gán đồng thời 2 Role này cho cùng 1 tài khoản. |
+| **SOD-02** | **Dynamic SoD (DSD — Session)** | `[Cashier_Role]` vs `[Shift_Auditor_Role]` | User có thể được gán cả 2 Role, nhưng trong **cùng 1 Session** chỉ được kích hoạt tối đa 1 Role; muốn đổi phải mở phiên mới / ghi nhận chuyển ngữ cảnh. |
+| **SOD-03** | **Transactional SoD (Maker-Checker)** | `[Domain_Record_Create]` vs `[Domain_Record_Approve]` | Trong cùng 1 giao dịch/phiếu, tài khoản đã tạo hoặc sửa cuối không được tự bấm duyệt/hoàn tất. |
+| **CARD-01** | **Cardinality Constraint** | `[SysAdmin]` | Giới hạn tối đa `[N, VD: 3]` tài khoản được gán Role này đồng thời trên hệ thống. |
 
 ---
 
@@ -102,5 +104,6 @@
 **Checklist kiểm thử QA bắt buộc**:
 - [ ] Test từng Role với toàn bộ quyền `O` và `X` trực tiếp qua API (không chỉ kiểm tra ẩn nút trên UI).
 - [ ] Test IDOR: Dùng tài khoản `Staff` thuộc Unit A gọi API xem/sửa/hủy bản ghi của Unit B → phải trả `403`.
-- [ ] Test SoD: Tạo phiếu bằng User X rồi dùng chính User X gọi API duyệt → phải bị chặn.
+- [ ] Test Session & DSD: User có 2 Role xung đột DSD thử kích hoạt đồng thời cả 2 trong cùng 1 Session → phải bị chặn.
+- [ ] Test Transactional SoD: Tạo phiếu bằng User X rồi dùng chính User X gọi API duyệt → phải bị chặn.
 - [ ] Test Cache/Token Refresh: Thu hồi Role của User đang đăng nhập và xác nhận quyền mới có hiệu lực theo đúng SLA bảo mật.

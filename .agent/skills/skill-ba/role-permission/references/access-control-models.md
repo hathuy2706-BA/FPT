@@ -24,7 +24,7 @@
 - **Ứng dụng thực tế**: Hệ điều hành (Linux/Windows file system), chia sẻ tài liệu cá nhân.
 
 ### 1.2. MAC — Mandatory Access Control (Kiểm soát truy cập bắt buộc)
-- **Chuẩn tham chiếu**: TCSEC ("Orange Book"), mô hình toán học **Bell-LaPadula** (bảo mật: *no read up, no write down*) và **Biba** (toàn vẹn), NIST SP 800-53 (AC-3).
+- **Chuẩn tham chiếu**: TCSEC ("Orange Book"), mô hình toán học **Bell-LaPadula** (bảo mật: *no read up, no write down*), **Biba** (toàn vẹn: *no read down, no write up*), nguyên tắc **Tranquility** (*Strong/Weak*), NIST SP 800-53 (AC-3).
 - **Cơ chế**: Quyền truy cập do **cơ quan/chính sách trung tâm** cưỡng chế bằng nhãn bảo mật (*Security Labels/Clearance*: Public, Confidential, Secret, Top Secret). Chủ sở hữu dữ liệu **không thể tự ý thay đổi** quyền chia sẻ.
 - **Ưu điểm**: Độ an toàn cao nhất, chống rò rỉ dữ liệu có hệ thống.
 - **Nhược điểm**: Cứng nhắc, chi phí quản trị và gán nhãn dữ liệu rất cao.
@@ -41,60 +41,57 @@
 ## 2. NHÓM 2: CÁC MÔ HÌNH PHÂN QUYỀN DOANH NGHIỆP HIỆN ĐẠI
 
 ### 2.1. RBAC — Role-Based Access Control (Phân quyền theo Vai trò)
-- **Chuẩn tham chiếu**: **ANSI/INCITS 359** (phát triển từ mô hình NIST của Ferraiolo & Kuhn, cập nhật INCITS 359-2012).
-- **Cơ chế**: Quyền (Permissions) được gom vào Vai trò (Roles); Người dùng (Users) được gán vào Roles thay vì gán trực tiếp từng quyền.
-- **4 cấp độ chuẩn NIST của RBAC**:
-  1. **Flat RBAC (Core)**: Quan hệ nhiều-nhiều cơ bản `User ↔ Role ↔ Permission`.
-  2. **Hierarchical RBAC**: Hỗ trợ kế thừa vai trò (VD: `ShopManager` tự động thừa hưởng toàn bộ quyền của `ShopEmployee`).
-  3. **Constrained RBAC**: Bổ sung ràng buộc **SoD (Separation of Duties)** — Static SoD (không được giữ cùng lúc 2 role xung đột) và Dynamic SoD (không được kích hoạt cùng lúc trong 1 phiên).
-  4. **Symmetric RBAC**: Cho phép tra cứu hai chiều nhanh chóng cả `Role → Permissions` lẫn `Permission → Roles` để phục vụ audit.
+- **Chuẩn tham chiếu**: **ANSI/INCITS 359-2012 [R2022]** (chuẩn chính thức phát triển từ mô hình NIST).
+- **Cơ chế**: Quyền (Permissions) được gom vào Vai trò (Roles); Người dùng (Users) được gán vào Roles (`UA`), và trong mỗi **`Session`** user chỉ kích hoạt tập con các Role cần thiết (*Least Privilege*).
+- **4 thành phần chính thức của chuẩn ANSI/INCITS 359**:
+  1. **Core RBAC (`RBAC0`)**: Tập nền tảng bắt buộc gồm `Users`, `Roles`, `Objects`, `Operations`, `Permissions`, `UA`, `PA` và **`Sessions`**.
+  2. **Hierarchical RBAC (`RBAC1`)**: Hỗ trợ kế thừa vai trò gồm **General Hierarchy** (đa kế thừa) và **Limited Hierarchy** (cây đơn kế thừa).
+  3. **Static Separation of Duty (`SSD` / `RBAC2`)**: Cấm gán đồng thời các Role xung đột cho cùng 1 User.
+  4. **Dynamic Separation of Duty (`DSD` / `RBAC3`)**: Cấm kích hoạt đồng thời các Role xung đột trong cùng 1 **Session**.
 - **Ưu điểm**: Khớp tự nhiên với cơ cấu tổ chức doanh nghiệp, dễ kiểm toán tuân thủ (SOX, ISO 27001, PCI-DSS).
 - **Nhược điểm**: Dễ gặp hiện tượng **Role Explosion (Bùng nổ Role)** khi phát sinh quá nhiều biến thể quyền theo chi nhánh, hạn mức, thời gian hoặc ngoại lệ cá nhân.
 - **Ứng dụng thực tế**: Hầu hết hệ thống ERP, CRM, Back-office doanh nghiệp, Kubernetes RBAC, App nội bộ (như App Inventory ICT của FRT).
 
 ### 2.2. ABAC — Attribute-Based Access Control (Phân quyền theo Thuộc tính)
 - **Chuẩn tham chiếu**: **NIST SP 800-162** (*Guide to Attribute Based Access Control*), **OASIS XACML**.
-- **Cơ chế**: Quyết định truy cập được tính toán động tại thời điểm yêu cầu (real-time) dựa trên tổ hợp 4 nhóm thuộc tính:
-  1. **Subject Attributes**: Phòng ban, chức danh (`job_title_code`), cấp bậc, chứng chỉ, chi nhánh (`shop_code`).
-  2. **Resource / Object Attributes**: Phân loại dữ liệu, trạng thái phiếu (`status = DRAFT`), chủ sở hữu (`owner_id`), đơn vị quản lý (`branch_id`).
-  3. **Action Attributes**: `read`, `create`, `update`, `approve`, `export`.
-  4. **Environment Attributes**: Thời gian trong ngày, địa chỉ IP/VPN nội bộ, trạng thái tuân thủ thiết bị, mức rủi ro phiên.
+- **Cơ chế**: Quyết định truy cập được tính toán động tại thời điểm yêu cầu (real-time) dựa trên tổ hợp 4 nhóm thuộc tính (*Subject, Resource, Action, Environment*), trả về 1 trong 4 kết quả chuẩn XACML (**`Permit`**, **`Deny`**, **`NotApplicable`**, **`Indeterminate`**) thông qua các Combining Algorithms (như `Deny-Unless-Permit`, `Deny-Overrides`), và có thể kèm **`Obligations`** (bắt buộc PEP thực thi) hoặc **`Advice`** (khuyến nghị).
 - **Ưu điểm**: Cực kỳ linh hoạt và chi tiết (*fine-grained*), giải quyết triệt để bài toán *Role Explosion* và phân quyền theo ngữ cảnh/dữ liệu (*Row-Level Security / Data Scope*).
 - **Nhược điểm**: Khó trực quan hóa toàn cục ("Ai xem được cái gì?"), cần chuẩn hóa dữ liệu thuộc tính từ nhiều nguồn (HR, MDM, Asset).
 - **Ứng dụng thực tế**: AWS IAM Conditions, Google Cloud IAM Conditions, Microsoft Entra Conditional Access, hệ thống Zero Trust.
 
 ### 2.3. PBAC — Policy-Based Access Control (Phân quyền dựa trên Chính sách / Policy-as-Code)
 - **Cơ chế**: Một bước tiến hóa triển khai của ABAC, trong đó toàn bộ quy tắc phân quyền được viết thành **chính sách khai báo độc lập (Policy-as-Code)** tách khỏi mã nguồn ứng dụng, đánh giá tập trung bởi **PDP (Policy Decision Point)** thông qua **PEP (Policy Enforcement Point)**.
-- **Công cụ chuẩn công nghiệp**: **Open Policy Agent (OPA / ngôn ngữ Rego)**, **AWS Cedar** (dùng cho Amazon Verified Permissions), **Cerbos**.
-- **Ưu điểm**: Tập trung hóa logic phân quyền cho nhiều microservices; dễ review như code (Git PR, unit test policy); **AWS Cedar** còn hỗ trợ phân tích hình thức (*automated reasoning*) để chứng minh toán học rằng không có policy nào cấp quyền truy cập công khai trái phép.
+- **Công cụ chuẩn công nghiệp**: **Open Policy Agent (OPA / ngôn ngữ Rego)**, **AWS Cedar** (hỗ trợ `permit`/`forbid`, `when`/`unless`, phân cấp `in`, `Template-linked policies` và kiểm chứng toán học *automated reasoning*), **Cerbos**.
+- **Ưu điểm**: Tập trung hóa logic phân quyền cho nhiều microservices; dễ review như code (Git PR, unit test policy); chứng minh hình thức không hở quyền.
 - **Nhược điểm**: Tăng độ phức tạp hạ tầng khi phải đồng bộ dữ liệu ngữ cảnh vào Policy Engine.
 
 ### 2.4. ReBAC — Relationship-Based Access Control (Phân quyền theo Quan hệ Đồ thị)
-- **Chuẩn tham chiếu**: **Google Zanzibar** (hệ thống phân quyền toàn cầu của Google cho Drive, YouTube, Calendar, Maps, Cloud).
-- **Cơ chế**: Quyền truy cập được quyết định dựa trên **đồ thị quan hệ (Relationship Graph)** giữa Chủ thể và Tài nguyên thông qua các bộ ba (*relation tuples*), ví dụ: `user:alice#member@group:eng` và `group:eng#editor@document:roadmap`. Hệ thống kiểm tra xem có tồn tại đường đi hợp lệ từ `User` đến `Resource` cho quyền `Action` hay không.
+- **Chuẩn tham chiếu**: **Google Zanzibar** (*USENIX ATC '19*), **OpenFGA (CNCF)**, **SpiceDB (AuthZed)**.
+- **Cơ chế**: Quyền truy cập được quyết định dựa trên **đồ thị quan hệ (Relationship Graph)** giữa Chủ thể và Tài nguyên thông qua các bộ ba (*relation tuples*): `object#relation@subject`.
 - **Đặc điểm kỹ thuật nổi bật (Zanzibar)**:
-  - **Namespace Configuration**: Định nghĩa quy tắc suy diễn/kế thừa (VD: quyền `viewer` của `document` kế thừa từ `editor` của `parent_folder`).
-  - **Causal Consistency (ZedTokens)**: Giải quyết lỗi phân tán kinh điển khi vừa thu hồi quyền chia sẻ xong nhưng read-replica chưa kịp đồng bộ làm user vẫn đọc được dữ liệu trong vài giây.
-- **Công cụ chuẩn công nghiệp**: **OpenFGA** (CNCF / Okta), **SpiceDB** (AuthZed), **Ory Keto**.
+  - **Userset Rewrites**: Gồm `_this`, *Computed Userset*, *Tuple-to-Userset (`->`)* cùng 3 phép toán tập hợp: **Union (`OR`)**, **Intersection (`AND`)**, và **Exclusion (`BUT NOT`)**.
+  - **Causal Consistency (`Zookie` / `ZedToken`)**: Snapshot token giải quyết triệt để lỗi phân tán (*New Enemy Problem*) khi vừa thu hồi quyền chia sẻ xong nhưng read-replica chưa kịp đồng bộ.
 - **Ưu điểm**: Mạnh nhất cho hệ thống có cấu trúc lồng nhau sâu (Workspace → Folder → Document) và chia sẻ cộng tác linh hoạt.
 - **Nhược điểm**: Không tối ưu cho các biểu thức toán học/ngữ cảnh động thuần túy (VD: hạn mức duyệt tiền `amount < 50_000_000` hay kiểm tra giờ làm việc).
 
 ### 2.5. TBAC — Task-Based Access Control (Phân quyền theo Tác vụ / Trạng thái Quy trình)
-- **Cơ chế**: Quyền không tồn tại tĩnh mà được **cấp động theo bước công việc (workflow step) hoặc trạng thái bản ghi** đang hoạt động, và tự động thu hồi khi tác vụ hoàn tất.
-- **Ví dụ thực tế**: Nhân viên chỉ có quyền chỉnh sửa phiếu kiểm kê khi phiếu ở trạng thái `Mở` và tác vụ kiểm kê đang giao cho cửa hàng; khi phiếu chuyển sang `Đã đóng` hoặc `Hoàn tất`, quyền sửa tự động mất.
+- **Chuẩn tham chiếu**: **Roshan K. Thomas & Ravi Sandhu**.
+- **Cơ chế**: Quản lý ủy quyền chủ động (*active security*) theo từng bước công việc (*Authorization Steps*), các trạng thái bảo vệ (*Protection States*) và tập người được ủy thác (*Trustee Sets*), tự động cấp và thu hồi quyền khi tác vụ chuyển trạng thái.
+- **Ví dụ thực tế**: Nhân viên chỉ có quyền chỉnh sửa phiếu kiểm kê khi phiếu ở trạng thái `Mở`; khi phiếu chuyển sang `Đã đóng` hoặc `Hoàn tất`, quyền sửa tự động mất.
 
 ### 2.6. OrBAC — Organization-Based Access Control (Phân quyền theo Cấu trúc Tổ chức)
-- **Cơ chế**: Trừu tượng hóa chính sách phân quyền tách biệt khỏi kiến trúc kỹ thuật, ánh xạ trực tiếp theo 3 khái niệm nghiệp vụ của **từng Tổ chức (Organization)**: `Role` (chủ thể), `Activity` (hành động nghiệp vụ) và `View` (góc nhìn dữ liệu), gắn thêm ngữ cảnh (Context). Phù hợp với tập đoàn đa công ty con / đa bệnh viện / đa đơn vị độc lập nơi mỗi đơn vị có biến thể chính sách riêng.
+- **Chuẩn tham chiếu**: **Anas Abou El Kalam et al.**.
+- **Cơ chế**: Trừu tượng hóa chính sách phân quyền tách biệt khỏi kiến trúc kỹ thuật, ánh xạ theo **từng Tổ chức (`Organization`)**: `Role` (chủ thể), `Activity` (hành động nghiệp vụ), `View` (góc nhìn dữ liệu) và `Context` thông qua 4 quy tắc Deontic: **Permission**, **Prohibition**, **Obligation**, và **Recommendation**. Phù hợp với tập đoàn đa công ty con / đa bệnh viện / đa đơn vị độc lập.
 
 ---
 
 ## 3. NHÓM 3: CƠ CHẾ PHÂN QUYỀN DỰA TRÊN TOKEN, GIAO THỨC & KHẢ NĂNG
 
 ### 3.1. OAuth 2.0 Scopes & Claims-Based Access Control (OIDC / JWT / SAML)
-- **Chuẩn tham chiếu**: **RFC 6749 (OAuth 2.0)**, **OpenID Connect (OIDC)**, **RFC 7519 (JWT)**.
+- **Chuẩn tham chiếu**: **RFC 6749**, **RFC 9700 (OAuth 2.0 Security BCP)**, **RFC 7636 (PKCE)**, **RFC 9068 (JWT Access Token `typ: at+jwt`)**, **RFC 9449 (DPoP)**, **RFC 8705 (mTLS)**, **RFC 9470 (Step-Up Auth)**, **OIDC**.
 - **Cơ chế**:
-  - **OAuth 2.0 Scopes**: Chuỗi quyền thô gắn trong Access Token (VD: `read:orders`, `write:inventory`), chủ yếu giải quyết bài toán **ủy quyền API (API Delegation)** (*Ứng dụng B được phép gọi API nào thay mặt User A?*). Scopes **không đủ** để phân quyền chi tiết ở mức bản ghi vì thiếu ngữ cảnh tài nguyên cụ thể.
-  - **Claims-Based (JWT/SAML Claims)**: Các cặp key-value đã được IdP ký số trong token (VD: `sub`, `department`, `job_title`, `shop_codes`, `roles`). Microservices đọc Claims này làm đầu vào cho engine **RBAC / ABAC**.
+  - **OAuth 2.0 Scopes**: Chuỗi quyền thô gắn trong Access Token (VD: `read:orders`, `write:inventory`), giải quyết bài toán **ủy quyền API (API Delegation)**. Scopes **không đủ** để phân quyền chi tiết ở mức bản ghi.
+  - **Claims-Based (`RFC 9068` / JWT / SAML)**: Các cặp key-value đã ký số trong token (`sub`, `scope`, `roles`, `tenant_id`, `acr`, `cnf`) làm đầu vào cho RBAC/ABAC và gắn kết khóa người gửi (*Sender-Constrained Tokens*: **DPoP / mTLS**) theo **RFC 9700**.
 
 ### 3.2. CapBAC — Capability-Based Access Control (Phân quyền theo Token Năng lực)
 - **Cơ chế**: Thay vì kiểm tra danh sách quyền tại server theo danh tính người gọi, hệ thống cấp một **Capability Token không thể giả mạo** chứa sẵn tham chiếu tới tài nguyên + quyền hạn được phép (VD: Pre-signed URL của AWS S3, Macaroons, UCAN). Ai sở hữu token hợp lệ thì được thực hiện đúng hành động ghi trong token cho đến khi hết hạn.

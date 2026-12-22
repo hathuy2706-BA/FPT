@@ -47,13 +47,14 @@
 
 ---
 
-### Hạng mục 2: Schema Thực thể & Hành động Chuẩn hóa
+### Hạng mục 2: Schema Thực thể, Phân cấp (`in`) & Hành động Chuẩn hóa
 
-| Thành phần | Namespace / Type | Thuộc tính bắt buộc | Hành động hợp lệ (`Actions`) |
-| :--- | :--- | :--- | :--- |
-| **Principal** | `App::User` | `id: String`, `role: String`, `unit_id: String`, `is_active: Bool` | `—` |
-| **Principal** | `App::ServiceAccount` | `client_id: String`, `scopes: Set<String>` | `—` |
-| **Resource** | `App::Document` | `id: String`, `owner_id: String`, `unit_id: String`, `sensitivity: String` | `view`, `edit`, `share`, `delete`, `export` |
+| Thành phần | Namespace / Type | Thuộc tính bắt buộc | Quan hệ cha (`Parent Hierarchy` cho toán tử `in`) | Hành động hợp lệ (`Actions`) |
+| :--- | :--- | :--- | :--- | :--- |
+| **Principal** | `App::User` | `id: String`, `role: String`, `unit_id: String`, `is_active: Bool` | `in App::UserGroup` | `—` |
+| **Principal** | `App::ServiceAccount` | `client_id: String`, `scopes: Set<String>` | `—` | `—` |
+| **Resource** | `App::Folder` | `id: String`, `unit_id: String` | `in App::Workspace` | `view`, `share` |
+| **Resource** | `App::Document` | `id: String`, `owner_id: String`, `unit_id: String`, `sensitivity: String` | `in App::Folder` | `view`, `edit`, `share`, `delete`, `export` |
 
 ---
 
@@ -65,6 +66,20 @@
 | **PBAC-02** | `permit` | `App::User` | `view` | `App::Document` | `when { principal.unit_id == resource.unit_id }` | `v1.0` |
 | **PBAC-03** | `permit` | `App::User` | `edit` | `App::Document` | `when { principal.id == resource.owner_id } unless { resource.sensitivity == "LOCKED" }` | `v1.0` |
 | **PBAC-04** | `forbid` | `App::User` | `export` | `App::Document` | `when { resource.sensitivity == "CONFIDENTIAL" && context.is_vpn == false }` | `v1.0` |
+
+#### 3.1. Policy Templates & Template-Linked Policies (Chuẩn AWS Cedar)
+Khi cần cấp quyền lặp lại cho nhiều cặp `(User/Group, Resource/Folder)` mà không nhân bản hàng nghìn policy giống nhau:
+- **Policy Template**: Chỉ cho phép placeholder ở **`?principal`** và **`?resource`** (không dùng placeholder cho `effect`, `action`, hay `when/unless`), đặt ở vế phải toán tử `==` hoặc `in`.
+  ```cedar
+  permit (
+      principal in ?principal,
+      action in [Action::"view", Action::"edit"],
+      resource in ?resource
+  ) unless {
+      resource.sensitivity == "LOCKED"
+  };
+  ```
+  *(Lưu ý ngữ nghĩa: `when { ... }` phải trả `true`; `unless { ... }` phải trả `false` chính sách mới có hiệu lực.)*
 
 ---
 

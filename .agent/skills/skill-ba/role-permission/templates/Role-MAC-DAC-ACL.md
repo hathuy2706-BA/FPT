@@ -13,7 +13,7 @@
 | :---: | :--- | :--- |
 | **Bước 1** | Chọn Mô hình Áp dụng (MAC vs DAC/ACL) | Xác định ai có quyền gán quyền: **Chính sách trung tâm** (MAC — user không đổi được) hay **Chủ sở hữu tài nguyên** (DAC — owner tự chia sẻ). |
 | **Bước 2** | *(Nếu MAC)* Thiết lập Thang Nhãn Bảo mật (Security Labels & Compartments) | Định nghĩa thứ bậc độ mật (`Public < Internal < Confidential < Secret < Top Secret`) và ngăn cách lĩnh vực (`Compartments`: Tài chính, Pháp chế, R&D). |
-| **Bước 3** | *(Nếu MAC)* Áp dụng Luật Đọc/Ghi (Bell-LaPadula / Biba) | Chốt luật chống rò rỉ độ mật (*No Read Up, No Write Down*) và chống làm bẩn dữ liệu tin cậy (*No Read Down, No Write Up* theo Biba nếu cần). |
+| **Bước 3** | *(Nếu MAC)* Áp dụng Luật Đọc/Ghi & Tranquility | Chốt luật bảo mật **Bell-LaPadula** (*No Read Up, No Write Down*), luật toàn vẹn **Biba** (*No Read Down, No Write Up*), và nguyên tắc **Tranquility** (*Strong* vs *Weak*). |
 | **Bước 4** | *(Nếu DAC/ACL)* Định nghĩa Cấu trúc ACL & Thứ tự Đánh giá | Thiết kế bảng `(Resource → Subject/Group → Allow/Deny Rights)`, xử lý quyền kế thừa từ thư mục cha và ưu tiên `Explicit Deny`. |
 | **Bước 5** | Quy định Quyền Chuyển giao & Kế thừa (Delegation & Inheritance) | Xác định owner có được chuyển quyền `Owner` hoặc cấp quyền chia sẻ tiếp (*Grant Option*) cho người nhận hay không. |
 | **Bước 6** | Đặc tả Bảo vệ Rò rỉ, Audit Log & Kiểm thử | Chặn hạ nhãn trái phép (MAC), chặn chia sẻ nhầm ra `Public/Everyone` (DAC), và ghi log mọi thay đổi nhãn/ACL. |
@@ -52,10 +52,16 @@
 | `2` | `CONFIDENTIAL` | Dữ liệu khách hàng (PII), hợp đồng đối tác | Mã hóa + Chặn tải ngoài VPN |
 | `3` | `SECRET / RESTRICTED` | Bí mật kinh doanh, tài chính, khóa bảo mật | Mã hóa + Không sao chép/hạ nhãn |
 
-#### 2.2. Ma trận Kiểm tra MAC (Mô hình Bell-LaPadula — Bảo vệ Tính Bí mật)
+#### 2.2. Ma trận Kiểm tra MAC (Bell-LaPadula — Bảo mật, Biba — Toàn vẹn & Tranquility)
 - **Simple Security Property (*No Read Up*)**: Subject có mức `Clearance = L` **chỉ được ĐỌC** Object có `Classification <= L`.
 - **Star Property `(*)` (*No Write Down*)**: Subject đang đọc dữ liệu ở mức `L` **không được GHI** xuống Object có mức `< L` (ngăn người có quyền cao copy dữ liệu mật sang file công khai).
 - **Khoang cách ly (`Compartments`)**: Ngoài cấp bậc số, Subject phải sở hữu **tập hợp Compartments chứa toàn bộ Compartments của Object** (VD: `Clearance = Level 3 [FINANCE]` không đọc được file `Level 2 [HR]`).
+- **Biba Integrity Model (Bảo vệ tính toàn vẹn dữ liệu)**:
+  - **Simple Integrity Axiom (*No Read Down*)**: Subject có mức tin cậy `Integrity = I` **không được ĐỌC** dữ liệu từ nguồn có `Integrity < I` (tránh nhiễm dữ liệu kém tin cậy).
+  - **`*`-Integrity Axiom (*No Write Up*)**: Subject mức `Integrity = I` **không được GHI** đè lên Object có `Integrity > I` (ngăn nguồn kém tin cậy làm sai lệch dữ liệu chuẩn).
+- **Tranquility Principle**:
+  - *Strong Tranquility*: Nhãn độ mật/toàn vẹn của Subject và Object **không bao giờ thay đổi** trong suốt quá trình thực thi.
+  - *Weak Tranquility*: Chỉ cho phép nâng/đổi nhãn theo quy tắc kiểm soát chặt chẽ sao cho không vi phạm chính sách bảo mật đang chạy.
 
 ---
 
@@ -88,5 +94,6 @@
 - **Checklist QA**:
   - [ ] *(MAC)* Test *No Read Up*: User cấp `1 (INTERNAL)` mở tài liệu cấp `2 (CONFIDENTIAL)` → bị chặn `403`.
   - [ ] *(MAC)* Test *No Write Down*: Tài khoản đang giữ phiên mức `3 (SECRET)` thử ghi nội dung ra tài liệu mức `0/1` → bị chặn.
+  - [ ] *(MAC — Biba)* Test *No Read Down / No Write Up*: Tài khoản/tiến trình mức toàn vẹn thấp thử ghi vào dữ liệu toàn vẹn cao → bị chặn.
   - [ ] *(DAC/ACL)* Test xung đột nhóm: User thuộc đồng thời 1 nhóm `Allow` và 1 nhóm `Deny` → kết quả bắt buộc là `Deny`.
   - [ ] *(DAC/ACL)* Test ngắt kế thừa: Sửa ACL ở file con khi tắt kế thừa không làm ảnh hưởng quyền các file anh em khác.

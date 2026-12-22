@@ -9,7 +9,7 @@ description: >-
 > **Thuộc bộ kỹ năng**: `skill-ba` (Business Analysis Core)  
 > **Tham chiếu thực tế nội bộ**: [`references/ict-app-inventory-case-study.md`](references/ict-app-inventory-case-study.md) *(Mẫu Ma trận Phân quyền App Inventory ICT)*  
 > **Tham chiếu chuẩn quốc tế**: [`references/access-control-models.md`](references/access-control-models.md)  
-> **Bộ Template chuẩn theo từng mô hình**: `templates/Role-*.md` (xem Mục 3 bên dưới) & template tổng quát rút gọn [`templates/role-permission-spec-template.md`](templates/role-permission-spec-template.md)
+> **Bộ Template chuẩn theo từng mô hình**: `templates/Role-*.md` (xem bảng điều phối tại Mục 3 bên dưới)
 
 ---
 
@@ -120,7 +120,6 @@ Sau khi hoàn thành **Bước 1 (Chọn mô hình)**, mở đúng template tư�
 | **OAuth2, Claims, CapBAC & Zero Trust** | [`templates/Role-OAuth2-ZeroTrust.md`](templates/Role-OAuth2-ZeroTrust.md) | API Scopes, JWT/OIDC Claims, Pre-signed Capability Token, NIST SP 800-207 (PEP/PE/PA) |
 | **MAC, DAC & ACL** *(Cổ điển / Bảo mật nhãn)* | [`templates/Role-MAC-DAC-ACL.md`](templates/Role-MAC-DAC-ACL.md) | Nhãn độ mật Bell-LaPadula/Biba (MAC), Owner Sharing (DAC), Access Control List (ACL) |
 | **TBAC & OrBAC** *(Quy trình & Đa tổ chức)* | [`templates/Role-TBAC-OrBAC.md`](templates/Role-TBAC-OrBAC.md) | Phân quyền theo trạng thái Workflow (TBAC) & trừu tượng hóa đa tổ chức (OrBAC) |
-| **Tổng quát rút gọn (Quick-Start)** | [`templates/role-permission-spec-template.md`](templates/role-permission-spec-template.md) | Bản mẫu gọn cho bài toán RBAC + Data Scope đơn giản |
 
 **Tài liệu nền tảng tham khảo thêm:**
 - Toàn bộ lý thuyết chuẩn quốc tế & so sánh hệ thống lớn: [`references/access-control-models.md`](references/access-control-models.md)

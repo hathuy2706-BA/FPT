@@ -1,6 +1,6 @@
 # TEMPLATE PHÂN QUYỀN: ROLE-TBAC-ORBAC (TASK-BASED & ORGANIZATION-BASED ACCESS CONTROL)
 
-> **Chuẩn tham chiếu**: **TBAC** (*Task-Based Access Control* — phân quyền động theo vòng đời tác vụ/workflow) & **OrBAC** (*Organization-Based Access Control* — trừu tượng hóa chính sách theo Cấu trúc Tổ chức: *Organization × Role × Activity × View × Context*)  
+> **Chuẩn tham chiếu**: **TBAC** (*Task-Based Access Control* — Roshan K. Thomas & Ravi Sandhu: Authorization Steps, Protection States, Trustee Sets) & **OrBAC** (*Organization-Based Access Control* — Anas Abou El Kalam et al.: *Organization × Role × Activity × View × Context* cùng 4 quy tắc Deontic: Permission, Prohibition, Obligation, Recommendation)  
 > **Khi nào dùng**:
 > - **TBAC**: Hệ thống quy trình phê duyệt nhiều bước, ticket xử lý sự cố, quy trình khám chữa bệnh/kiểm kê/giao vận nơi quyền chỉ mở ra trong thời gian tác vụ đang hoạt động và tự thu hồi ngay khi chuyển bước.
 > - **OrBAC**: Tập đoàn đa công ty con, nhiều bệnh viện/chuỗi bán lẻ độc lập nơi mỗi tổ chức thành viên có biến thể chính sách, vai trò và góc nhìn dữ liệu riêng trên cùng một phần mềm lõi.
@@ -14,7 +14,7 @@
 | **Bước 1** | Mô hình hóa Cấu trúc Tổ chức (OrBAC Organizations) | Liệt kê các `Organization` độc lập và cấu trúc phân nhánh (Công ty con / Bệnh viện / Chi nhánh). |
 | **Bước 2** | Trừu tượng hóa Role – Activity – View (OrBAC) | Thay vì gán trực tiếp quyền bảng DB/API, ánh xạ sang: `Role` (ai), `Activity` (nghiệp vụ gì), `View` (tập dữ liệu nào) trong từng Organization. |
 | **Bước 3** | Vẽ Máy trạng thái Quy trình (Workflow State Machine — TBAC) | Liệt kê đầy đủ trạng thái của phiếu/tác vụ (`OPEN`, `IN_PROGRESS`, `PENDING_VERIFY`, `CLOSED`, `CANCELLED`). |
-| **Bước 4** | Lập Ma trận `Trạng thái Tác vụ × Role × Hành động` (TBAC) | Xác định quyền chỉ được kích hoạt tại bước nào của quy trình và tự động đóng lại khi bước hoàn tất. |
+| **Bước 4** | Lập Ma trận `Trạng thái Tác vụ × Trustee Set × Hành động` (TBAC) | Xác định **Trustee Sets** (tập người/vai trò được ủy thác theo từng Authorization Step) và **Protection States** (quyền chỉ mở tại bước hợp lệ và tự thu hồi khi xong bước). |
 | **Bước 5** | Đặc tả Ngữ cảnh Tổ chức (Context Rules) | Xác định điều kiện kích hoạt theo ca trực, hợp đồng, trạng thái khẩn cấp hoặc vị trí công tác tại từng Organization. |
 | **Bước 6** | Đặc tả Hành vi Chuyển trạng thái, Re-open & Checklist QA | Kiểm soát khóa đồng thời (race condition) khi chuyển trạng thái và kiểm thử luồng ngược/thu hồi quyền tức thời. |
 
@@ -42,11 +42,11 @@
 
 ---
 
-### Hạng mục 2: Ma trận Phân quyền theo Tác vụ & Trạng thái (TBAC Matrix)
+### Hạng mục 2: Ma trận Phân quyền theo Tác vụ, Protection States & Trustee Sets (TBAC Matrix)
 
-*(Ký hiệu: **`O`** = Cho phép tại trạng thái này | **`X`** = Bị khóa tại trạng thái này)*
+*(Ký hiệu: **`O`** = Cho phép tại trạng thái/bước bảo vệ này | **`X`** = Bị khóa tại trạng thái này)*
 
-| Trạng thái Phiếu / Tác vụ (`State`) | Hành động (`Activity / Action`) | `Creator / Assignee` | `Supervisor / Manager` | `Auditor` | Điều kiện kích hoạt & Thu hồi tự động |
+| Trạng thái Phiếu / Protection State (`State`) | Hành động (`Activity / Action`) | Trustee: `Creator / Assignee` | Trustee: `Supervisor / Manager` | Trustee: `Auditor` | Điều kiện Authorization Step & Thu hồi tự động |
 | :--- | :--- | :---: | :---: | :---: | :--- |
 | **`DRAFT / OPEN`** | Xem, Quét/Nhập liệu, Lưu nháp | `O` | `O` | `X` | Quyền mở khi tác vụ được gán cho đơn vị thực hiện. |
 | **`DRAFT / OPEN`** | Hủy phiếu | `O` | `O` | `X` | Bắt buộc nhập lý do hủy; sau hủy khóa toàn bộ sửa đổi. |
@@ -60,11 +60,12 @@
 
 ### Hạng mục 3: Bảng Luật Ngữ cảnh Đa Tổ chức (OrBAC Context Rules)
 
-| Rule ID | Organization áp dụng | Loại Rule (`Permission` / `Prohibition` / `Obligation`) | Nội dung chính sách |
+| Rule ID | Organization áp dụng | Loại Rule (`Permission` / `Prohibition` / `Obligation` / `Recommendation`) | Nội dung chính sách |
 | :---: | :--- | :---: | :--- |
 | `ORB-01` | `Org_A` | `Permission` | `Doctor` được `View` hồ sơ bệnh án ngoài khoa khi Context = `EMERGENCY_SHIFT` (có ghi log bắt buộc). |
 | `ORB-02` | `Org_A`, `Org_B` | `Prohibition` | Nghiêm cấm `Trainee` thực hiện `Approve_Prescription` trong mọi Context. |
-| `ORB-03` | `Org_Retail` | `Permission` | `StoreStaff` được thực hiện `Execute_Stocktake` khi Context = `IN_ACTIVE_SHIFT AND STORE_ASSIGNED`. |
+| `ORB-03` | `Org_A` | `Obligation` | Khi truy cập hồ sơ ở Context = `EMERGENCY_SHIFT`, hệ thống/user **bắt buộc** ghi lý do khẩn cấp và gửi cảnh báo trưởng khoa. |
+| `ORB-04` | `Org_Retail` | `Recommendation` | Khuyến nghị `StoreStaff` đối soát chênh lệch trước `17:00` khi Context = `END_OF_SHIFT`. |
 
 ---
 
