@@ -39,6 +39,10 @@ skill-ba/
 ├── diagram-drawer/                   # Vẽ sơ đồ luồng Flowchart, BPMN, Sequence diagram chuẩn nền trắng
 │   ├── SKILL.md
 │   └── templates/
+├── role-permission/                  # Thiết kế & đặc tả phân quyền hệ thống (RBAC, ABAC, ReBAC, PBAC, Data Scope, SoD, Job Title Mapping)
+│   ├── SKILL.md
+│   ├── references/
+│   └── templates/
 ├── figma-bpmn-exporter/              # Xuất sơ đồ BPMN từ SVG sang vector native trên Figma board
 │   ├── SKILL.md
 │   ├── plugin/
@@ -106,9 +110,15 @@ skill-ba/
   - Chạy script: `python3 .agent/skills/skill-ba/figma-bpmn-exporter/scripts/build_plugin.py`
   - Load plugin vào Figma Desktop để chuyển đổi file SVG thành vector native editable trực tiếp trên Figma board của dự án.
 
+### Bổ Trợ Chuyên Đề: Thiết Kế & Đặc Tả Phân Quyền Hệ Thống (`role-permission`)
+- **Tài liệu hướng dẫn**: [`role-permission/SKILL.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/role-permission/SKILL.md)
+- **Khi nào dùng**: Cần chọn mô hình phân quyền (RBAC, ABAC, ReBAC, PBAC, SoD, PAM/JIT, OAuth2 Scopes), thiết kế ma trận `Role × Permission`, mapping theo chức danh HR (`Inside`), tách `Data Scope` theo Shop/Đơn vị/Tenant, hoặc chuẩn hóa đặc tả phân quyền trước khi đưa vào URD/PRD/User Story.
+- **Tham chiếu chuẩn**: [`references/access-control-models.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/role-permission/references/access-control-models.md) & [`references/ict-app-inventory-case-study.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/role-permission/references/ict-app-inventory-case-study.md).
+
 ---
 
 ## 3. BẢNG TRA CỨU TÀI LIỆU & TEMPLATES DÙNG CHUNG CỦA BA
 - **Template URD mẫu**: `.agent/skills/skill-ba/ba-senior/templates/urd-template.md`
 - **Template User Story**: `.agent/skills/skill-ba/ba-senior/templates/templateus.doc` (và `us-template.md`)
 - **Template PRD chuẩn**: `.agent/skills/skill-ba/ba-senior/templates/prd_new.docx`
+- **Template Phân quyền (Role & Permission)**: `.agent/skills/skill-ba/role-permission/templates/role-permission-spec-template.md`
