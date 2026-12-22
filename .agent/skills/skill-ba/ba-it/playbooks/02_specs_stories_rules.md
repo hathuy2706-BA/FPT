@@ -97,6 +97,7 @@ Run the 3-Lens Adversarial Check (QA Concurrency/Boundaries, Tech Lead/Ops, Secu
    | Source Field & Type | Transformation / Rounding / Null-Default Rule | Target Field & Type | Required | Validation / Error Code | PII / Masking |
    | :--- | :--- | :--- | :---: | :--- | :--- |
 3. **Failure, Retry & Dead-Letter (DLQ) Policy:** Exact retry schedule (exponential backoff + max attempts), idempotency key definition, DLQ alerting threshold, and manual replay procedure.
+4. **Full API Endpoint Specs (Request | Response Song Song & Google Sheets):** Khi cần đặc tả từng API cụ thể (headers, phân cấp `Field level 1..N` động, kiểm chứng Prod/JS Bundle, ma trận luồng SPDV và xuất Google Sheets), đọc và áp dụng thêm [08_api_spec_sbs.md](08_api_spec_sbs.md).
 
 ---
 

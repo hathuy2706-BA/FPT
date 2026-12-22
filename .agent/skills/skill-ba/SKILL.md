@@ -75,7 +75,7 @@ skill-ba/
 
 ### Bước 1 (Bổ trợ kỹ thuật IT BA): Phân Tích Chuyên Sâu, Impact & Spec Audit (`ba-it`)
 - **Tài liệu hướng dẫn**: [`ba-it/SKILL.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/ba-it/SKILL.md)
-- **Khi nào dùng**: Cần lập **Decision Table**, **State Transition Matrix**, **Data Dictionary**, **Cross-System API Field Mapping**, phát hiện `[CODE-DRIFT]`, đánh giá tác động **Change Request 6 chiều**, kiểm định spec qua **3-Lens Adversarial Audit**, đặc tả **AI/LLM feature**, hoặc chạy `scripts/check_traceability.py --strict` / `scripts/financial_case_calc.py`.
+- **Khi nào dùng**: Cần lập **Decision Table**, **State Transition Matrix**, **Data Dictionary**, **Cross-System API Field Mapping**, **Đặc tả chi tiết API Song Song (`Request | Response` động theo depth JSON & xuất Google Sheets qua `08_api_spec_sbs.md`)**, phát hiện `[CODE-DRIFT]`, đánh giá tác động **Change Request 6 chiều**, kiểm định spec qua **3-Lens Adversarial Audit**, đặc tả **AI/LLM feature**, hoặc chạy `scripts/check_traceability.py --strict` / `scripts/financial_case_calc.py` / `scripts/gsheets_sbs_api_builder.py`.
 - **Nguyên tắc cô lập**: Không thay thế template `.doc`/`.docx` của `ba-senior`, `diagram-drawer`, `user-story-ac-writer`, `skill-po`, `skill-qc`.
 
 ### Bước 2: Khám Phá Bài Toán & Đặc Tả Nghiệp Vụ Chuẩn FPT (`ba-senior`)
