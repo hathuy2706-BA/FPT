@@ -23,7 +23,7 @@ skill-ba/
 │   ├── SKILL.md
 │   ├── references/
 │   └── templates/
-├── ba-copilot-pro/                   # (Mới - Bổ trợ kỹ thuật IT BA) Decision Table, State Matrix, API Mapping, CR Impact, 3-Lens Audit
+├── ba-it/                            # (Mới - Bổ trợ kỹ thuật IT BA) Decision Table, State Matrix, API Mapping, CR Impact, 3-Lens Audit
 │   ├── SKILL.md
 │   ├── playbooks/
 │   ├── templates/
@@ -65,7 +65,7 @@ skill-ba/
 
 ```
 [0. Discovery & Ask Why] ──► [1. Phân Tích Hệ Thống & Audit] ──► [2. Viết URD/SRS] ──► [3. Vẽ Sơ Đồ BPMN/Flow] ──► [4. Viết User Story & AC] ──► [5. Xuất Sơ Đồ Figma]
-   (product-discovery)            (ba-copilot-pro: bổ trợ)         (ba-senior)            (diagram-drawer)           (user-story-ac-writer)        (figma-bpmn-exporter)
+   (product-discovery)                (ba-it: bổ trợ)               (ba-senior)            (diagram-drawer)           (user-story-ac-writer)        (figma-bpmn-exporter)
 ```
 
 ### Bước 0: Khai Thác Yêu Cầu Đầu Vào (`product-discovery` — `ask-why-ba`)
@@ -73,8 +73,8 @@ skill-ba/
 - **Khi nào dùng**: Yêu cầu từ stakeholder còn mơ hồ, có dấu hiệu *Solution Bias*, hoặc cần rà soát đủ 5 tầng BABOK + bảng Known/Unknown trước khi viết URD/PRD.
 - **Nguyên tắc**: Chỉ làm khâu Discovery/Elicitation (3–5 câu hỏi/lượt), không tự sinh BRD/URD hay ghi đè template FPT.
 
-### Bước 1 (Bổ trợ kỹ thuật IT BA): Phân Tích Chuyên Sâu, Impact & Spec Audit (`ba-copilot-pro`)
-- **Tài liệu hướng dẫn**: [`ba-copilot-pro/SKILL.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/ba-copilot-pro/SKILL.md)
+### Bước 1 (Bổ trợ kỹ thuật IT BA): Phân Tích Chuyên Sâu, Impact & Spec Audit (`ba-it`)
+- **Tài liệu hướng dẫn**: [`ba-it/SKILL.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/ba-it/SKILL.md)
 - **Khi nào dùng**: Cần lập **Decision Table**, **State Transition Matrix**, **Data Dictionary**, **Cross-System API Field Mapping**, phát hiện `[CODE-DRIFT]`, đánh giá tác động **Change Request 6 chiều**, kiểm định spec qua **3-Lens Adversarial Audit**, đặc tả **AI/LLM feature**, hoặc chạy `scripts/check_traceability.py --strict` / `scripts/financial_case_calc.py`.
 - **Nguyên tắc cô lập**: Không thay thế template `.doc`/`.docx` của `ba-senior`, `diagram-drawer`, `user-story-ac-writer`, `skill-po`, `skill-qc`.
 

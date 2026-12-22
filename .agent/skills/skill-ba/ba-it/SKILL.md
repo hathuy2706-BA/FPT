@@ -1,5 +1,5 @@
 ---
-name: ba-copilot-pro
+name: ba-it
 description: "Bổ trợ kỹ thuật IT BA chuyên sâu cho hệ sinh thái FPT-1: Decision Table, State Transition Matrix, Data Dictionary, Cross-System API Field Mapping, Brownfield [CODE-DRIFT], Change Request Impact 6 chiều, 3-Lens Adversarial Spec Audit, AI/LLM Feature Spec, Data Migration/Cut-over, và script kiểm chứng check_traceability.py / financial_case_calc.py. Không dùng để ghi đè template/format của ba-senior, user-story-ac-writer, diagram-drawer, skill-po hay skill-qc."
 license: MIT
 compatibility: "Portable across Agent Skills-compatible runtimes (Claude Code, Codex, Cursor, GitHub Copilot, OpenCode, Gemini CLI, Antigravity). Optional Python 3.8+ for deterministic verification scripts."
@@ -18,7 +18,7 @@ metadata:
 >    - Quản trị Roadmap / Backlog / Prioritization → nhường cho `skill-po`.
 >    - Viết UAT Excel / Test Case → nhường cho `skill-qc` / `test-case`.
 >    - Discovery / Elicitation đầu vào → ưu tiên `product-discovery` (`ask-why-ba`) trước, kết hợp Playbook 01 khi cần agenda/roleplay/transcript.
-> 2. **Trọng tâm sử dụng `ba-copilot-pro`**: Dùng cho **Decision Table**, **State Transition Matrix**, **Codebase-Aware Data Dictionary**, **Cross-System API/Event Field Mapping**, **Brownfield `[CODE-DRIFT]`**, **6-Dimension CR Impact Analysis**, **3-Lens Adversarial Spec Audit**, **AI/LLM Feature Spec**, **Data Migration/Cut-over**, và **kiểm chứng `check_traceability.py` / `financial_case_calc.py`**.
+> 2. **Trọng tâm sử dụng `ba-it`**: Dùng cho **Decision Table**, **State Transition Matrix**, **Codebase-Aware Data Dictionary**, **Cross-System API/Event Field Mapping**, **Brownfield `[CODE-DRIFT]`**, **6-Dimension CR Impact Analysis**, **3-Lens Adversarial Spec Audit**, **AI/LLM Feature Spec**, **Data Migration/Cut-over**, và **kiểm chứng `check_traceability.py` / `financial_case_calc.py`**.
 > 3. **Bảo toàn tài liệu & mã Business Rules**: Không tự ý chỉnh format/CSS file `.doc`/`.xlsx` hiện có; không tự ý tạo file mới trong `docs/ba/` hay `thuyttdoc/` trừ khi user yêu cầu; mã Business Rule luôn dùng `BR-01, BR-02...` (Global Rule 23, reset theo từng bảng tính năng mới).
 
 Execute structured, tool-verified Business Analysis across the full delivery lifecycle — from problem framing through UAT sign-off and post-launch benefit realization.
