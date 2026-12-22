@@ -69,10 +69,12 @@ skill-ba/
 - Không lưu ảnh hoặc tài liệu rải rác ngoài thư mục gốc hay thư mục khác.
 
 ### 🛡️ CỔNG KIỂM SOÁT TRƯỚC & SAU KHI LÀM VIỆC (BẮT BUỘC)
-1. **Trước khi chạm vào file**: Đọc `~/.gemini/GEMINI.md`, `CLAUDE.md`, xác định rõ chế độ yêu cầu:
+1. **Trước khi chạm vào file**: Đọc `~/.gemini/GEMINI.md`, `CLAUDE.md`, xác định rõ chế độ yêu cầu & **luồng template**:
    - *Chế độ A — Chỉ sửa nội dung*: GIỮ NGUYÊN 100% layout/CSS/style gốc của tài liệu.
    - *Chế độ B — Chỉ sửa format/layout*: GIỮ NGUYÊN 100% nội dung câu chữ gốc.
-   - *Chế độ C — Tạo mới theo template*: Đọc đúng template chuẩn (`prd_new.docx` cho PRD, `urd-template.md` cho URD, `us-template.md` cho US).
+   - *Chế độ C — Tạo mới theo template (Tách biệt 2 luồng, không lẫn lộn)*:
+     - **Luồng doanh nghiệp hiện hữu (mặc định FPT / dùng template cũ)**: Khi người dùng cần giữ nhận diện/logo FPT hoặc không chỉ định dùng `doc-writer`, BẮT BUỘC đọc đúng skill `ba-senior` và bộ template gốc tại `ba-senior/templates/` (`prd_new.docx`, `urd-template.md`, `urd.docx`, `templateus.doc`, `us-template.md`).
+     - **Luồng dự án khác / trung lập thương hiệu (`doc-writer`)**: CHỈ sử dụng `doc-writer/` (`templates/prd-template.md`, `templates/urd-template.md`, `templates/brd-template.md`) khi người dùng **chỉ định rõ** dùng `doc-writer` hoặc viết cho dự án khác; tuyệt đối không trộn lẫn logo/tên doanh nghiệp FPT vào tài liệu dự án khác và ngược lại.
 2. **Sau khi xuất/sửa file**: Bắt buộc chạy `python3 .agent/scripts/audit_deliverable.py <đường_dẫn_file>` để kiểm tra font (`Times New Roman`), giãn dòng (`line-spacing 1.15`), cỡ chữ (`13pt` detail, `16/15/14pt Bold` tiêu đề), độ rộng bảng, mã `BR-01`, TOC và loại bỏ mọi lỗi trước khi báo cáo kết quả.
 
 ## 2. BẢN ĐỒ KỸ NĂNG & QUY TRÌNH BA STEP-BY-STEP
@@ -130,7 +132,8 @@ skill-ba/
 - **Khi nào dùng**: Viết mục Mô tả API trong tài liệu đặc tả nghiệp vụ/kỹ thuật, nâng cấp bảng API Input/Output dạng phẳng lên chuẩn Contract-First (đủ `Method`, `Endpoint`, `Location`, `Auth/Data Scope`, `Validation`, `Error Mapping RFC 9457`), và **bắt buộc đính kèm JSON Payload mẫu (Request, Success Response, Error Responses)** ngay sau phần mô tả từng API.
 - **Tham chiếu & Template chuẩn**: [`references/enterprise-api-standards.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/api-spec/references/enterprise-api-standards.md), [`references/payload-and-error-patterns.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/api-spec/references/payload-and-error-patterns.md), [`templates/api-spec-standard.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/api-spec/templates/api-spec-standard.md) & [`templates/api-spec-table-upgraded.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/api-spec/templates/api-spec-table-upgraded.md). *(Khi cần bảng đặc tả Request | Response song song nhiều cấp lồng nhau, phối hợp [`ba-it/playbooks/08_api_spec_sbs.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/ba-it/playbooks/08_api_spec_sbs.md)).*
 
-### Bổ Trợ Chuyên Đề: Bộ Skill Viết Tài Liệu BA (`doc-writer`)
+### Bổ Trợ Chuyên Đề: Bộ Skill Viết Tài Liệu BA Cho Dự Án Khác / Trung Lập (`doc-writer`)
+> **Quy tắc kích hoạt tách biệt**: CHỈ sử dụng `doc-writer` khi người dùng **chỉ định rõ** skill này hoặc yêu cầu viết tài liệu cho **dự án khác / trung lập thương hiệu**. Khi cần làm theo template cũ có logo & thông tin doanh nghiệp FPT hiện hữu, luôn dùng trực tiếp **`ba-senior`** và `ba-senior/templates/` để tránh lẫn lộn.
 - **Cổng điều phối chung (`doc-writer`)**: [`doc-writer/SKILL.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/doc-writer/SKILL.md)
 - **PRD (`prd-writer`)**: [`doc-writer/prd-writer/SKILL.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/doc-writer/prd-writer/SKILL.md) + [`doc-writer/templates/prd-template.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/doc-writer/templates/prd-template.md) *(giữ chuẩn vỏ OpenXML `prd_new.docx`, A4 Landscape, quy ước `AC-{US}.{Scenario}.{Case}`, kiểm định `audit_deliverable.py`)*.
 - **URD (`urd-writer`)**: [`doc-writer/urd-writer/SKILL.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/doc-writer/urd-writer/SKILL.md) + [`doc-writer/templates/urd-template.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/doc-writer/templates/urd-template.md) *(giữ chuẩn HTML-Word A4 Portrait, mục `A → F`, `usecase-table`, BPMN nền trắng, kiểm định `audit_deliverable.py`)*.

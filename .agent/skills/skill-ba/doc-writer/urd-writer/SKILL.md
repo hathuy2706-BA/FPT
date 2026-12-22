@@ -1,9 +1,8 @@
 ---
 name: urd-writer
 description: >-
-  Kỹ năng viết, chuẩn hóa và xuất tài liệu URD (User Requirements Document) theo đúng template chuẩn và bộ rule chất lượng (`skill-ba`).
-  Tự động kích hoạt khi người dùng yêu cầu: viết URD, tạo URD, soạn User Requirements Document, cập nhật nội dung URD,
-  chuyển tài liệu URD sang file `.doc` chuẩn Word, hoặc chuẩn hóa layout URD theo mẫu.
+  Kỹ năng viết, chuẩn hóa và xuất tài liệu URD (User Requirements Document) theo template `.md` trung lập thuộc `doc-writer` (`skill-ba`).
+  CHỈ kích hoạt khi người dùng chỉ định dùng `doc-writer` / `urd-writer` cho dự án khác hoặc yêu cầu URD theo mẫu `.md` tách biệt; không thay thế template doanh nghiệp hiện hữu trong `ba-senior`.
 ---
 
 # KỸ NĂNG VIẾT TÀI LIỆU URD CHUẨN (`urd-writer`)
@@ -18,10 +17,11 @@ description: >-
 
 ## 1. QUY TẮC CÔ LẬP & CHUẨN FORMAT BẮT BUỘC
 
-1. **Chế độ chỉnh sửa (Global Rules 24 & 25)**:
+1. **Phạm vi kích hoạt & Chế độ chỉnh sửa (Global Rules 24 & 25)**:
+   - *Tách biệt phạm vi*: Chỉ dùng skill này khi người dùng **chỉ định dùng `doc-writer`** hoặc viết URD cho **dự án khác / trung lập thương hiệu**. Nếu cần giống template cũ có logo/doanh nghiệp hiện hữu, dùng trực tiếp `../../ba-senior/SKILL.md` và `../../ba-senior/templates/urd-template.md` (`urd.docx`).
    - *Chỉ sửa nội dung*: Giữ nguyên 100% CSS, layout, cấu trúc bảng hiện có của file `.doc`. Dùng Python đọc/ghi UTF-8 theo dòng (`split('\n')`) thay vì chỉnh sửa text mù để tránh làm hỏng chuỗi `base64`.
    - *Chỉ sửa format/layout*: Giữ nguyên 100% câu chữ nghiệp vụ.
-   - *Tạo mới URD*: Copy nguyên vẹn HTML shell từ [`../templates/urd-template.md`](../templates/urd-template.md), **không tự chế CSS từ trí nhớ**.
+   - *Tạo mới URD*: Copy nguyên vẹn HTML shell từ [`../templates/urd-template.md`](../templates/urd-template.md), **không tự chế CSS từ trí nhớ** và chỉ chèn logo/thông tin của dự án được chỉ định (không tự ý lấy logo doanh nghiệp cũ).
 2. **Typography & Trang in (Global Rules 19 & 21)**:
    - Khổ **A4 Portrait** (`21.0cm × 29.7cm`, lề `2.0cm` đều 4 phía), bọc toàn bộ thân tài liệu trong `<div class="Section1">` kèm `@page Section1 { mso-footer: f1; }` để đánh số trang `PAGE / NUMPAGES`.
    - Font duy nhất: **`Times New Roman`**, **`line-height: 1.15`**.

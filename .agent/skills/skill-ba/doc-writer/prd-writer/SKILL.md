@@ -1,9 +1,8 @@
 ---
 name: prd-writer
 description: >-
-  Kỹ năng viết, chuẩn hóa và xuất tài liệu PRD (Product Requirements Document) theo đúng template chuẩn và bộ rule chất lượng (`skill-ba`).
-  Tự động kích hoạt khi người dùng yêu cầu: viết PRD, tạo PRD, soạn Product Requirements Document, cập nhật nội dung PRD,
-  chuẩn hóa PRD theo mẫu, hoặc chuyển đặc tả sản phẩm sang file PRD `.docx`/`.doc`.
+  Kỹ năng viết, chuẩn hóa và xuất tài liệu PRD (Product Requirements Document) theo template `.md` trung lập thuộc `doc-writer` (`skill-ba`).
+  CHỈ kích hoạt khi người dùng chỉ định dùng `doc-writer` / `prd-writer` cho dự án khác hoặc yêu cầu PRD trung lập theo mẫu `.md`; không dùng đè lên mẫu PRD doanh nghiệp hiện hữu trong `ba-senior`.
 ---
 
 # KỸ NĂNG VIẾT TÀI LIỆU PRD CHUẨN (`prd-writer`)
@@ -18,10 +17,11 @@ description: >-
 
 ## 1. QUY TẮC CÔ LẬP & CHUẨN FORMAT BẮT BUỘC
 
-1. **Chế độ chỉnh sửa (Global Rules 24 & 25)**:
+1. **Phạm vi kích hoạt & Chế độ chỉnh sửa (Global Rules 24 & 25)**:
+   - *Tách biệt phạm vi*: Chỉ dùng skill này khi người dùng **chỉ định dùng `doc-writer`** hoặc viết PRD cho **dự án khác / trung lập thương hiệu**. Nếu cần giống template cũ có doanh nghiệp hiện hữu, dùng trực tiếp `../../ba-senior/SKILL.md` và `../../ba-senior/templates/prd_new.docx`.
    - *Chỉ sửa nội dung*: Giữ nguyên 100% layout, CSS, style XML gốc của file hiện có.
    - *Chỉ sửa format/layout*: Giữ nguyên 100% nội dung câu chữ, không thêm/bớt/viết lại nghiệp vụ.
-   - *Tạo mới PRD*: Bắt buộc dùng vỏ OpenXML từ `../../ba-senior/templates/prd_new.docx` khi xuất `.docx`/`.doc`, không tự chế layout từ trí nhớ.
+   - *Tạo mới PRD*: Dựa trên cấu trúc `../templates/prd-template.md`; nếu cần xuất `.docx` bằng vỏ OpenXML từ `../../ba-senior/templates/prd_new.docx` cho dự án khác thì **bắt buộc thay mới hoặc gỡ bỏ logo/tên doanh nghiệp cũ ở trang bìa/header/footer** sang thông tin của dự án được chỉ định, không để lẫn thương hiệu.
 2. **Typography & Bố cục trang (Global Rules 19 & 21)**:
    - Khổ trang PRD chuẩn: **A4 Landscape** (`16838 × 11906 dxa`, lề `1080 dxa`), vùng nội dung rộng `14668 dxa`.
    - Font duy nhất: **`Times New Roman`**, **`line-spacing 1.15`**.
@@ -83,7 +83,7 @@ Tài liệu PRD chuẩn gồm **Trang bìa + Revision History + Mục lục + 3 
 2. **Bước 2 — Dựng khung theo `../templates/prd-template.md`**: Điền đầy đủ `PART A → PART C`, đánh dấu `N/A` kèm lý do nếu mục nào không áp dụng.
 3. **Bước 3 — Nhúng sơ đồ & Chuẩn hóa Word**:
    - Vẽ sơ đồ nền trắng bằng `diagram-drawer` (lưu `thuyttdoc/pic-ba/`).
-   - Khi xuất file bàn giao vào `thuyttdoc/doc/`, copy vỏ từ `../../ba-senior/templates/prd_new.docx` và cập nhật XML bằng Python (`zipfile` + `ElementTree` hoặc `python-docx`), **xóa `PART D` và ví dụ mẫu**, giữ nguyên header/footer/margins/font `Times New Roman`.
+   - Khi xuất file bàn giao vào `thuyttdoc/doc/`, nếu dùng vỏ OpenXML A4 Landscape từ `../../ba-senior/templates/prd_new.docx`, phải thay mới hoặc gỡ bỏ logo/nhận diện doanh nghiệp cũ trên trang bìa/header/footer theo đúng dự án được chỉ định, **xóa `PART D` và ví dụ mẫu**, giữ nguyên margins/font `Times New Roman`.
 4. **Bước 4 — Tự kiểm tra nội dung**:
    - Khớp 100% truy vết `Goal → US → AC → FR → BR → NFR`.
    - Kiểm tra tất cả `BR-01, BR-02...` đã reset đúng cho từng bảng `8.x.1`.

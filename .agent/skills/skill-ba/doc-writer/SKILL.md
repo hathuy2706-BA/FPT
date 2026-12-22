@@ -1,8 +1,8 @@
 ---
 name: doc-writer
 description: >-
-  Bộ skill điều phối viết, chuẩn hóa và xuất tài liệu đặc tả BA (PRD, URD, BRD) theo đúng template chuẩn `.md`, vỏ Word gốc và bộ rule chất lượng (`skill-ba`).
-  Tự động kích hoạt khi người dùng yêu cầu: viết PRD, viết URD, viết BRD, chuẩn hóa layout tài liệu nghiệp vụ, chuyển đặc tả sang `.doc`/`.docx` chuẩn, hoặc áp dụng template `.md` của BA.
+  Bộ skill điều phối viết, chuẩn hóa và xuất tài liệu đặc tả BA (PRD, URD, BRD) theo template `.md` chuẩn hóa trung lập cho dự án khác (`skill-ba`).
+  CHỈ kích hoạt khi người dùng chỉ định rõ dùng `doc-writer` (hoặc `prd-writer`, `urd-writer`, `brd-writer` trong `doc-writer`) hoặc viết tài liệu cho dự án ngoài/trung lập thương hiệu; không tự động thay thế bộ template doanh nghiệp hiện hữu trong `ba-senior`.
 ---
 
 # KỸ NĂNG VIẾT TÀI LIỆU NGHIỆP VỤ BA (`doc-writer`)
@@ -11,6 +11,19 @@ description: >-
 > **Thư mục bàn giao tài liệu**: `thuyttdoc/doc/`  
 > **Thư mục lưu sơ đồ BPMN**: `thuyttdoc/pic-ba/`  
 > **Công cụ kiểm định bắt buộc**: `python3 .agent/scripts/audit_deliverable.py <file>`
+
+---
+
+## 0. NGUYÊN TẮC TÁCH BIỆT PHẠM VI ÁP DỤNG (TRÁNH LẪN LỘN)
+
+1. **Khi nào DÙNG `doc-writer` (Dự án khác / Trung lập thương hiệu)**:
+   - **CHỈ** kích hoạt `doc-writer` và 3 template `.md` tại `templates/` khi người dùng **chỉ định rõ** sử dụng skill `doc-writer` (hoặc sub-skill bên trong) hay yêu cầu soạn tài liệu cho một **dự án khác / trung lập**, không sử dụng thương hiệu doanh nghiệp sẵn có của repo.
+2. **Khi nào KHÔNG dùng `doc-writer` (Template doanh nghiệp hiện hữu)**:
+   - Khi người dùng yêu cầu viết theo **template cũ có sẵn logo và thông tin doanh nghiệp hiện hữu** (hoặc không chỉ định dùng `doc-writer`), **bắt buộc** dùng trực tiếp bộ skill truyền thống [`../ba-senior/SKILL.md`](../ba-senior/SKILL.md) và các template gốc trong `../ba-senior/templates/` (`prd_new.docx`, `urd-template.md`, `urd.docx`, `templateus.doc`, `us-template.md`).
+3. **Chống lẫn lộn giữa 2 luồng**:
+   - Không tự ý đưa logo, tên doanh nghiệp hay bối cảnh hệ thống từ `../ba-senior/` vào tài liệu tạo bằng `doc-writer`.
+   - Ngược lại, không bỏ mất logo/nhận diện doanh nghiệp của `../ba-senior/templates/` khi người dùng đang yêu cầu xuất tài liệu theo mẫu doanh nghiệp hiện hữu.
+   - Riêng PRD: nếu dùng vỏ OpenXML `../ba-senior/templates/prd_new.docx` để xuất `.docx` cho dự án khác qua `doc-writer`, **bắt buộc gỡ bỏ hoặc thay mới logo và thông tin doanh nghiệp gốc** ở trang bìa/header/footer bằng thông tin của dự án được chỉ định.
 
 ---
 
