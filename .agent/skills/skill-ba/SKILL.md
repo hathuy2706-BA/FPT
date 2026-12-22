@@ -39,7 +39,7 @@ skill-ba/
 ├── diagram-drawer/                   # Vẽ sơ đồ luồng Flowchart, BPMN, Sequence diagram chuẩn nền trắng
 │   ├── SKILL.md
 │   └── templates/
-├── role-permission/                  # Thiết kế & đặc tả phân quyền hệ thống (RBAC, ABAC, ReBAC, PBAC, Data Scope, SoD, Job Title Mapping)
+├── role-permission/                  # Thiết kế & đặc tả phân quyền hệ thống (RBAC, ABAC, ReBAC, PBAC, Data Scope, SoD)
 │   ├── SKILL.md
 │   ├── references/
 │   └── templates/
@@ -112,7 +112,7 @@ skill-ba/
 
 ### Bổ Trợ Chuyên Đề: Thiết Kế & Đặc Tả Phân Quyền Hệ Thống (`role-permission`)
 - **Tài liệu hướng dẫn**: [`role-permission/SKILL.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/role-permission/SKILL.md)
-- **Khi nào dùng**: Cần chọn mô hình phân quyền (RBAC, ABAC, ReBAC, PBAC, SoD, PAM/JIT, OAuth2 Scopes), thiết kế ma trận `Role × Permission`, mapping theo chức danh HR (`Inside`), tách `Data Scope` theo Shop/Đơn vị/Tenant, hoặc chuẩn hóa đặc tả phân quyền trước khi đưa vào URD/PRD/User Story.
+- **Khi nào dùng**: Cần chọn mô hình phân quyền (RBAC, ABAC, ReBAC, PBAC, SoD, PAM/JIT, OAuth2 Scopes), thiết kế ma trận `Role × Permission`, tách `Data Scope` theo Shop/Đơn vị/Tenant, đặc tả hành vi UI/API & SoD, hoặc chuẩn hóa đặc tả phân quyền trước khi đưa vào URD/PRD/User Story.
 - **Tham chiếu chuẩn**: [`references/access-control-models.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/role-permission/references/access-control-models.md) & [`references/ict-app-inventory-case-study.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/role-permission/references/ict-app-inventory-case-study.md).
 
 ---

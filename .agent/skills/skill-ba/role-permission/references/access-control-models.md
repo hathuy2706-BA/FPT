@@ -153,5 +153,5 @@
 Các hệ thống lớn hiện đại **hiếm khi chỉ dùng 1 mô hình đơn lẻ**. Kiến trúc thực chiến tối ưu thường kết hợp **3 tầng**:
 
 1. **Tầng Cổng & Danh tính (IdP / API Gateway)**: Dùng **OIDC / OAuth 2.0 Scopes + Claims** và **Conditional Access (ZTA)** để xác thực danh tính, thiết bị và phạm vi API thô.
-2. **Tầng Nghiệp vụ Chức năng (Coarse-Grained)**: Dùng **RBAC + HR Job Title Mapping** để xác định *Vai trò công việc* được thao tác màn hình/hành động nào (`O/X`), kèm **SoD** ở các bước duyệt/hoàn tất.
+2. **Tầng Nghiệp vụ Chức năng (Coarse-Grained)**: Dùng **RBAC** để xác định *Vai trò công việc* được thao tác màn hình/hành động nào (`O/X`), kèm **SoD** ở các bước duyệt/hoàn tất.
 3. **Tầng Dữ liệu & Ngữ cảnh (Fine-Grained)**: Dùng **ABAC / Data Scope** (ràng buộc theo `shop_code`, `branch_id`, `tenant_id`, `status`) hoặc **ReBAC** (nếu có chia sẻ đồ thị phức tạp) tại Backend/Database để triệt tiêu IDOR.
