@@ -9,8 +9,8 @@ description: >-
 # KỸ NĂNG VIẾT TÀI LIỆU BRD CHUẨN (`brd-writer`)
 
 > **Thuộc bộ kỹ năng**: `skill-ba`  
-> **Template `.md` chuẩn**: [`templates/brd-template.md`](templates/brd-template.md)  
-> **Bổ trợ Traceability (khi cần Audit ID)**: [`../ba-it/templates/brd_prd_agent_ready.md`](../ba-it/templates/brd_prd_agent_ready.md)  
+> **Template `.md` chuẩn**: [`../templates/brd-template.md`](../templates/brd-template.md)  
+> **Bổ trợ Traceability (khi cần Audit ID)**: [`../../ba-it/templates/brd_prd_agent_ready.md`](../../ba-it/templates/brd_prd_agent_ready.md)  
 > **Thư mục lưu file bàn giao**: `thuyttdoc/doc/` (định dạng `.doc` HTML-based mở chuẩn trên MS Word)  
 > **Thư mục lưu sơ đồ BPMN**: `thuyttdoc/pic-ba/`  
 > **Công cụ kiểm định bắt buộc**: `python3 .agent/scripts/audit_deliverable.py <file>`
@@ -22,7 +22,7 @@ description: >-
 1. **Chế độ chỉnh sửa (Global Rules 24 & 25)**:
    - *Chỉ sửa nội dung*: Giữ nguyên 100% CSS, layout, cấu trúc bảng hiện có của file `.doc`. Dùng Python đọc/ghi UTF-8 theo dòng để tránh làm hỏng chuỗi `base64`.
    - *Chỉ sửa format/layout*: Giữ nguyên 100% câu chữ nghiệp vụ.
-   - *Tạo mới BRD*: Copy nguyên vẹn HTML shell từ [`templates/brd-template.md`](templates/brd-template.md), **không tự chế CSS từ trí nhớ** (không dùng Arial hay font-size `12pt` kiểu cũ).
+   - *Tạo mới BRD*: Copy nguyên vẹn HTML shell từ [`../templates/brd-template.md`](../templates/brd-template.md), **không tự chế CSS từ trí nhớ** (không dùng Arial hay font-size `12pt` kiểu cũ).
 2. **Typography & Trang in (Global Rules 19 & 21)**:
    - Khổ **A4 Portrait** (`21.0cm × 29.7cm`, lề `2.0cm`), bọc toàn bộ thân tài liệu trong `<div class="Section1">` kèm footer đánh số trang `PAGE / NUMPAGES`.
    - Font duy nhất: **`Times New Roman`**, **`line-height: 1.15`**.
@@ -68,7 +68,7 @@ description: >-
 
 1. **Bước 1 — Chốt bài toán kinh doanh & phạm vi**: Rà soát pain points, mục tiêu, stakeholder và hiện trạng AS-IS vs TO-BE (dùng `product-discovery` nếu yêu cầu còn mơ hồ).
 2. **Bước 2 — Vẽ sơ đồ nghiệp vụ**: Tạo sơ đồ BPMN nền trắng bằng `diagram-drawer` (`thuyttdoc/pic-ba/`), xuất PNG `1600px`.
-3. **Bước 3 — Lắp ráp tài liệu từ `templates/brd-template.md`**: Copy HTML shell chuẩn, nhúng logo & sơ đồ dạng `base64`, điền nội dung Mục `A → E`, đảm bảo toàn bộ bảng `% width` có tổng = `100%` và mọi `BR` đánh mã `BR-01, BR-02...` không tiền tố.
+3. **Bước 3 — Lắp ráp tài liệu từ `../templates/brd-template.md`**: Copy HTML shell chuẩn, nhúng logo & sơ đồ dạng `base64`, điền nội dung Mục `A → E`, đảm bảo toàn bộ bảng `% width` có tổng = `100%` và mọi `BR` đánh mã `BR-01, BR-02...` không tiền tố.
 4. **Bước 4 — Render PDF & cập nhật số trang TOC thực tế**: Render bản A4 dò số trang thật của từng mục và cập nhật vào TOC.
 5. **Bước 5 — Chốt chặn kiểm định (BẮT BUỘC)**:
    ```bash

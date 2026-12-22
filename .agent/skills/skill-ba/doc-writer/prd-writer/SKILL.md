@@ -9,8 +9,8 @@ description: >-
 # KỸ NĂNG VIẾT TÀI LIỆU PRD CHUẨN (`prd-writer`)
 
 > **Thuộc bộ kỹ năng**: `skill-ba`  
-> **Template cấu trúc `.md`**: [`templates/prd-template.md`](templates/prd-template.md)  
-> **Template OpenXML gốc khi xuất Word**: [`../ba-senior/templates/prd_new.docx`](../ba-senior/templates/prd_new.docx)  
+> **Template cấu trúc `.md`**: [`../templates/prd-template.md`](../templates/prd-template.md)  
+> **Template OpenXML gốc khi xuất Word**: [`../../ba-senior/templates/prd_new.docx`](../../ba-senior/templates/prd_new.docx)  
 > **Thư mục lưu file bàn giao**: `thuyttdoc/doc/`  
 > **Công cụ kiểm định bắt buộc**: `python3 .agent/scripts/audit_deliverable.py <file>`
 
@@ -21,7 +21,7 @@ description: >-
 1. **Chế độ chỉnh sửa (Global Rules 24 & 25)**:
    - *Chỉ sửa nội dung*: Giữ nguyên 100% layout, CSS, style XML gốc của file hiện có.
    - *Chỉ sửa format/layout*: Giữ nguyên 100% nội dung câu chữ, không thêm/bớt/viết lại nghiệp vụ.
-   - *Tạo mới PRD*: Bắt buộc dùng vỏ OpenXML từ `ba-senior/templates/prd_new.docx` khi xuất `.docx`/`.doc`, không tự chế layout từ trí nhớ.
+   - *Tạo mới PRD*: Bắt buộc dùng vỏ OpenXML từ `../../ba-senior/templates/prd_new.docx` khi xuất `.docx`/`.doc`, không tự chế layout từ trí nhớ.
 2. **Typography & Bố cục trang (Global Rules 19 & 21)**:
    - Khổ trang PRD chuẩn: **A4 Landscape** (`16838 × 11906 dxa`, lề `1080 dxa`), vùng nội dung rộng `14668 dxa`.
    - Font duy nhất: **`Times New Roman`**, **`line-spacing 1.15`**.
@@ -80,10 +80,10 @@ Tài liệu PRD chuẩn gồm **Trang bìa + Revision History + Mục lục + 3 
 ## 3. QUY TRÌNH THỰC THI 5 BƯỚC & CỔNG KIỂM ĐỊNH
 
 1. **Bước 1 — Khảo sát & Chốt nội dung**: Rà soát input nghiệp vụ; nếu còn mơ hồ chạy `product-discovery`, nếu cần chi tiết API/phân quyền dùng `api-spec` và `role-permission`.
-2. **Bước 2 — Dựng khung theo `templates/prd-template.md`**: Điền đầy đủ `PART A → PART C`, đánh dấu `N/A` kèm lý do nếu mục nào không áp dụng.
+2. **Bước 2 — Dựng khung theo `../templates/prd-template.md`**: Điền đầy đủ `PART A → PART C`, đánh dấu `N/A` kèm lý do nếu mục nào không áp dụng.
 3. **Bước 3 — Nhúng sơ đồ & Chuẩn hóa Word**:
    - Vẽ sơ đồ nền trắng bằng `diagram-drawer` (lưu `thuyttdoc/pic-ba/`).
-   - Khi xuất file bàn giao vào `thuyttdoc/doc/`, copy vỏ từ `ba-senior/templates/prd_new.docx` và cập nhật XML bằng Python (`zipfile` + `ElementTree` hoặc `python-docx`), **xóa `PART D` và ví dụ mẫu**, giữ nguyên header/footer/margins/font `Times New Roman`.
+   - Khi xuất file bàn giao vào `thuyttdoc/doc/`, copy vỏ từ `../../ba-senior/templates/prd_new.docx` và cập nhật XML bằng Python (`zipfile` + `ElementTree` hoặc `python-docx`), **xóa `PART D` và ví dụ mẫu**, giữ nguyên header/footer/margins/font `Times New Roman`.
 4. **Bước 4 — Tự kiểm tra nội dung**:
    - Khớp 100% truy vết `Goal → US → AC → FR → BR → NFR`.
    - Kiểm tra tất cả `BR-01, BR-02...` đã reset đúng cho từng bảng `8.x.1`.

@@ -32,15 +32,12 @@ skill-ba/
 │   ├── SKILL.md
 │   ├── templates/                    # Mẫu URD, US template, PRD template
 │   └── skillfow/
-├── prd-writer/                       # Viết & xuất PRD chuẩn theo template prd_new.docx & bộ rule
-│   ├── SKILL.md
-│   └── templates/prd-template.md
-├── urd-writer/                       # Viết & xuất URD chuẩn theo template urd-template.md & bộ rule
-│   ├── SKILL.md
-│   └── templates/urd-template.md
-├── brd-writer/                       # Viết & xuất BRD chuẩn theo layout HTML-Word & bộ rule
-│   ├── SKILL.md
-│   └── templates/brd-template.md
+├── doc-writer/                       # Bộ skill viết & chuẩn hóa tài liệu BA (PRD, URD, BRD) theo template .md & bộ rule
+│   ├── SKILL.md                      # Cổng điều phối chọn đúng loại tài liệu & chuẩn kiểm định
+│   ├── prd-writer/SKILL.md           # Viết & xuất PRD (khớp vỏ prd_new.docx)
+│   ├── urd-writer/SKILL.md           # Viết & xuất URD (HTML-Word A4 Portrait)
+│   ├── brd-writer/SKILL.md           # Viết & xuất BRD (HTML-Word A4 Portrait)
+│   └── templates/                    # Bộ template .md chuẩn (prd-template.md, urd-template.md, brd-template.md)
 ├── user-story-ac-writer/             # Viết User Story chuẩn INVEST & AC chuẩn Gherkin Given-When-Then
 │   ├── SKILL.md
 │   ├── templates/
@@ -133,10 +130,11 @@ skill-ba/
 - **Khi nào dùng**: Viết mục Mô tả API trong tài liệu đặc tả nghiệp vụ/kỹ thuật, nâng cấp bảng API Input/Output dạng phẳng lên chuẩn Contract-First (đủ `Method`, `Endpoint`, `Location`, `Auth/Data Scope`, `Validation`, `Error Mapping RFC 9457`), và **bắt buộc đính kèm JSON Payload mẫu (Request, Success Response, Error Responses)** ngay sau phần mô tả từng API.
 - **Tham chiếu & Template chuẩn**: [`references/enterprise-api-standards.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/api-spec/references/enterprise-api-standards.md), [`references/payload-and-error-patterns.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/api-spec/references/payload-and-error-patterns.md), [`templates/api-spec-standard.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/api-spec/templates/api-spec-standard.md) & [`templates/api-spec-table-upgraded.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/api-spec/templates/api-spec-table-upgraded.md). *(Khi cần bảng đặc tả Request | Response song song nhiều cấp lồng nhau, phối hợp [`ba-it/playbooks/08_api_spec_sbs.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/ba-it/playbooks/08_api_spec_sbs.md)).*
 
-### Bổ Trợ Chuyên Đề: Viết Tài Liệu Theo Loại (`prd-writer`, `urd-writer`, `brd-writer`)
-- **PRD (`prd-writer`)**: [`prd-writer/SKILL.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/prd-writer/SKILL.md) + [`prd-writer/templates/prd-template.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/prd-writer/templates/prd-template.md) *(giữ chuẩn vỏ OpenXML `prd_new.docx`, A4 Landscape, quy ước `AC-{US}.{Scenario}.{Case}`, kiểm định `audit_deliverable.py`)*.
-- **URD (`urd-writer`)**: [`urd-writer/SKILL.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/urd-writer/SKILL.md) + [`urd-writer/templates/urd-template.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/urd-writer/templates/urd-template.md) *(giữ chuẩn HTML-Word A4 Portrait, mục `A → F`, `usecase-table`, BPMN nền trắng, kiểm định `audit_deliverable.py`)*.
-- **BRD (`brd-writer`)**: [`brd-writer/SKILL.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/brd-writer/SKILL.md) + [`brd-writer/templates/brd-template.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/brd-writer/templates/brd-template.md) *(giữ chuẩn HTML-Word A4 Portrait, mục `A → E`, bảng `% width`, `BR-01, BR-02...` reset theo luồng, kiểm định `audit_deliverable.py`)*.
+### Bổ Trợ Chuyên Đề: Bộ Skill Viết Tài Liệu BA (`doc-writer`)
+- **Cổng điều phối chung (`doc-writer`)**: [`doc-writer/SKILL.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/doc-writer/SKILL.md)
+- **PRD (`prd-writer`)**: [`doc-writer/prd-writer/SKILL.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/doc-writer/prd-writer/SKILL.md) + [`doc-writer/templates/prd-template.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/doc-writer/templates/prd-template.md) *(giữ chuẩn vỏ OpenXML `prd_new.docx`, A4 Landscape, quy ước `AC-{US}.{Scenario}.{Case}`, kiểm định `audit_deliverable.py`)*.
+- **URD (`urd-writer`)**: [`doc-writer/urd-writer/SKILL.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/doc-writer/urd-writer/SKILL.md) + [`doc-writer/templates/urd-template.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/doc-writer/templates/urd-template.md) *(giữ chuẩn HTML-Word A4 Portrait, mục `A → F`, `usecase-table`, BPMN nền trắng, kiểm định `audit_deliverable.py`)*.
+- **BRD (`brd-writer`)**: [`doc-writer/brd-writer/SKILL.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/doc-writer/brd-writer/SKILL.md) + [`doc-writer/templates/brd-template.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/doc-writer/templates/brd-template.md) *(giữ chuẩn HTML-Word A4 Portrait, mục `A → E`, bảng `% width`, `BR-01, BR-02...` reset theo luồng, kiểm định `audit_deliverable.py`)*.
 
 ---
 
@@ -146,4 +144,4 @@ skill-ba/
 - **Template PRD chuẩn**: `.agent/skills/skill-ba/ba-senior/templates/prd_new.docx`
 - **Template Phân quyền (Role & Permission)**: `.agent/skills/skill-ba/role-permission/templates/` (`Role-RBAC.md`, `Role-ABAC.md`, `Role-PBAC.md`, `Role-ReBAC.md`, `Role-Hybrid.md`, `Role-SoD-PAM-JIT.md`, `Role-OAuth2-ZeroTrust.md`, `Role-MAC-DAC-ACL.md`, `Role-TBAC-OrBAC.md`)
 - **Template Đặc tả API & Payload (API Spec)**: `.agent/skills/skill-ba/api-spec/templates/` (`api-spec-standard.md`, `api-spec-table-upgraded.md`)
-- **Template PRD / URD / BRD (`.md`)**: `.agent/skills/skill-ba/prd-writer/templates/prd-template.md`, `.agent/skills/skill-ba/urd-writer/templates/urd-template.md`, `.agent/skills/skill-ba/brd-writer/templates/brd-template.md`
+- **Bộ Skill & Template Viết Tài Liệu BA (`doc-writer`)**: `.agent/skills/skill-ba/doc-writer/` (`SKILL.md`, `prd-writer/SKILL.md`, `urd-writer/SKILL.md`, `brd-writer/SKILL.md`, `templates/prd-template.md`, `templates/urd-template.md`, `templates/brd-template.md`)

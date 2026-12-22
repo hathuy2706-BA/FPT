@@ -9,7 +9,7 @@ description: >-
 # KỸ NĂNG VIẾT TÀI LIỆU URD CHUẨN (`urd-writer`)
 
 > **Thuộc bộ kỹ năng**: `skill-ba`  
-> **Template `.md` chuẩn**: [`templates/urd-template.md`](templates/urd-template.md) *(đồng bộ layout/CSS chuẩn từ `ba-senior/templates/urd-template.md`)*  
+> **Template `.md` chuẩn**: [`../templates/urd-template.md`](../templates/urd-template.md) *(đồng bộ layout/CSS chuẩn từ [`../../ba-senior/templates/urd-template.md`](../../ba-senior/templates/urd-template.md))*  
 > **Thư mục lưu file bàn giao**: `thuyttdoc/doc/` (định dạng `.doc` HTML-based mở chuẩn trên MS Word)  
 > **Thư mục lưu sơ đồ BPMN**: `thuyttdoc/pic-ba/`  
 > **Công cụ kiểm định bắt buộc**: `python3 .agent/scripts/audit_deliverable.py <file>`
@@ -21,7 +21,7 @@ description: >-
 1. **Chế độ chỉnh sửa (Global Rules 24 & 25)**:
    - *Chỉ sửa nội dung*: Giữ nguyên 100% CSS, layout, cấu trúc bảng hiện có của file `.doc`. Dùng Python đọc/ghi UTF-8 theo dòng (`split('\n')`) thay vì chỉnh sửa text mù để tránh làm hỏng chuỗi `base64`.
    - *Chỉ sửa format/layout*: Giữ nguyên 100% câu chữ nghiệp vụ.
-   - *Tạo mới URD*: Copy nguyên vẹn HTML shell từ [`templates/urd-template.md`](templates/urd-template.md), **không tự chế CSS từ trí nhớ**.
+   - *Tạo mới URD*: Copy nguyên vẹn HTML shell từ [`../templates/urd-template.md`](../templates/urd-template.md), **không tự chế CSS từ trí nhớ**.
 2. **Typography & Trang in (Global Rules 19 & 21)**:
    - Khổ **A4 Portrait** (`21.0cm × 29.7cm`, lề `2.0cm` đều 4 phía), bọc toàn bộ thân tài liệu trong `<div class="Section1">` kèm `@page Section1 { mso-footer: f1; }` để đánh số trang `PAGE / NUMPAGES`.
    - Font duy nhất: **`Times New Roman`**, **`line-height: 1.15`**.
@@ -68,7 +68,7 @@ description: >-
 ## 3. QUY TRÌNH THỰC THI 5 BƯỚC & CỔNG KIỂM ĐỊNH
 
 1. **Bước 1 — Chốt nghiệp vụ & sơ đồ**: Thu thập đủ các luồng, bảng quy tắc, edge cases; vẽ sơ đồ BPMN nền trắng lưu `thuyttdoc/pic-ba/` và convert sang PNG `1600px`.
-2. **Bước 2 — Lắp ráp HTML từ `templates/urd-template.md`**: Copy nguyên phần `<head><style>...</style></head><body><div class="Section1">...`, nhúng logo & ảnh sơ đồ dạng `base64`, điền nội dung Mục `A → F`.
+2. **Bước 2 — Lắp ráp HTML từ `../templates/urd-template.md`**: Copy nguyên phần `<head><style>...</style></head><body><div class="Section1">...`, nhúng logo & ảnh sơ đồ dạng `base64`, điền nội dung Mục `A → F`.
 3. **Bước 3 — Kiểm tra tỷ lệ cột & clean nội dung**: Đảm bảo mọi bảng tổng = 100%, không còn placeholder `[...]`, không lặp từ khóa AI hoặc text nháp.
 4. **Bước 4 — Render PDF & điền số trang TOC thực tế**: Render bản in A4 để dò số trang thật của từng mục trong TOC và thay toàn bộ `X` bằng số trang thật.
 5. **Bước 5 — Chốt chặn kiểm định (BẮT BUỘC)**:
