@@ -2,7 +2,7 @@
 
 > **Chuẩn tham chiếu**: **TBAC** (*Task-Based Access Control* — Roshan K. Thomas & Ravi Sandhu: Authorization Steps, Protection States, Trustee Sets) & **OrBAC** (*Organization-Based Access Control* — Anas Abou El Kalam et al.: *Organization × Role × Activity × View × Context* cùng 4 quy tắc Deontic: Permission, Prohibition, Obligation, Recommendation)  
 > **Khi nào dùng**:
-> - **TBAC**: Hệ thống quy trình phê duyệt nhiều bước, ticket xử lý sự cố, quy trình khám chữa bệnh/kiểm kê/giao vận nơi quyền chỉ mở ra trong thời gian tác vụ đang hoạt động và tự thu hồi ngay khi chuyển bước.
+> - **TBAC**: Hệ thống quy trình phê duyệt nhiều bước, ticket xử lý sự cố, quy trình đối soát/giao vận nơi quyền chỉ mở ra trong thời gian tác vụ đang hoạt động và tự thu hồi ngay khi chuyển bước.
 > - **OrBAC**: Tập đoàn đa công ty con, nhiều bệnh viện/chuỗi bán lẻ độc lập nơi mỗi tổ chức thành viên có biến thể chính sách, vai trò và góc nhìn dữ liệu riêng trên cùng một phần mềm lõi.
 
 ---

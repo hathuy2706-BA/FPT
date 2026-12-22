@@ -1,7 +1,7 @@
 # TEMPLATE PHÂN QUYỀN: ROLE-RBAC (ROLE-BASED ACCESS CONTROL)
 
 > **Chuẩn tham chiếu**: **ANSI/INCITS 359-2012** (Core RBAC, Hierarchical RBAC, Static Separation of Duty, Dynamic Separation of Duty) + OWASP Authorization Cheat Sheet  
-> **Khi nào dùng**: Hệ thống nghiệp vụ có vai trò công việc ổn định theo chức năng (ERP, CRM, Kho/Kiểm kê, CMS, Back-office).  
+> **Khi nào dùng**: Hệ thống nghiệp vụ có vai trò công việc ổn định theo chức năng (ERP, CRM, Kho vận, CMS, Back-office).  
 > **Khi nào KHÔNG nên dùng đơn lẻ**: Khi phát sinh quá nhiều biến thể theo thuộc tính động (giờ giấc, hạn mức, IP) → chuyển sang [`Role-ABAC.md`](Role-ABAC.md) hoặc [`Role-Hybrid.md`](Role-Hybrid.md).
 
 ---

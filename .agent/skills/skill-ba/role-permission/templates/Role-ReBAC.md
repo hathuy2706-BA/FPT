@@ -1,6 +1,6 @@
 # TEMPLATE PHÂN QUYỀN: ROLE-REBAC (RELATIONSHIP-BASED ACCESS CONTROL)
 
-> **Chuẩn tham chiếu**: **Google Zanzibar** (*Google's Consistent, Global Authorization System*), **OpenFGA (CNCF)**, **SpiceDB (AuthZed)**  
+> **Chuẩn tham chiếu**: Graph-based Authorization System (Relationship Graph & Causal Consistency)  
 > **Khi nào dùng**: Hệ thống cộng tác, quản lý tài nguyên phân cấp lồng nhau nhiều tầng (Organization → Workspace → Folder → Document/Project/Ticket) hoặc có chia sẻ ngang hàng linh hoạt giữa người dùng/nhóm.  
 > **Khi nào KHÔNG nên dùng đơn lẻ**: Khi quy tắc phụ thuộc chủ yếu biểu thức toán học động (VD: hạn mức tiền, giờ hành chính) → kết hợp cùng ABAC/PBAC tại [`Role-Hybrid.md`](Role-Hybrid.md).
 
@@ -11,10 +11,10 @@
 | Bước | Tên bước | Mục tiêu & Đầu ra |
 | :---: | :--- | :--- |
 | **Bước 1** | Mô hình hóa Các Thực thể Tài nguyên (Entity Types) | Vẽ cây phân cấp thực thể (`user`, `group`, `org`, `folder`, `document`) và quan hệ chứa (*parent-child*). |
-| **Bước 2** | Định nghĩa Quan hệ Trực tiếp & Userset Rewrites | Khai báo quan hệ trực tiếp (`_this`) và luật suy diễn theo 4 phép toán Zanzibar: **Union (`OR`)**, **Intersection (`AND`)**, **Exclusion (`BUT NOT`)** và **Tuple-to-Userset (`->`)**. |
+| **Bước 2** | Định nghĩa Quan hệ Trực tiếp & Userset Rewrites | Khai báo quan hệ trực tiếp (`_this`) và luật suy diễn theo 4 phép toán đồ thị quan hệ: **Union (`OR`)**, **Intersection (`AND`)**, **Exclusion (`BUT NOT`)** và **Tuple-to-Userset (`->`)**. |
 | **Bước 3** | Thiết kế Cấu trúc Relationship Tuples | Chuẩn hóa bộ ba `<object>#<relation>@<subject>` để lưu và đồng bộ khi tạo, chia sẻ, hoặc xóa tài nguyên. |
 | **Bước 4** | Quy định Luật Đồng bộ Vòng đời Tuple (Lifecycle Sync) | Xác định rõ hành động nghiệp vụ nào (tạo folder, chuyển thư mục cha, rời nhóm) sẽ sinh/xóa Tuple nào. |
-| **Bước 5** | Xử lý Tính Nhất quán Nhân quả (Causal Consistency / `Zookie` / `ZedToken`) | Ngăn lỗi "vừa thu hồi chia sẻ nhưng user vẫn đọc được trong vài giây" bằng snapshot token nhất quán. |
+| **Bước 5** | Xử lý Tính Nhất quán Nhân quả (Causal Consistency Token) | Ngăn lỗi "vừa thu hồi chia sẻ nhưng user vẫn đọc được trong vài giây" bằng snapshot token nhất quán. |
 | **Bước 6** | Đặc tả Truy vấn Ngược (`ListObjects` / `Check`) & Chống Rò rỉ Đồ thị | Quy định hành vi kiểm tra quyền xem danh sách (tránh N+1 query) và thông báo `403/404` không làm lộ sự tồn tại tài nguyên bí mật. |
 
 ---
@@ -47,7 +47,7 @@ flowchart LR
 
 ---
 
-### Hạng mục 2: Schema Định nghĩa Loại & Userset Rewrites (Chuẩn Zanzibar / OpenFGA)
+### Hạng mục 2: Schema Định nghĩa Loại & Userset Rewrites (Relationship Graph Schema)
 
 | Object Type | Relation / Permission | Chủ thể hợp lệ (`Allowed Subjects`) | Luật suy diễn (`Userset Rewrite`: `_this`, `OR`, `AND`, `BUT NOT`, `->`) | Ý nghĩa nghiệp vụ |
 | :--- | :--- | :--- | :--- | :--- |
@@ -77,10 +77,10 @@ flowchart LR
 
 ---
 
-### Hạng mục 4: Chính sách Nhất quán Phân tán (`Zookie` / `ZedToken`)
+### Hạng mục 4: Chính sách Nhất quán Phân tán (`Consistency Token`)
 - **Vấn đề (New Enemy Problem)**: Khi User A vừa thu hồi quyền của User B trên `document:D1` và cập nhật nội dung mới, nếu hệ thống đọc cache/replica cũ của ReBAC, User B có thể vẫn xem được nội dung mới trong thời gian trễ đồng bộ.
 - **Cơ chế bắt buộc**:
-  - Mỗi lần ghi/xóa Tuple thành công, Authorization Engine trả về một snapshot consistency token (tên gốc trong bài báo Google Zanzibar là **`Zookie`**; trong SpiceDB là **`ZedToken`**).
+  - Mỗi lần ghi/xóa Tuple thành công, Authorization Engine trả về một snapshot consistency token (`consistency_token`).
   - Lưu token mới nhất gắn với `resource_id` trong Metadata DB.
   - Khi gọi `Check(user, permission, resource)`, truyền kèm token này để ép đọc ở snapshot *tối thiểu mới bằng* thời điểm thay đổi quyền (*at_least_as_fresh*).
 

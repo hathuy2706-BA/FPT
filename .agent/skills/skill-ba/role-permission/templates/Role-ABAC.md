@@ -35,7 +35,7 @@
 ### Hạng mục 1: Kiến trúc Thực thi, 4 Trạng thái Quyết định & Thuật toán Kết hợp (NIST SP 800-162 / XACML)
 - **PAP (Policy Administration Point)**: Nơi quản trị viên khai báo/duyệt luật ABAC.
 - **PEP (Policy Enforcement Point)**: `[VD: API Gateway / Backend Middleware]` chặn 100% request và thực thi `Obligations`.
-- **PDP (Policy Decision Point)**: `[VD: Embedded Policy Service / OPA / AuthZ Service]` đánh giá luật và trả về 1 trong 4 kết quả chuẩn XACML:
+- **PDP (Policy Decision Point)**: `[VD: Embedded Policy Engine / Centralized AuthZ Service]` đánh giá luật và trả về 1 trong 4 kết quả chuẩn XACML:
   - **`Permit`**: Thỏa mãn chính sách cho phép.
   - **`Deny`**: Vi phạm chính sách từ chối.
   - **`NotApplicable`**: Không có chính sách nào khớp Target của request.
