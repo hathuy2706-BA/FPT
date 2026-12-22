@@ -43,6 +43,10 @@ skill-ba/
 │   ├── SKILL.md
 │   ├── references/
 │   └── templates/
+├── api-spec/                         # Viết & chuẩn hóa đặc tả API chuẩn BA (Input/Output + Payload Request/Response/Error)
+│   ├── SKILL.md
+│   ├── references/
+│   └── templates/
 ├── figma-bpmn-exporter/              # Xuất sơ đồ BPMN từ SVG sang vector native trên Figma board
 │   ├── SKILL.md
 │   ├── plugin/
@@ -115,6 +119,11 @@ skill-ba/
 - **Khi nào dùng**: Cần chọn mô hình phân quyền (RBAC, ABAC, ReBAC, PBAC, SoD, PAM/JIT, OAuth2 Scopes), thiết kế ma trận `Role × Permission`, tách `Data Scope` theo Shop/Đơn vị/Tenant, đặc tả hành vi UI/API & SoD, hoặc chuẩn hóa đặc tả phân quyền trước khi đưa vào URD/PRD/User Story.
 - **Tham chiếu chuẩn**: [`references/access-control-models.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/role-permission/references/access-control-models.md) & [`references/ict-app-inventory-case-study.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/role-permission/references/ict-app-inventory-case-study.md).
 
+### Bổ Trợ Chuyên Đề: Đặc Tả API & Payload Chuẩn BA (`api-spec`)
+- **Tài liệu hướng dẫn**: [`api-spec/SKILL.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/api-spec/SKILL.md)
+- **Khi nào dùng**: Viết mục Mô tả API trong URD/SRS/PRD/Confluence, nâng cấp bảng API Input/Output kiểu cũ lên chuẩn Contract-First (đủ `Method`, `Endpoint`, `Location`, `Auth/Data Scope`, `Validation`, `Error Mapping RFC 9457`), và **bắt buộc đính kèm JSON Payload mẫu (Request, Success Response, Error Responses)** ngay sau phần mô tả từng API.
+- **Tham chiếu & Template chuẩn**: [`references/enterprise-api-standards.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/api-spec/references/enterprise-api-standards.md), [`references/payload-and-error-patterns.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/api-spec/references/payload-and-error-patterns.md), [`templates/api-spec-standard.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/api-spec/templates/api-spec-standard.md) & [`templates/api-spec-frt-confluence-upgraded.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/api-spec/templates/api-spec-frt-confluence-upgraded.md). *(Khi cần xuất bảng Request | Response song song lên Google Sheets, phối hợp [`ba-it/playbooks/08_api_spec_sbs.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/ba-it/playbooks/08_api_spec_sbs.md)).*
+
 ---
 
 ## 3. BẢNG TRA CỨU TÀI LIỆU & TEMPLATES DÙNG CHUNG CỦA BA
@@ -122,3 +131,4 @@ skill-ba/
 - **Template User Story**: `.agent/skills/skill-ba/ba-senior/templates/templateus.doc` (và `us-template.md`)
 - **Template PRD chuẩn**: `.agent/skills/skill-ba/ba-senior/templates/prd_new.docx`
 - **Template Phân quyền (Role & Permission)**: `.agent/skills/skill-ba/role-permission/templates/` (`Role-RBAC.md`, `Role-ABAC.md`, `Role-PBAC.md`, `Role-ReBAC.md`, `Role-Hybrid.md`, `Role-SoD-PAM-JIT.md`, `Role-OAuth2-ZeroTrust.md`, `Role-MAC-DAC-ACL.md`, `Role-TBAC-OrBAC.md`)
+- **Template Đặc tả API & Payload (API Spec)**: `.agent/skills/skill-ba/api-spec/templates/` (`api-spec-standard.md`, `api-spec-frt-confluence-upgraded.md`)
