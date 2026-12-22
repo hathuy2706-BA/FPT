@@ -1,6 +1,6 @@
 {
   "name": "BPMN → Figma Exporter",
-  "id": "fpt-bpmn-figma-exporter",
+  "id": "bpmn-figma-exporter",
   "api": "1.0.0",
   "main": "code.js",
   "ui": "ui.html",

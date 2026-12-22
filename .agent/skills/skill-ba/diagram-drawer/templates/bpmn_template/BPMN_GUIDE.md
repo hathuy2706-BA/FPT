@@ -1,4 +1,4 @@
-# Skill: BPMN Diagram Drawer — Chuẩn FPT Telecom
+# Skill: BPMN Diagram Drawer — Chuẩn Nghiệp Vụ BA
 
 > **Khi nào dùng skill này:** User yêu cầu vẽ sơ đồ BPMN swimlane, luồng nghiệp vụ (business process), Customer Journey cho tài liệu URD/SRS, hoặc update lại sơ đồ đã có.
 >
@@ -19,12 +19,12 @@
 | **Back / Retry Flow** | Mũi tên đứt đỏ `⤶` | `BACK` | Quay lại điều chỉnh / thử lại |
 | **Swimlane / Pool** | Băng dọc có header | `LANES` | 1 lane = 1 tác nhân |
 
-### Màu chuẩn 3 lane FPT
+### Màu chuẩn 3 lane
 | Lane | Màu viền | Màu nền | Vai trò |
 |---|---|---|---|
 | 0 — Khách hàng | `#1f4e78` | `#eef3fb` | Hành động người dùng cuối |
 | 1 — Website / FE | `#2e75b6` | `#eef7fd` | Hiển thị & điều phối FE |
-| 2 — Backend & Tích hợp | `#7030a0` | `#f6f0fb` | Xử lý nghiệp vụ, API, SPF/CRM |
+| 2 — Backend & Tích hợp | `#7030a0` | `#f6f0fb` | Xử lý nghiệp vụ, API, dịch vụ tích hợp |
 
 > Có thể thêm lane 3+ bằng cách mở rộng `LANES`, `LANE_X`, `LANE_COLOR` trong `gen_bpmn_template.py`.
 
@@ -73,10 +73,10 @@ ANNOT1 = [
 ]
 
 build(
-    title="SƠ ĐỒ BPMN TỔNG QUAN — GIỎ HÀNG (FPT.VN)",
+    title="SƠ ĐỒ BPMN TỔNG QUAN — [TÊN MODULE / LUỒNG NGHIỆP VỤ]",
     N=N1, E=E1, BACK=BACK1, ANNOT=ANNOT1,
     nrows=6,
-    outfile="diagrams/cart_overview_bpmn.svg",
+    outfile="diagrams/[tên]_overview_bpmn.svg",
 )
 ```
 
@@ -204,6 +204,4 @@ print('Done')
 | `SKILL.md` | Hướng dẫn skill BPMN (file này) |
 | `gen_bpmn_template.py` | Generator template đầy đủ — copy để bắt đầu sơ đồ mới |
 
-**Xem thêm:**
-- Generator thực tế đã kiểm chứng: [`diagrams/gen_cart_bpmn.py`](../../../../diagrams/gen_cart_bpmn.py)
 - Quy trình nhúng vào URD: [`ba-senior/templates/urd-template.md`](../../../ba-senior/templates/urd-template.md) → PHẦN 5 & 6

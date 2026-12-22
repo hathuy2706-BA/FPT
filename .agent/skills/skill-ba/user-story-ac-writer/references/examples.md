@@ -1,11 +1,10 @@
-# Ví dụ User Story + AC mẫu cho EdTech & Digital School
+# Ví dụ User Story + AC mẫu cho EdTech & EdTech Platform
 
 > 7 ví dụ thực tế từ các domain phổ biến trong sản phẩm giáo dục trực tuyến:
 > đăng ký học, thanh toán, theo dõi tiến độ, mentor, chứng chỉ,
 > live class, và quản lý doanh nghiệp đối tác.
 >
-> Biên soạn bởi **Phúc NT** cho chương trình đào tạo **Digital School** 
-> của **BA Zone** — cộng đồng Business Analyst & Product Owner Việt Nam.
+> Tổng hợp ví dụ minh họa User Story & Acceptance Criteria chuẩn INVEST + Gherkin.
 >
 > Tên thương hiệu được generic hóa: Platform X, Partner X, Provider X...
 
@@ -15,7 +14,7 @@
 
 ### US-ENROLL-001: Đăng ký khóa học và thanh toán qua ví điện tử
 
-**As a** học viên đã có tài khoản BA Zone và liên kết ví điện tử
+**As a** học viên đã có tài khoản Platform X và liên kết ví điện tử
 **I want to** mua khóa học "Business Analysis Fundamentals" và thanh toán bằng ví
 **So that** có thể truy cập ngay nội dung học mà không cần chờ xác nhận thủ công
 
@@ -25,7 +24,7 @@
 |----------|------|---------|
 | Independent | ✅ | Liên kết ví đã có (story riêng) |
 | Negotiable | ✅ | Chưa cố định payment gateway |
-| Valuable | ✅ | Học viên được học ngay, BA Zone nhận doanh thu |
+| Valuable | ✅ | Học viên được học ngay, Platform X nhận doanh thu |
 | Estimable | ✅ | Luồng thanh toán tương tự story trước |
 | Small | ✅ | ~3 ngày dev |
 | Testable | ✅ | AC đo được |
@@ -56,14 +55,14 @@
 
 ## Ví dụ 2: Đặt lịch 1-on-1 với Mentor
 
-### US-MENTOR-BOOK-001: Đặt lịch tư vấn 1-on-1 với Mentor BA Zone
+### US-MENTOR-BOOK-001: Đặt lịch tư vấn 1-on-1 với Mentor Platform X
 
-**As a** học viên Digital School đang theo học chương trình BA Advanced
+**As a** học viên EdTech Platform đang theo học chương trình BA Advanced
 **I want to** đặt lịch tư vấn 1-on-1 với mentor có chuyên môn phù hợp
 **So that** nhận được hướng dẫn cụ thể cho bài tập thực hành mà không cần chờ buổi học chung
 
 **AC1: Đặt lịch thành công**
-- **Given** học viên chọn Mentor Phúc NT, slot trống ngày 15/06/2026 lúc 20:00
+- **Given** học viên chọn Mentor A, slot trống ngày 15/06/2026 lúc 20:00
 - **And** học viên còn 1 session 1-on-1 trong gói tháng
 - **When** học viên xác nhận đặt lịch và nhập chủ đề cần tư vấn
 - **Then** hệ thống tạo booking MNT20260615001 và gửi link Google Meet cho cả 2 bên
@@ -90,7 +89,7 @@
 
 ### US-PROGRESS-001: Xem báo cáo tiến độ học cá nhân
 
-**As a** học viên đang theo học nhiều khóa học song song trên BA Zone
+**As a** học viên đang theo học nhiều khóa học song song trên Platform X
 **I want to** xem dashboard tiến độ học cá nhân theo từng khóa
 **So that** biết mình đang ở đâu trong lộ trình và ưu tiên ôn tập những phần chưa hoàn thành
 
@@ -118,7 +117,7 @@
 
 ## Ví dụ 4: Cấp phát chứng chỉ hoàn thành khóa học
 
-### US-CERT-001: Cấp chứng chỉ hoàn thành khóa học cho học viên Digital School
+### US-CERT-001: Cấp chứng chỉ hoàn thành khóa học cho học viên EdTech Platform
 
 **As a** học viên vừa hoàn thành 100% khóa học và đạt điểm kiểm tra cuối khóa
 **I want to** nhận chứng chỉ hoàn thành có tên tôi, tên khóa học và mã xác thực
@@ -129,7 +128,7 @@
 - **When** hệ thống xác nhận kết quả kiểm tra
 - **Then** tự động sinh chứng chỉ PDF có mã xác thực CERT-BAF-2026-00123
 - **And** gửi file chứng chỉ qua email trong vòng 5 phút
-- **And** lưu chứng chỉ vào mục "Thành tích của tôi" trên BA Zone
+- **And** lưu chứng chỉ vào mục "Thành tích của tôi" trên Platform X
 
 **AC2: Học viên chưa hoàn thành đủ điều kiện**
 - **Given** học viên hoàn thành 100% bài học nhưng điểm kiểm tra cuối khóa là 55%
@@ -140,7 +139,7 @@
 
 **AC3: Xác thực chứng chỉ từ bên ngoài**
 - **Given** nhà tuyển dụng nhận được chứng chỉ PDF từ học viên và truy cập link xác thực
-- **When** nhà tuyển dụng nhập mã CERT-BAF-2026-00123 vào trang verify.bazone.vn
+- **When** nhà tuyển dụng nhập mã CERT-BAF-2026-00123 vào trang verify.example.com
 - **Then** hệ thống hiển thị thông tin: tên học viên, tên khóa học, ngày cấp, kết quả
 - **And** nếu mã không tồn tại hoặc bị giả mạo, hiển thị "Mã chứng chỉ không hợp lệ"
 
@@ -148,7 +147,7 @@
 
 ## Ví dụ 5: Live Class & Q&A
 
-### US-LIVE-001: Đặt câu hỏi trong buổi Live Class của BA Zone
+### US-LIVE-001: Đặt câu hỏi trong buổi Live Class của Platform X
 
 **As a** học viên đang tham dự live class trực tuyến
 **I want to** gửi câu hỏi bằng văn bản trong khi giảng viên đang trình bày
@@ -179,7 +178,7 @@
 
 ### US-B2B-ENROLL-001: Doanh nghiệp cấp phát khóa học cho nhân viên theo lô
 
-**As a** HR Manager của doanh nghiệp đối tác đã ký hợp đồng với BA Zone
+**As a** HR Manager của doanh nghiệp đối tác đã ký hợp đồng với Platform X
 **I want to** cấp phát khóa học cho danh sách nhân viên bằng cách upload file Excel
 **So that** không phải enroll từng người một khi số lượng nhân viên lớn (> 20 người)
 
@@ -201,17 +200,17 @@
 **AC3: Không đủ license**
 - **Given** tài khoản doanh nghiệp còn 30 license, nhưng file upload có 50 nhân viên
 - **When** HR Manager ấn "Xác nhận cấp phát"
-- **Then** hệ thống dừng lại và thông báo "Bạn cần thêm 20 license. Liên hệ BA Zone để mua thêm"
+- **Then** hệ thống dừng lại và thông báo "Bạn cần thêm 20 license. Liên hệ Platform X để mua thêm"
 - **And** không enroll bất kỳ ai và không trừ license
 - **And** cung cấp link tới trang nâng cấp gói doanh nghiệp
 
 ---
 
-## Ví dụ 7: Diễn đàn học tập & Cộng đồng BA Zone
+## Ví dụ 7: Diễn đàn học tập & Cộng đồng Platform X
 
 ### US-FORUM-COMPLAINT-001: Báo cáo nội dung vi phạm trong diễn đàn
 
-**As a** thành viên cộng đồng BA Zone đang tham gia thảo luận trong diễn đàn
+**As a** thành viên cộng đồng Platform X đang tham gia thảo luận trong diễn đàn
 **I want to** báo cáo bài viết hoặc bình luận có nội dung vi phạm quy tắc cộng đồng
 **So that** được xem xét và xử lý kịp thời, giữ chất lượng thảo luận trong cộng đồng
 
@@ -239,7 +238,7 @@
 ## Patterns rút ra từ 7 ví dụ trên
 
 1. **Persona luôn cụ thể**: không bao giờ "user" chung, luôn có context 
-   (học viên Digital School đang theo học BA Advanced, HR Manager đã ký hợp đồng...)
+   (học viên EdTech Platform đang theo học BA Advanced, HR Manager đã ký hợp đồng...)
 
 2. **Goal đo lường được**: có số liệu cụ thể (50 nhân viên, ≥ 70% điểm, 500 ký tự)
 
@@ -258,5 +257,5 @@
 
 ---
 
-*Biên soạn bởi **Phúc NT** · BA Zone · Digital School*  
+*Chuẩn thực hành INVEST + Gherkin*  
 *Vui lòng dẫn nguồn khi sử dụng hoặc chia sẻ tài liệu này.*

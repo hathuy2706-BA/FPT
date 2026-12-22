@@ -1,13 +1,12 @@
 /**
  * =========================================================================================
- * FPT TELECOM — PRODUCT ROADMAP QUÝ 4/2026 (WEBSITE & CMS)
- * GOOGLE APPS SCRIPT REALTIME SYNC ENGINE V10 (PREMIUM PIXEL PERFECT & REALTIME SOURCE SYNC)
+ * PRODUCT ROADMAP QUÝ 4/2026 (TEMPLATE CHUẨN)
+ * APPS SCRIPT REALTIME SYNC ENGINE
  * =========================================================================================
- * Tự động đồng bộ 100% dữ liệu Realtime từ Google Sheet Backlog gốc:
- * https://docs.google.com/spreadsheets/d/18_hHoMf_QrZFRYfB_x1fuvWO-Svmjo-a1-xwej-JqOM/edit?gid=954545565
- * 
- * ĐỒNG BỘ CHUẨN XÁC THEO YÊU CẦU:
- * 1. SỐ LƯỢNG TASK: Đọc toàn diện từ sheet gốc 'Product Backlog VH' / 'Product Backlog FCP'.
+ * Tự động đồng bộ 100% dữ liệu từ Sheet Backlog cấu hình tại SOURCE_SPREADSHEET_ID:
+ *
+ * ĐỒNG BỘ CHUẨN XÁC:
+ * 1. SỐ LƯỢNG TASK: Đọc toàn diện từ các sheet Backlog cấu hình.
  * 2. TÊN TASK: Lấy trọn vẹn từ cột US Title (Đầu mục công việc), không cắt chữ, font size 10-11 rõ nét.
  * 3. BỘ TRẠNG THÁI MỚI NHẤT:
  *    - 'UAT' ➔ Nền Tím đậm (#581C87), chữ TRẮNG (#FFFFFF) sắc nét nổi bật.
@@ -28,13 +27,13 @@
  * =========================================================================================
  */
 
-const SOURCE_SPREADSHEET_ID = "18_hHoMf_QrZFRYfB_x1fuvWO-Svmjo-a1-xwej-JqOM";
-const SOURCE_GID = 954545565;
+const SOURCE_SPREADSHEET_ID = "<SOURCE_SPREADSHEET_ID>";
+const SOURCE_GID = 0;
 const ROADMAP_SHEET_NAME = "Roadmap_Timeline_Q4";
 const BACKLOG_SYNC_SHEET_NAME = "Backlog_Data_Sync";
 
-// LOGO FPT TELECOM CHUẨN NHẬN DIỆN THƯƠNG HIỆU (NHÚNG DẠNG BASE64 KHÔNG CẦN TẢI NGOÀI)
-const FPT_TELECOM_LOGO_BASE64 = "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";
+// LOGO CHUẨN NHẬN DIỆN (NHÚNG DẠNG BASE64 NẾU CẦN)
+const BRAND_LOGO_BASE64 = "";
 
 // BỘ MÀU NHẬN DIỆN CHUẨN XÁC 100% THEO DROPDOWN CHIP TRÊN GOOGLE SHEETS GỐC
 // Màu taskBg là MÀU PASTEL NHẸ NHÀNG (Cấp độ 100 dịu mắt, thanh lịch, không bị chói hay đậm gắt)
@@ -335,7 +334,7 @@ function syncRoadmapFromBacklog() {
     return;
   }
 
-  // ƯU TIÊN MỞ VÀ QUÉT TOÀN BỘ CÁC TAB BACKLOG: Đọc toàn diện từ các tab Backlog (Product Backlog VH, Product Backlog FCP...)
+  // ƯU TIÊN MỞ VÀ QUÉT TOÀN BỘ CÁC TAB BACKLOG: Đọc toàn diện từ các tab Backlog
   const sheets = sourceSS.getSheets();
   const sheetsToScan = [];
   
@@ -346,7 +345,7 @@ function syncRoadmapFromBacklog() {
   // 2. Thêm tất cả các tab liên quan đến Backlog nếu có
   sheets.forEach(s => {
     const sName = s.getName().trim().toLowerCase();
-    if (sName.includes('product backlog') || sName.includes('backlog') || sName.includes('vh') || sName.includes('fcp')) {
+    if (sName.includes('product backlog') || sName.includes('backlog')) {
       if (!sheetsToScan.includes(s)) sheetsToScan.push(s);
     }
   });
@@ -496,33 +495,6 @@ function syncRoadmapFromBacklog() {
     }
   });
 
-  // 2.1 Gom nhóm các task LDP NHA (Chỉ áp dụng với các task NHA thuộc Tháng 12; Tuyệt đối không di chuyển các task Tháng 10)
-  const nhaMonth12Tasks = q4Tasks.filter(t => (t.title.includes('NHA') || t.title.includes('Ngoại Hạng Anh')) && t.timeGroup === 't12');
-  if (nhaMonth12Tasks.length > 1) {
-    const baseNha = nhaMonth12Tasks[0];
-    const mergedNhaTask = {
-      title: 'Trang LDP NHA',
-      epic: 'Web, CMS',
-      desc: 'Trang lịch thi đấu, trang BXH, trang SA NHA',
-      prio: 'P2',
-      pic: 'ThuyTT104',
-      status: baseNha.status || 'Chưa tiếp nhận',
-      rawStatus: baseNha.rawStatus || 'To do',
-      timeline: 'Tháng 12',
-      timeGroup: 't12',
-      startM: 12,
-      endM: 12,
-      startCol: 9,
-      totalCols: 4
-    };
-
-    // Loại bỏ các task NHA con riêng lẻ trong Tháng 12 và thay bằng 1 task gom duy nhất
-    const nonNhaM12Tasks = q4Tasks.filter(t => !((t.title.includes('NHA') || t.title.includes('Ngoại Hạng Anh')) && t.timeGroup === 't12'));
-    nonNhaM12Tasks.push(mergedNhaTask);
-    q4Tasks.length = 0;
-    q4Tasks.push(...nonNhaM12Tasks);
-  }
-
   // 3. Sắp xếp ưu tiên P1 ➔ P2 ➔ P3 ➔ P4 trong từng nhóm mốc thời gian
   const timeOrder = ['t10', 'span-10-11', 't11', 'span-11-12', 't12'];
   const sortedTasks = [];
@@ -568,25 +540,27 @@ function syncRoadmapFromBacklog() {
     } catch (e) {}
   }
 
-  // ===== DÒNG 1: TIÊU ĐỀ BẢNG (MÀU CAM FPT TELECOM NỔI BẬT + LOGO CHUẨN KÍCH THƯỚC) =====
-  // 1. Gộp toàn bộ dòng 1 (A1:L1 = 12 cột = 1.740px) thành một dải banner màu cam FPT
+  // ===== DÒNG 1: TIÊU ĐỀ BẢNG (MÀU CAM NỔI BẬT + LOGO CHUẨN KÍCH THƯỚC) =====
+  // 1. Gộp toàn bộ dòng 1 (A1:L1 = 12 cột = 1.740px) thành một dải banner màu cam
   const titleRange = roadmapSheet.getRange(1, 1, 1, 12);
   titleRange.clearContent(); // Xóa công thức hoặc text cũ
   titleRange.merge();
-  titleRange.setValue("FPT TELECOM — PRODUCT ROADMAP QUÝ 4/2026 (WEBSITE & CMS)");
+  titleRange.setValue("PRODUCT ROADMAP QUÝ 4/2026");
   titleRange.setFontFamily("Times New Roman").setFontSize(14).setFontWeight("bold").setFontColor("#FFFFFF");
   titleRange.setHorizontalAlignment("center").setVerticalAlignment("middle");
-  titleRange.setBackground("#F37021"); // Màu cam thương hiệu FPT Telecom chuẩn
+  titleRange.setBackground("#F37021"); // Màu cam chủ đạo chuẩn
   roadmapSheet.setRowHeight(1, 32);
 
-  // 2. Chèn logo FPT Telecom vào góc trái dòng 1 (Kích thước nhỏ gọn 76x24px, giữ nguyên layout)
-  try {
-    const logoBlob = Utilities.newBlob(Utilities.base64Decode(FPT_TELECOM_LOGO_BASE64), 'image/png', 'fpt_telecom_logo.png');
-    const logoImg = roadmapSheet.insertImage(logoBlob, 1, 1, 15, 4);
-    logoImg.setWidth(76);
-    logoImg.setHeight(24);
-  } catch (err) {
-    Logger.log("Chèn logo base64 lỗi: " + err);
+  // 2. Chèn logo vào góc trái dòng 1 nếu đã cấu hình BRAND_LOGO_BASE64
+  if (BRAND_LOGO_BASE64) {
+    try {
+      const logoBlob = Utilities.newBlob(Utilities.base64Decode(BRAND_LOGO_BASE64), 'image/png', 'brand_logo.png');
+      const logoImg = roadmapSheet.insertImage(logoBlob, 1, 1, 15, 4);
+      logoImg.setWidth(76);
+      logoImg.setHeight(24);
+    } catch (err) {
+      Logger.log("Chèn logo base64 lỗi: " + err);
+    }
   }
 
   // ===== DÒNG 2: GHI CHÚ HOT REQUEST =====
@@ -847,10 +821,10 @@ function syncRoadmapFromBacklog() {
   roadmapSheet.getRange(curRow, 1, 1, 12).setBackground("#FFFFFF");
   curRow++;
 
-  // Footer chỉ để Nguồn theo yêu cầu
+  // Footer hiển thị phạm vi ngắn gọn
   const footerRange = roadmapSheet.getRange(curRow, 1, 1, 12);
   footerRange.merge();
-  footerRange.setValue("Nguồn: Backlog Website & CMS FPT.vn (Q4/2026)");
+  footerRange.setValue("Phạm vi: Product Backlog (Q4/2026)");
   footerRange.setFontFamily("Times New Roman").setFontSize(9).setFontStyle("italic").setFontColor("#64748B");
   footerRange.setHorizontalAlignment("center").setVerticalAlignment("middle").setBackground("#FFFFFF");
   roadmapSheet.setRowHeight(curRow, 22);

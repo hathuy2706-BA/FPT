@@ -1,10 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft-07/schema#",
-  "$id": "ba-zone-ask-why/output-schema.json",
-  "title": "BA Zone — Discovery Findings",
-  "description": "Structured output of the Ask-Why elicitation workflow by Phúc NT / BA Zone. Every field is required so that downstream BRD/PRD/SRS writers have a complete contract.",
-  "author": "Phúc NT — Founder, BA Zone",
-  "website": "https://bazone.org",
+  "$id": "ask-why/output-schema.json",
+  "title": "Discovery Findings",
+  "description": "Structured output of the Ask-Why elicitation workflow. Every field is required so that downstream BRD/PRD/SRS writers have a complete contract.",
   "type": "object",
   "version": "1.0.0",
 

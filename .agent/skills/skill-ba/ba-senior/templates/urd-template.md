@@ -1,4 +1,4 @@
-# URD TEMPLATE — TÀI LIỆU YÊU CẦU NGƯỜI DÙNG (FPT TELECOM CHUẨN)
+# URD TEMPLATE — TÀI LIỆU YÊU CẦU NGƯỜI DÙNG (USER REQUIREMENTS DOCUMENT)
 
 > **Hướng dẫn sử dụng template này:**
 > - File output là `.doc` (HTML-based, mở được bằng MS Word)
@@ -18,7 +18,7 @@
 <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<title>FPT.VN URD - [TÊN HỆ THỐNG]</title>
+<title>URD - [TÊN HỆ THỐNG]</title>
 <style>
     /* ===== TYPOGRAPHY (Global Rule 19: Times New Roman; line-spacing 1.15; detail 13pt; H1 16pt, H2 15pt, H3 14pt Bold) ===== */
     body { font-family: 'Times New Roman', Times, serif; line-height: 1.15; color: #000000; font-size: 13pt; }
@@ -107,17 +107,17 @@
 <table style="width:100%; border-collapse:collapse; border:2px solid #000000; margin:0; table-layout:fixed;">
     <tr>
         <td style="border-right:1.5px solid #000000; border-bottom:1.5px solid #000000; padding:12px 16px; width:120px; max-width:120px; overflow:hidden; text-align:center; vertical-align:middle;">
-            <!-- Logo base64: python3 -c "import base64; print('data:image/png;base64,'+base64.b64encode(open('docs/images/logoftel.png','rb').read()).decode())" -->
-            <img src="[LOGO_BASE64]" width="110" height="39" style="width:110px; height:39px; max-width:110px; display:block; margin:auto;" alt="FPT Telecom">
+            <!-- Logo base64: python3 -c "import base64; print('data:image/png;base64,'+base64.b64encode(open('<logo_path.png>','rb').read()).decode())" -->
+            <img src="[LOGO_BASE64]" width="110" height="39" style="width:110px; height:39px; max-width:110px; display:block; margin:auto;" alt="Logo">
         </td>
         <td style="border-bottom:1.5px solid #000000; padding:20px 24px; text-align:center; vertical-align:middle;">
-            <div style="font-family:'Times New Roman', Times, serif; font-size:16pt; font-weight:bold; color:#000000; text-transform:uppercase; line-height:1.35;">FPT.VN URD &ndash; USER REQUIREMENTS DOCUMENT</div>
+            <div style="font-family:'Times New Roman', Times, serif; font-size:16pt; font-weight:bold; color:#000000; text-transform:uppercase; line-height:1.35;">URD &ndash; USER REQUIREMENTS DOCUMENT</div>
         </td>
     </tr>
     <tr>
         <td colspan="2" style="padding:10px 20px;">
             <span style="font-family:'Times New Roman', Times, serif; font-size:13pt; font-weight:bold;">Mã hiệu:</span>
-            <span style="font-family:'Times New Roman', Times, serif; font-size:13pt;"> FPT-URD-[MODULE]-[SỐ]-01</span>
+            <span style="font-family:'Times New Roman', Times, serif; font-size:13pt;"> URD-[MODULE]-[SỐ]-01</span>
             &nbsp;&nbsp;&nbsp;&nbsp;
             <span style="font-family:'Times New Roman', Times, serif; font-size:13pt; font-weight:bold;">Phiên bản:</span>
             <span style="font-family:'Times New Roman', Times, serif; font-size:13pt;"> V1.0</span>
@@ -203,8 +203,8 @@
 <h1>A. GIỚI THIỆU</h1>
 
 <h3>1. Mục đích tài liệu</h3>
-<p>Tài liệu này đặc tả các yêu cầu người dùng cuối đối với <b>[Tên hệ thống/tính năng]</b> trên [Kênh: Website FPT.vn / App...]. [Mô tả ngắn phạm vi tài liệu — số luồng, loại sản phẩm/dịch vụ bao phủ].</p>
-<p>Tài liệu làm cơ sở nghiệp vụ để FE, BE, QLCS, Product Hub và QA/QC xây dựng giải pháp kỹ thuật và kịch bản UAT. Mỗi luồng được trình bày như một <b>mục lớn tự chứa</b>, gồm 4 phần: đặc tả chi tiết, quy tắc nghiệp vụ, đặc tả giao diện &amp; ràng buộc trường, edge cases &amp; bảng mã lỗi.</p>
+<p>Tài liệu này đặc tả các yêu cầu người dùng cuối đối với <b>[Tên hệ thống/tính năng]</b> trên [Kênh: Website / App...]. [Mô tả ngắn phạm vi tài liệu — số luồng, loại sản phẩm/dịch vụ bao phủ].</p>
+<p>Tài liệu làm cơ sở nghiệp vụ để FE, BE, Quản trị chính sách và QA/QC xây dựng giải pháp kỹ thuật và kịch bản UAT. Mỗi luồng được trình bày như một <b>mục lớn tự chứa</b>, gồm 4 phần: đặc tả chi tiết, quy tắc nghiệp vụ, đặc tả giao diện &amp; ràng buộc trường, edge cases &amp; bảng mã lỗi.</p>
 
 <h3>2. Thông tin chung &amp; Hiện trạng (AS-IS vs TO-BE)</h3>
 <table class="data-table">
@@ -251,11 +251,11 @@
     </thead>
     <tbody>
         <tr><td style="text-align: center;">1</td><td>URD</td><td>User Requirements Document</td><td>Tài liệu yêu cầu người dùng</td></tr>
-        <tr><td style="text-align: center;">2</td><td>SKU</td><td>Stock Keeping Unit (Thiết bị)</td><td>Sản phẩm thiết bị bán lẻ: Camera, Access Point, TV...</td></tr>
-        <tr><td style="text-align: center;">3</td><td>SA</td><td>Dịch vụ (Service)</td><td>Sản phẩm dịch vụ: FPT Play, Cloud, Ultrafast...</td></tr>
-        <tr><td style="text-align: center;">4</td><td>SPF</td><td>Hệ thống đơn hàng FPT</td><td>Hệ thống tạo &amp; quản lý đơn hàng nội bộ</td></tr>
-        <tr><td style="text-align: center;">5</td><td>QLCS / Product Hub</td><td>Quản lý Chính sách / Trung tâm SP</td><td>Nguồn khai báo động giá, biểu phí, PTTT, chu kỳ, ưu đãi</td></tr>
-        <tr><td style="text-align: center;">6</td><td>PTTT / COD</td><td>Phương thức thanh toán / Cash On Delivery</td><td>VietQR, Ví MoMo/ZaloPay, Thẻ ATM/Visa, COD (thu khi nhận)</td></tr>
+        <tr><td style="text-align: center;">2</td><td>SKU</td><td>Stock Keeping Unit (Thiết bị)</td><td>Sản phẩm vật lý / thiết bị bán lẻ</td></tr>
+        <tr><td style="text-align: center;">3</td><td>SA</td><td>Dịch vụ (Service)</td><td>Gói dịch vụ số / dịch vụ định kỳ</td></tr>
+        <tr><td style="text-align: center;">4</td><td>OMS</td><td>Hệ thống quản lý đơn hàng</td><td>Hệ thống tạo &amp; quản lý đơn hàng nội bộ</td></tr>
+        <tr><td style="text-align: center;">5</td><td>Admin Policy / Catalog</td><td>Quản lý Chính sách &amp; Danh mục</td><td>Khai báo động giá, biểu phí, PTTT, chu kỳ, ưu đãi</td></tr>
+        <tr><td style="text-align: center;">6</td><td>PTTT / COD</td><td>Phương thức thanh toán / Cash On Delivery</td><td>Thanh toán trực tuyến (QR, Ví điện tử, Thẻ) hoặc COD</td></tr>
         <tr><td style="text-align: center;">7</td><td>BE / FE</td><td>Backend / Frontend</td><td>Hệ thống xử lý server / Giao diện người dùng</td></tr>
         <tr><td style="text-align: center;">8</td><td>[Thuật ngữ]</td><td>[Tên đầy đủ]</td><td>[Giải thích]</td></tr>
     </tbody>
@@ -275,12 +275,12 @@
 <img class="diagram-img" width="605" height="493" style="width:16.0cm; height:auto; display:block; margin:0 auto; border:none; padding:0; mso-width-source:userset; mso-height-source:userset;" src="[LOGO_BASE64_DIAGRAM_TỔNG_QUAN]">
 </div>
 <div class="note-box">
-    <strong>Cách đọc sơ đồ (BPMN):</strong> [N] làn trách nhiệm (swimlane): <strong>Khách hàng</strong> – thao tác giao diện; <strong>Website/Frontend</strong> – hiển thị &amp; điều phối; <strong>Backend &amp; Tích hợp</strong> – xử lý nghiệp vụ &amp; tích hợp SPF/CRM/Payment/Product Hub. Ký hiệu: vòng tròn mảnh = Start; vòng tròn đậm = End; chữ nhật bo góc = Task; hình thoi &times; = Exclusive Gateway; khối nét đứt = chú thích Business Rule; mũi tên liền = luồng tuần tự; mũi tên nét đứt = luồng quay lui.
+    <strong>Cách đọc sơ đồ (BPMN):</strong> [N] làn trách nhiệm (swimlane): <strong>Khách hàng</strong> – thao tác giao diện; <strong>Website/Frontend</strong> – hiển thị &amp; điều phối; <strong>Backend &amp; Tích hợp</strong> – xử lý nghiệp vụ &amp; tích hợp các hệ thống liên quan. Ký hiệu: vòng tròn mảnh = Start; vòng tròn đậm = End; chữ nhật bo góc = Task; hình thoi &times; = Exclusive Gateway; khối nét đứt = chú thích Business Rule; mũi tên liền = luồng tuần tự; mũi tên nét đứt = luồng quay lui.
 </div>
 <p><b>Nguyên tắc vận hành xuyên suốt (áp dụng cho mọi luồng tại Mục C):</b></p>
 <ul>
     <li>BE xử lý toàn bộ tính toán (thành tiền, tạm tính, ưu đãi, cần thanh toán); FE chỉ nhận kết quả &amp; hiển thị real-time.</li>
-    <li>Mọi ngưỡng cấu hình (giá, biểu phí, giới hạn SL, chu kỳ, PTTT, ưu đãi) nạp động từ QLCS / Product Hub — không hardcode FE; không gài ưu đãi nếu thực tế chưa khai báo.</li>
+    <li>Mọi ngưỡng cấu hình (giá, biểu phí, giới hạn SL, chu kỳ, PTTT, ưu đãi) nạp động từ hệ thống quản trị chính sách — không hardcode FE; không gài ưu đãi nếu thực tế chưa khai báo.</li>
     <li>Mọi thay đổi điều kiện đơn (đổi chu kỳ/SL/thuộc tính, áp/huỷ ưu đãi, đổi PTTT) trigger BE re-validate giá &amp; điều kiện trước thanh toán.</li>
     <li>[Nguyên tắc đặc thù khác của hệ thống này]</li>
 </ul>
@@ -356,7 +356,7 @@
             <th style="width: 15%; text-align: center;">KH vãng lai</th>
             <th style="width: 15%; text-align: center;">KH đăng nhập</th>
             <th style="width: 15%; text-align: center;">Telesales/CSKH</th>
-            <th style="width: 15%; text-align: center;">Admin QLCS</th>
+            <th style="width: 15%; text-align: center;">Admin Chính sách</th>
         </tr>
     </thead>
     <tbody>
@@ -402,10 +402,10 @@
             <td>Khi API lỗi/timeout, giữ KH tại màn hiện tại, bảo toàn dữ liệu đã nhập; hiển thị <span class="error-inline">"Chưa thể cập nhật thông tin. Vui lòng thử lại."</span>; CTA <b>Thử lại</b>; chặn thanh toán khi tổng tiền chưa xác thực.</td>
         </tr>
         <tr>
-            <td><b>QLCS không trả PTTT</b></td>
+            <td><b>Hệ thống chưa trả PTTT</b></td>
             <td>Checkout / Thanh toán</td>
             <td style="text-align: center;">Có</td>
-            <td>Hiển thị <span class="error-inline">"Hiện chưa có phương thức thanh toán khả dụng. Vui lòng thử lại hoặc liên hệ 1900 6600."</span>; disable nút đặt hàng; CTA <b>Tải lại phương thức thanh toán</b>.</td>
+            <td>Hiển thị <span class="error-inline">"Hiện chưa có phương thức thanh toán khả dụng. Vui lòng thử lại hoặc liên hệ bộ phận hỗ trợ."</span>; disable nút đặt hàng; CTA <b>Tải lại phương thức thanh toán</b>.</td>
         </tr>
     </tbody>
 </table>
@@ -432,7 +432,7 @@
 <table class="usecase-table">
     <tr>
         <td class="label">Tác nhân</td>
-        <td>[Ví dụ: Khách hàng mua [sản phẩm] trên FPT.vn]</td>
+        <td>[Ví dụ: Khách hàng mua [sản phẩm] trên Website/App]</td>
     </tr>
     <tr>
         <td class="label">Điều kiện bắt đầu</td>
@@ -444,7 +444,7 @@
             <b>B1:</b> [Hành động KH] &rarr; [Phản hồi hệ thống].<br>
             <b>B2:</b> [Hành động KH] &rarr; [Phản hồi hệ thống].<br>
             <b>B3:</b> [Hành động KH] &rarr; [Phản hồi hệ thống].<br>
-            <b>B4:</b> Xác nhận &amp; thanh toán &rarr; BE tạo đơn SPF &rarr; Hoàn tất (mã đơn).
+            <b>B4:</b> Xác nhận &amp; thanh toán &rarr; BE tạo đơn hàng &rarr; Hoàn tất (mã đơn).
         </td>
     </tr>
     <tr>
@@ -508,7 +508,7 @@
         <tr>
             <td style="text-align:center;">BR-03</td>
             <td>PTTT động &amp; COD vùng cấm</td>
-            <td>Danh sách PTTT do QLCS/Backend khai báo; FE render theo dữ liệu trả về. COD ẩn/disable nếu địa chỉ thuộc vùng không hỗ trợ thu hộ.</td>
+            <td>Danh sách PTTT do hệ thống cấu hình chính sách khai báo; FE render theo dữ liệu trả về. COD ẩn/disable nếu địa chỉ thuộc vùng không hỗ trợ thu hộ.</td>
         </tr>
     </tbody>
 </table>
@@ -534,7 +534,7 @@
             <td><b>Phương thức thanh toán</b></td>
             <td>Checkout</td>
             <td style="text-align:center;">Có</td>
-            <td>Danh sách động từ QLCS; COD ẩn ở vùng cấm (BR-03).</td>
+            <td>Danh sách động từ cấu hình chính sách; COD ẩn ở vùng cấm (BR-03).</td>
         </tr>
         <tr>
             <td><b>Hoàn tất đơn hàng</b></td>
@@ -571,7 +571,7 @@
         <tr>
             <td>MSG_[MÔ-ĐUN]_OK</td>
             <td>Thanh toán thành công</td>
-            <td><span class="success-inline">"Thanh toán thành công! Cảm ơn quý khách đã đăng ký sử dụng dịch vụ của FPT Telecom."</span></td>
+            <td><span class="success-inline">"Thanh toán thành công! Cảm ơn quý khách đã đăng ký sử dụng dịch vụ."</span></td>
             <td>Chuyển trang Hoàn tất; hiển thị mã đơn.</td>
         </tr>
     </tbody>
@@ -631,8 +631,8 @@
         </tr>
         <tr>
             <td><b>Không có PTTT</b></td>
-            <td>QLCS không trả danh sách PTTT phù hợp với giỏ/khu vực/chính sách.</td>
-            <td><span class="error-inline">"Hiện chưa có phương thức thanh toán khả dụng. Vui lòng thử lại hoặc liên hệ 1900 6600."</span></td>
+            <td>Hệ thống cấu hình không trả PTTT khả dụng với giỏ/khu vực/chính sách.</td>
+            <td><span class="error-inline">"Hiện chưa có phương thức thanh toán khả dụng. Vui lòng thử lại hoặc liên hệ bộ phận hỗ trợ."</span></td>
             <td>Disable đặt hàng/thanh toán; CTA <b>Tải lại phương thức thanh toán</b>.</td>
         </tr>
         <tr>
@@ -686,8 +686,8 @@
         <tr>
             <td>PAYMENT_METHOD_EMPTY</td>
             <td>Checkout / Thanh toán</td>
-            <td>QLCS không trả PTTT khả dụng.</td>
-            <td><span class="error-inline">"Hiện chưa có phương thức thanh toán khả dụng. Vui lòng thử lại hoặc liên hệ 1900 6600."</span></td>
+            <td>Hệ thống cấu hình không trả PTTT khả dụng.</td>
+            <td><span class="error-inline">"Hiện chưa có phương thức thanh toán khả dụng. Vui lòng thử lại hoặc liên hệ bộ phận hỗ trợ."</span></td>
             <td>Tải lại PTTT; chặn đặt hàng</td>
         </tr>
         <tr>
@@ -730,7 +730,7 @@
 <ul>
     <li><b>Mã hóa:</b> Mọi dữ liệu truyền tải trong luồng thanh toán mã hóa qua HTTPS (TLS 1.3).</li>
     <li><b>Che dấu dữ liệu nhạy cảm:</b> SĐT &amp; mã hợp đồng hiển thị masking (VD: 098***1234); thông tin thẻ không lưu tại DB, ủy quyền cổng thanh toán PCI-DSS.</li>
-    <li><b>Phân quyền:</b> Cấu hình giá/biểu phí/PTTT/ưu đãi chỉ Admin QLCS; KH không truy cập.</li>
+    <li><b>Phân quyền:</b> Cấu hình giá/biểu phí/PTTT/ưu đãi chỉ dành cho Admin; KH không được truy cập.</li>
     <li><b>Ghi nhận consent:</b> Lưu phiên bản chính sách, mã mục đích, thời điểm, kênh, trạng thái đồng ý và định danh phiên/đơn hàng; nội dung chính sách lấy từ cấu hình, không hardcode FE.</li>
 </ul>
 
@@ -738,7 +738,7 @@
 <ul>
     <li><b>Responsive:</b> Hiển thị hoàn hảo trên Desktop &amp; Mobile; nút/popup/stepper thao tác tốt bằng ngón tay.</li>
     <li><b>Thông báo cụ thể:</b> Mọi lỗi nêu rõ điều kiện không đáp ứng, không dùng message generic; KH biết cần làm gì để tiếp tục.</li>
-    <li><b>Cấu hình động:</b> Giá, chu kỳ, ưu đãi, PTTT, text điều khoản cấu hình từ Product Hub/QLCS — không hardcode FE.</li>
+    <li><b>Cấu hình động:</b> Giá, chu kỳ, ưu đãi, PTTT, text điều khoản cấu hình từ hệ thống quản trị — không hardcode FE.</li>
     <li><b>Phản hồi tức thì:</b> Kiểm tra phía client (định dạng SĐT/email, chọn dòng, tính tạm tính) xử lý real-time, không chờ submit.</li>
 </ul>
 
@@ -748,10 +748,10 @@
 <h1>F. PHỤ LỤC &amp; TÀI LIỆU THAM KHẢO</h1>
 <ul>
     <li>Taxonomy sản phẩm: [Mô tả ngắn các loại sản phẩm/dịch vụ trong phạm vi tài liệu]</li>
-    <li>Tài liệu thiết kế UI/UX (Figma): [Chèn link Figma tại đây]</li>
+    <li>Tài liệu thiết kế UI/UX: [Chèn link thiết kế tại đây]</li>
     <li>Sơ đồ BPMN: diagrams/[tên_flow]_bpmn.svg (generator: diagrams/gen_[tên]_bpmn.py)</li>
     <li>URD liên quan: [Danh sách các URD khác cùng hệ thống]</li>
-    <li>Tài liệu đặc tả API tích hợp (SPF / CRM / Payment / Product Hub): [Chèn link]</li>
+    <li>Tài liệu đặc tả API tích hợp: [Chèn link]</li>
     <li>Quy ước mã: BR bắt đầu từ BR-01, BR-02... (reset mỗi bảng nghiệp vụ mới, không thêm tiền tố); mã lỗi ERR_{LUỒNG}_{NN}; thông điệp thành công MSG_{LUỒNG}_OK</li>
 </ul>
 
@@ -760,7 +760,7 @@
 <!-- ============================================================ -->
 <div style='mso-element:footer' id="f1">
     <p class="MsoFooter" align="center" style="text-align:center; font-family:'Times New Roman', serif; font-size:9pt; color:#666666;">
-        Trang <!--[if supportFields]><span style='mso-element:field-begin'></span><span style='mso-spacerun:yes'> </span>PAGE <span style='mso-element:field-separator'></span><![endif]--><span>1</span><!--[if supportFields]><span style='mso-element:field-end'></span><![endif]--> / <!--[if supportFields]><span style='mso-element:field-begin'></span><span style='mso-spacerun:yes'> </span>NUMPAGES <span style='mso-element:field-separator'></span><![endif]--><span>1</span><!--[if supportFields]><span style='mso-element:field-end'></span><![endif]-->&nbsp;&nbsp;|&nbsp;&nbsp;FPT-URD-[MODULE]-[SỐ]-01 &middot; [VERSION]
+        Trang <!--[if supportFields]><span style='mso-element:field-begin'></span><span style='mso-spacerun:yes'> </span>PAGE <span style='mso-element:field-separator'></span><![endif]--><span>1</span><!--[if supportFields]><span style='mso-element:field-end'></span><![endif]--> / <!--[if supportFields]><span style='mso-element:field-begin'></span><span style='mso-spacerun:yes'> </span>NUMPAGES <span style='mso-element:field-separator'></span><![endif]--><span>1</span><!--[if supportFields]><span style='mso-element:field-end'></span><![endif]-->&nbsp;&nbsp;|&nbsp;&nbsp;URD-[MODULE]-[SỐ]-01 &middot; [VERSION]
     </p>
 </div>
 
@@ -775,7 +775,7 @@
 ## PHẦN 2 — CHECKLIST TRƯỚC KHI SUBMIT URD
 
 ### ✅ Trang bìa
-- [ ] **Bảng 1** — Logo FPT (ô trái, `width:120px`, `table-layout:fixed`) | Tiêu đề "FPT.VN URD – USER REQUIREMENTS DOCUMENT" (ô phải, in hoa)
+- [ ] **Bảng 1** — Logo (ô trái, `width:120px`, `table-layout:fixed`) | Tiêu đề "URD – USER REQUIREMENTS DOCUMENT" (ô phải, in hoa)
 - [ ] Row 2 của Bảng 1: Mã hiệu · Phiên bản · Ngày inline
 - [ ] Logo nhúng **base64 Data URI**, `width="110" height="39"` (px, không dùng cm)
 - [ ] **Bảng 2** — Revision History: tiêu đề màu `#1f4e78`, đường kẻ ngang `#1f4e78`, chú thích `[A]/[U]/[D]`, bảng 6 cột (Date · Version · Author · Reviewer · Approver · Change Description), header nền `#dae3f3`
@@ -829,7 +829,7 @@
 
 ### ✅ Bảng B.3 — Phân quyền
 - [ ] Bảng chức năng: 4 cột (STT | Luồng/Chức năng | Loại/Nhóm | Mô tả)
-- [ ] Bảng phân quyền: cột role gồm KH vãng lai / KH đăng nhập / Telesales-CSKH / Admin QLCS
+- [ ] Bảng phân quyền: cột role gồm KH vãng lai / KH đăng nhập / Telesales-CSKH / Admin Chính sách
 - [ ] Cách nhau bằng `<div style="height:18px; line-height:18px;">&nbsp;</div>`
 
 ### ✅ Bảng B.4 — Giao diện dùng chung
@@ -839,7 +839,7 @@
 ### ✅ Revision History & Mã hiệu
 - [ ] Version Bảng 1 = version mới nhất trong Bảng 2
 - [ ] Cập nhật ngày + tác giả + mô tả thay đổi sau mỗi lần sửa
-- [ ] Mã hiệu format: `FPT-URD-[MODULE]-[SỐ]-01`
+- [ ] Mã hiệu format: `URD-[MODULE]-[SỐ]-01`
 
 ---
 
@@ -848,7 +848,7 @@
 ```bash
 python3 -c "
 import base64
-with open('docs/images/logoftel.png', 'rb') as f:
+with open('<logo_path.png>', 'rb') as f:
     b64 = base64.b64encode(f.read()).decode()
 print('data:image/png;base64,' + b64)
 "
@@ -903,7 +903,7 @@ print('data:image/png;base64,' + b64)
 <th style="width: 15%; text-align:center">KH vãng lai</th>
 <th style="width: 15%; text-align:center">KH đăng nhập</th>
 <th style="width: 15%; text-align:center">Telesales/CSKH</th>
-<th style="width: 15%; text-align:center">Admin QLCS</th>
+<th style="width: 15%; text-align:center">Admin Chính sách</th>
 ```
 
 #### 6. Giao diện dùng chung B.4 (4 cột)
@@ -1078,14 +1078,13 @@ file diagrams/[tên].png
 
 ---
 
-## PHẦN 6 — PYTHON GENERATOR TEMPLATE CHUẨN BPMN (FPT)
+## PHẦN 6 — PYTHON GENERATOR TEMPLATE CHUẨN BPMN
 
-> **Nguồn gốc**: Chuẩn hoá từ `diagrams/gen_cart_bpmn.py` (URD Giỏ hàng & Checkout đa sản phẩm — đã kiểm chứng thực tế).
 > Copy file này vào `diagrams/gen_[tên]_bpmn.py`, thay các `[PLACEHOLDER]`, chạy `python3 diagrams/gen_[tên]_bpmn.py`.
 
 ```python
 # -*- coding: utf-8 -*-
-"""Sinh sơ đồ BPMN swimlane dọc cho URD [TÊN MODULE] — FPT Telecom."""
+"""Sinh sơ đồ BPMN swimlane dọc cho URD [TÊN MODULE]."""
 
 ESC = lambda s: s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
@@ -1100,8 +1099,8 @@ LANE_X    = {0: LEFT_PAD, 1: LEFT_PAD + LANE_W, 2: LEFT_PAD + 2 * LANE_W}
 # Tên lane, màu viền, màu nền — thay theo tác nhân của luồng
 LANES = [
     ("[LANE 0 — VD: KHÁCH HÀNG (CUSTOMER)]",              LANE_X[0], LANE_W, "#1f4e78", "#eef3fb"),
-    ("[LANE 1 — VD: WEBSITE FPT.VN (FRONTEND)]",          LANE_X[1], LANE_W, "#2e75b6", "#eef7fd"),
-    ("[LANE 2 — VD: BACKEND & TÍCH HỢP (SPF · CRM · Payment · Product Hub)]",
+    ("[LANE 1 — VD: WEBSITE / APP (FRONTEND)]",          LANE_X[1], LANE_W, "#2e75b6", "#eef7fd"),
+    ("[LANE 2 — VD: BACKEND & TÍCH HỢP]",
                                                            LANE_X[2], LANE_W, "#7030a0", "#f6f0fb"),
 ]
 LANE_COLOR = {0: "#1f4e78", 1: "#2e75b6", 2: "#7030a0"}  # màu viền node khớp với lane
@@ -1322,7 +1321,7 @@ ANNOT1 = [
     ("BR-02 [Mô tả quy tắc thứ 2].\n[Logic xử lý].",                     "b1", "r"),
 ]
 build(
-    "SƠ ĐỒ BPMN TỔNG QUAN — [TÊN MODULE / LUỒNG NGHIỆP VỤ] (FPT.VN)",
+    "SƠ ĐỒ BPMN TỔNG QUAN — [TÊN MODULE / LUỒNG NGHIỆP VỤ]",
     N1, E1, BACK1, ANNOT1,
     nrows=8,   # = max(row trong N1) + 1
     outfile="diagrams/[tên]_overview_bpmn.svg"

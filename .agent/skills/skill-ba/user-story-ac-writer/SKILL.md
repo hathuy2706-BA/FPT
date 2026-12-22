@@ -20,19 +20,16 @@ description: |
   viết test case kỹ thuật chi tiết (AC ≠ test case), viết Use Case 
   formal (dùng po-usecase-refiner), business rules (dùng 
   business-rule-generator).
-author: Phúc NT @ BA Zone
-source: https://github.com/ba-zone
 ---
 
 # User Story & Acceptance Criteria Writer
-> by **Phúc NT** — BA Zone & Digital School
+> Chuẩn viết User Story & Acceptance Criteria (INVEST + Given-When-Then)
 
 ## Mục đích
 Skill này giúp BA/PO viết User Story và Acceptance Criteria đạt chuẩn 
 chất lượng cao, sẵn sàng cho dev estimate và QA viết test case.
 
-Được phát triển bởi **Phúc NT** trong khuôn khổ chương trình đào tạo 
-**Digital School** của **BA Zone** — cộng đồng BA/PO Việt Nam.
+Hỗ trợ BA/PO chuẩn hóa User Story và Acceptance Criteria trước khi bàn giao kỹ thuật.
 
 ## Workflow chuẩn
 
@@ -115,7 +112,7 @@ Trình bày theo format:
 
 ## Anti-patterns - KHÔNG làm những điều sau
 
-❌ **Persona generic**: "As a user" → ✅ "As a học viên Digital School 
+❌ **Persona generic**: "As a user" → ✅ "As a học viên EdTech Platform 
    đã đăng ký khóa học và xác thực email"
    
 ❌ **Goal vague**: "I want to manage profile" → ✅ "I want to update 
@@ -156,9 +153,9 @@ Pattern split phổ biến:
 - `templates/user-story-template.md` - template trống điền vào
 - `templates/ac-template.md` - template AC chuẩn Gherkin
 - `references/invest-criteria.md` - giải thích sâu INVEST
-- `references/examples.md` - 7 ví dụ mẫu cho EdTech & Digital School
+- `references/examples.md` - 7 ví dụ mẫu cho EdTech & EdTech Platform
 - `checklists/quality-checklist.md` - checklist self-review trước khi xuất
 
 ---
-*Skill được phát triển bởi Phúc NT · BA Zone · Digital School*  
+*Chuẩn thực hành User Story & Acceptance Criteria*  
 *Vui lòng giữ nguyên attribution khi chia sẻ hoặc fork repo này.*

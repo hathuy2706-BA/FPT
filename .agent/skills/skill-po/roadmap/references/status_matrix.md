@@ -1,4 +1,4 @@
-# MA TRẬN 8 MỐC TRẠNG THÁI & MÀU SẮC CHUẨN FPT TELECOM (ROADMAP ENGINE)
+# MA TRẬN 8 MỐC TRẠNG THÁI & MÀU SẮC CHUẨN (ROADMAP ENGINE)
 
 Tài liệu quy chuẩn dành cho **Product Owner (PO)**, **Tech Lead** và **Scrum Master** khi thiết lập và quản trị tiến độ trên Product Roadmap Google Sheets.
 
@@ -10,7 +10,7 @@ Tài liệu quy chuẩn dành cho **Product Owner (PO)**, **Tech Lead** và **Sc
 |:---:|:---|:---:|:---:|:---:|:---:|:---:|:---|
 | **0** | **Pending / On Hold** | `0%` | `#F3F4F6` (Xám nhạt) | `#9CA3AF` (Xám trung bình) | `#6B7280` | ⏸️ | Tạm hoãn, chờ làm rõ yêu cầu từ Business / Stakeholders |
 | **1** | **Chưa tiếp nhận** | `12.5%` | `#F1F5F9` (Xám phấn nhạt) | `#94A3B8` (Xám Slate) | `#475569` | ⚪ | Đầu mục mới ghi nhận vào Backlog, chưa gán Sprint |
-| **2** | **Đã tiếp nhận yêu cầu** | `25.0%` | `#DBEAFE` (Xanh baby dịu) | `#3B82F6` (Xanh dương FPT) | `#1D4ED8` | 🔵 | PO đã tiếp nhận, đưa vào danh sách phân tích của Quý |
+| **2** | **Đã tiếp nhận yêu cầu** | `25.0%` | `#DBEAFE` (Xanh baby dịu) | `#3B82F6` (Xanh dương) | `#1D4ED8` | 🔵 | PO đã tiếp nhận, đưa vào danh sách phân tích của Quý |
 | **3** | **Đang phân tích / Document** | `37.5%` | `#FFEDD5` (Cam đào dịu mắt) | `#F97316` (Cam rực rỡ) | `#C2410C` | 🟠 | BA đang viết URD / BRD / SRS, thiết kế UI/UX luồng |
 | **4** | **Transfer DEV / PO reviewed** | `50.0%` | `#FEE2E2` (Hồng đào Pastel) | `#EF4444` (Đỏ cam rực rỡ) | `#941F10` | 🔴 | PO đã review URD, bàn giao requirement và kickoff cùng DEV |
 | **5** | **DEV In Progress** | `62.5%` | `#FEF9C3` (Vàng bơ phấn dịu) | `#EAB308` (Vàng nghệ đậm) | `#A16207` | 🟡 | Đội ngũ lập trình đang triển khai code frontend / backend / API |

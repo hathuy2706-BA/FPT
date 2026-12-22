@@ -1,14 +1,14 @@
 ---
 name: skill-ba
-description: Bộ kỹ năng toàn diện dành cho Business Analyst (BA) chuyên nghiệp tại FPT Telecom. Hợp nhất các năng lực cốt lõi: Khám phá & Đặc tả yêu cầu (URD/SRS/BRD), Viết User Story & Acceptance Criteria chuẩn INVEST/Gherkin, Thiết kế sơ đồ luồng nghiệp vụ chuẩn nền trắng (Flowchart, BPMN, Sequence), và Xuất sơ đồ sang Figma board (figma-bpmn-exporter).
+description: Bộ kỹ năng toàn diện dành cho Business Analyst (BA) chuyên nghiệp. Hợp nhất các năng lực cốt lõi: Khám phá & Đặc tả yêu cầu (URD/SRS/BRD), Viết User Story & Acceptance Criteria chuẩn INVEST/Gherkin, Thiết kế sơ đồ luồng nghiệp vụ chuẩn nền trắng (Flowchart, BPMN, Sequence), Đặc tả phân quyền, Đặc tả API & Payload, và Xuất sơ đồ sang công cụ thiết kế.
 ---
 
 # BỘ KỸ NĂNG BUSINESS ANALYST (SKILL-BA)
 
-> **Mã hiệu vai trò**: `BA-CORE-FTEL`  
-> **Dự án**: Hệ sinh thái FPT Telecom (fpt.vn, CRM, Billing, Customer Portal)  
-> **Font chuẩn tài liệu**: `Times New Roman` (Tiêu chuẩn hành chính FPT)  
-> **Bộ nhận diện chuẩn**: 3 màu logo FPT (Xanh dương `#0054A6` · Cam `#F26522` · Xanh lá `#009E49`)
+> **Mã hiệu vai trò**: `BA-CORE`  
+> **Phạm vi áp dụng**: Hệ thống nghiệp vụ doanh nghiệp, thương mại điện tử & cổng dịch vụ  
+> **Font chuẩn tài liệu**: `Times New Roman`  
+> **Bộ nhận diện chuẩn**: 3 màu chủ đạo (Xanh dương `#0054A6` · Cam `#F26522` · Xanh lá `#009E49`)
 
 ---
 
@@ -79,19 +79,19 @@ skill-ba/
 ### Bước 0: Khai Thác Yêu Cầu Đầu Vào (`product-discovery` — `ask-why-ba`)
 - **Tài liệu hướng dẫn**: [`product-discovery/SKILL.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/product-discovery/SKILL.md)
 - **Khi nào dùng**: Yêu cầu từ stakeholder còn mơ hồ, có dấu hiệu *Solution Bias*, hoặc cần rà soát đủ 5 tầng BABOK + bảng Known/Unknown trước khi viết URD/PRD.
-- **Nguyên tắc**: Chỉ làm khâu Discovery/Elicitation (3–5 câu hỏi/lượt), không tự sinh BRD/URD hay ghi đè template FPT.
+- **Nguyên tắc**: Chỉ làm khâu Discovery/Elicitation (3–5 câu hỏi/lượt), không tự sinh BRD/URD hay ghi đè template chuẩn.
 
 ### Bước 1 (Bổ trợ kỹ thuật IT BA): Phân Tích Chuyên Sâu, Impact & Spec Audit (`ba-it`)
 - **Tài liệu hướng dẫn**: [`ba-it/SKILL.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/ba-it/SKILL.md)
-- **Khi nào dùng**: Cần lập **Decision Table**, **State Transition Matrix**, **Data Dictionary**, **Cross-System API Field Mapping**, **Đặc tả chi tiết API Song Song (`Request | Response` động theo depth JSON & xuất Google Sheets qua `08_api_spec_sbs.md`)**, phát hiện `[CODE-DRIFT]`, đánh giá tác động **Change Request 6 chiều**, kiểm định spec qua **3-Lens Adversarial Audit**, đặc tả **AI/LLM feature**, hoặc chạy `scripts/check_traceability.py --strict` / `scripts/financial_case_calc.py` / `scripts/gsheets_sbs_api_builder.py`.
+- **Khi nào dùng**: Cần lập **Decision Table**, **State Transition Matrix**, **Data Dictionary**, **Cross-System API Field Mapping**, **Đặc tả chi tiết API Song Song (`Request | Response` động theo depth JSON via `08_api_spec_sbs.md`)**, phát hiện `[CODE-DRIFT]`, đánh giá tác động **Change Request 6 chiều**, kiểm định spec qua **3-Lens Adversarial Audit**, đặc tả **AI/LLM feature**, hoặc chạy `scripts/check_traceability.py --strict` / `scripts/financial_case_calc.py` / `scripts/gsheets_sbs_api_builder.py`.
 - **Nguyên tắc cô lập**: Không thay thế template `.doc`/`.docx` của `ba-senior`, `diagram-drawer`, `user-story-ac-writer`, `skill-po`, `skill-qc`.
 
-### Bước 2: Khám Phá Bài Toán & Đặc Tả Nghiệp Vụ Chuẩn FPT (`ba-senior`)
+### Bước 2: Khám Phá Bài Toán & Đặc Tả Nghiệp Vụ Chuẩn (`ba-senior`)
 - **Tài liệu hướng dẫn**: [`ba-senior/SKILL.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/ba-senior/SKILL.md)
 - **Nội dung thực thi**:
   - Khám phá vấn đề kinh doanh thực sự (Root Cause), không chỉ nghe theo yêu cầu bề nổi.
-  - Viết tài liệu URD (User Requirements Document) chuẩn hành chính FPT:
-    - Bìa chuẩn logo FPT Telecom dạng base64 `docs/images/logoftel.png`.
+  - Viết tài liệu URD (User Requirements Document) theo template chuẩn:
+    - Bìa chuẩn kèm logo nhúng dạng base64 từ đường dẫn cấu hình của dự án.
     - Đánh số quy tắc nghiệp vụ: Bắt đầu mỗi phân hệ/tính năng mới là reset từ `BR-01`, `BR-02` (Tuân thủ User Rule 23).
     - Toàn bộ nội dung sử dụng font `Times New Roman` (Tiêu đề 1 size 16 Bold, Tiêu đề 2 size 15 Bold, Tiêu đề 3 size 14 Bold, Nội dung size 13 Regular) theo User Rule 19.
     - Cố định bảng và mục lục trong sườn tài liệu, không tràn viền (User Rule 21).
@@ -100,7 +100,7 @@ skill-ba/
 - **Tài liệu hướng dẫn**: [`diagram-drawer/SKILL.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/diagram-drawer/SKILL.md)
 - **Quy chuẩn bắt buộc (User Rule 16)**:
   - Tất cả các sơ đồ (Flowchart, BPMN 2.0, Sequence Diagram, State Machine) **bắt buộc phải sử dụng nền trắng (White background)**.
-  - Phân định rõ các Swimlane (Khách hàng, Frontend fpt.vn, Backend API, CRM, Billing, Cổng thanh toán).
+  - Phân định rõ các Swimlane (Khách hàng, Frontend, Backend API, Hệ thống nghiệp vụ liên quan, Cổng thanh toán).
 
 ### Bước 4: Viết User Story & Acceptance Criteria (`user-story-ac-writer`)
 - **Tài liệu hướng dẫn**: [`user-story-ac-writer/SKILL.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/user-story-ac-writer/SKILL.md)
@@ -117,7 +117,7 @@ skill-ba/
 ### Bổ Trợ Chuyên Đề: Thiết Kế & Đặc Tả Phân Quyền Hệ Thống (`role-permission`)
 - **Tài liệu hướng dẫn**: [`role-permission/SKILL.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/role-permission/SKILL.md)
 - **Khi nào dùng**: Cần chọn mô hình phân quyền (RBAC, ABAC, ReBAC, PBAC, SoD, PAM/JIT, OAuth2 Scopes), thiết kế ma trận `Role × Permission`, tách `Data Scope` theo Shop/Đơn vị/Tenant, đặc tả hành vi UI/API & SoD, hoặc chuẩn hóa đặc tả phân quyền trước khi đưa vào URD/PRD/User Story.
-- **Tham chiếu chuẩn**: [`references/access-control-models.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/role-permission/references/access-control-models.md) & [`references/ict-app-inventory-case-study.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/role-permission/references/ict-app-inventory-case-study.md).
+- **Tham chiếu chuẩn**: [`references/access-control-models.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/role-permission/references/access-control-models.md) & [`references/hybrid-rbac-case-study.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/role-permission/references/hybrid-rbac-case-study.md).
 
 ### Bổ Trợ Chuyên Đề: Đặc Tả API & Payload Chuẩn BA (`api-spec`)
 - **Tài liệu hướng dẫn**: [`api-spec/SKILL.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/api-spec/SKILL.md)

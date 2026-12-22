@@ -45,13 +45,13 @@ Khi user yêu cầu đưa sơ đồ BPMN lên Figma board để lưu trữ/chia 
 - Với URD HTML-based: copy toàn bộ HTML shell từ `templates/urd-template.md` — **không tự chế CSS**.
 
 #### 2. Trang bìa (Cover Page) — chuẩn URD
-- **Logo FPT Telecom**: Nhúng dạng `base64 Data URI` — không dùng đường dẫn tương đối để tránh broken link. Kích thước chuẩn **4cm × 1.4cm**, đặt **góc trái trên** (dùng đơn vị `cm` để in đúng).
+- **Logo**: Nhúng dạng `base64 Data URI` — không dùng đường dẫn tương đối để tránh broken link. Kích thước chuẩn **4cm × 1.4cm**, đặt **góc trái trên** (dùng đơn vị `cm` để in đúng).
   ```bash
-  python3 -c "import base64; print('data:image/png;base64,'+base64.b64encode(open('docs/images/logoftel.png','rb').read()).decode())"
+  python3 -c "import base64; print('data:image/png;base64,'+base64.b64encode(open('<đường_dẫn_logo.png>','rb').read()).decode())"
   ```
 - **Badge phân loại** `LƯU HÀNH NỘI BỘ` ở góc phải trên; dòng **Phân loại** (Internal Use Only) trong bảng meta.
-- **Người lập**: tên cụ thể + vai trò (VD: ThuyTT104 · Business Analyst) — không ghi chức danh chung; **BỎ dòng "Dự án"**.
-- Bảng meta gồm: Mã hiệu, **Phiên bản**, **Trạng thái** (Draft/In Review/Approved), Người lập, Ngày lập, Ngày cập nhật, Phân loại; kèm **Kênh áp dụng** + **footer bản quyền** © FPT Telecom.
+- **Người lập**: tên cụ thể + vai trò (VD: `<Họ tên> · Business Analyst`) — không ghi chức danh chung; **BỎ dòng "Dự án"**.
+- Bảng meta gồm: Mã hiệu, **Phiên bản**, **Trạng thái** (Draft/In Review/Approved), Người lập, Ngày lập, Ngày cập nhật, Phân loại; kèm **Kênh áp dụng** + **footer bản quyền**.
 - **⚠️ Đồng bộ phiên bản**: số Phiên bản trên bìa phải = phiên bản mới nhất trong Revision History.
 - **Phê duyệt tài liệu**: ngay sau bìa có bảng **PHÊ DUYỆT (Sign-off)** — Người lập / Người rà soát / Người phê duyệt (Vai trò · Họ tên · Chức danh · Ngày · Chữ ký).
 
@@ -87,7 +87,7 @@ Khi user yêu cầu đưa sơ đồ BPMN lên Figma board để lưu trữ/chia 
 #### 5. Nội dung luồng nghiệp vụ (usecase-table)
 - Gồm đầy đủ: Pre-conditions → Luồng chính (Step-by-Step) → Post-conditions → Luồng thay thế/Ngoại lệ (Alt)
 - Mỗi **Alt** phải nêu: điều kiện xảy ra + message chính xác + KH làm gì tiếp theo
-- **Cấu hình động, không hardcode**: mọi ngưỡng (giá, **biểu phí**, **giới hạn số lượng**, **phương thức thanh toán/PTTT**, bậc dịch vụ...) ghi rõ **do QLCS / Product Hub khai báo** và FE chỉ render theo dữ liệu trả về.
+- **Cấu hình động, không hardcode**: mọi ngưỡng (giá, **biểu phí**, **giới hạn số lượng**, **phương thức thanh toán/PTTT**, bậc dịch vụ...) ghi rõ **do hệ thống cấu hình chính sách khai báo** và FE chỉ render theo dữ liệu trả về.
 - **Không bịa ưu đãi/khuyến mãi**: chỉ mô tả chương trình (miễn phí lắp đặt, tặng cước...) khi thực tế đang áp dụng; nếu chưa có → nêu phí/điều kiện theo biểu phí chuẩn.
 
 #### 6. Edge Cases & Error Messages
@@ -283,58 +283,58 @@ A senior BA doesn’t stop at delivery.
 
 ## 11. Case Studies & Real-world Workflows
 
-Dưới đây là hai luồng nghiệp vụ thực tế trong hệ thống FPT/FTEL để BA tham khảo và áp dụng tư duy phân tích hệ thống phức tạp.
+Dưới đây là hai mô hình luồng nghiệp vụ mẫu để BA tham khảo và áp dụng tư duy phân tích hệ thống phức tạp.
 
-### Case Study 1: Luồng Bán Hàng TikTok Shop (Cross-functional Flow)
-Luồng này mô tả sự phối hợp vận hành và tự động hóa giữa nhiều bộ phận và hệ thống khi bán hàng qua sàn TMĐT TikTok Shop.
+### Case Study 1: Luồng Bán Hàng Đa Kênh / Sàn TMĐT (Cross-functional Flow)
+Luồng này mô tả sự phối hợp vận hành và tự động hóa giữa nhiều bộ phận và hệ thống khi bán hàng qua kênh đối tác / sàn TMĐT.
 
 #### Các bộ phận và vai trò (Swimlanes):
-- **PO (FES)**: Thực hiện các thiết lập ban đầu trên sàn TMĐT & Vendor (Tạo tài khoản/hồ sơ nhà bán, khai báo phạm vi bán hàng, phương thức thanh toán, phương thức giao hàng/đối tác vận chuyển, khai báo hợp đồng tại Vendor và khai báo sản phẩm). Cuối luồng, PO theo dõi các báo cáo giám sát (tồn kho, ví nhà bán, hoàn trả, bảng kê đối soát...).
-- **MKT**: Khai báo chính sách giá (Inside và sàn), ban hành & khai báo mã phiếu mua hàng (PMH) dịch vụ, các chương trình ưu đãi/voucher trên sàn và hoàn tất khai báo sản phẩm trên sàn & FTEL.
-- **Khách hàng**: Thực hiện tạo đơn hàng và thanh toán trực tuyến trên TikTok Shop (Trạng thái đơn hàng: *Đã đặt hàng - Chờ xác nhận*).
-- **DVKH CN / FES**:
+- **Product Owner (PO)**: Thực hiện các thiết lập ban đầu trên kênh bán & hệ thống nhà cung cấp (Tạo hồ sơ nhà bán, khai báo phạm vi bán hàng, phương thức thanh toán, phương thức giao hàng/đối tác vận chuyển, khai báo hợp đồng và danh mục sản phẩm). Cuối luồng, PO theo dõi các báo cáo giám sát (tồn kho, ví nhà bán, hoàn trả, bảng kê đối soát...).
+- **Marketing (MKT)**: Khai báo chính sách giá, ban hành & khai báo mã khuyến mãi/voucher và hoàn tất khai báo sản phẩm trên các kênh.
+- **Khách hàng**: Thực hiện tạo đơn hàng và thanh toán trực tuyến trên kênh bán (Trạng thái đơn hàng: *Đã đặt hàng - Chờ xác nhận*).
+- **Chăm sóc khách hàng (CSKH / Vận hành)**:
   - Đối với đơn hàng tự động: Hệ thống xử lý đồng bộ.
-  - Đối với đơn hàng thủ công: FES tiếp nhận đơn hàng trên sàn và DVKH tạo đơn hàng trên FTEL qua SalesClub/SOF/Bán hàng (Loại đơn: Bán mới/Bán thêm).
+  - Đối với đơn hàng thủ công: Bộ phận vận hành tiếp nhận đơn hàng và tạo đơn trên hệ thống quản lý đơn hàng (Loại đơn: Bán mới/Bán thêm).
   - Tiếp nhận và xử lý yêu cầu hoàn trả, hủy đơn hàng, bảo hành từ khách hàng.
 - **Hệ thống (Tự động hóa cốt lõi)**:
-  - Tự động tạo đơn hàng trên FTEL, xác nhận đơn hàng và cập nhật trạng thái *Đang chuẩn bị*.
-  - Đồng bộ đơn hàng TMĐT về hệ thống SPF (Trạng thái đơn hàng SPF: *Đã tạo tạm*, Trạng thái trên sàn: *Đang vận chuyển*).
-  - Tạo đơn hàng Vendor (Trạng thái: *Đã đặt hàng*).
-  - Tự động tạo phiếu giao dịch thiết bị ("Bán thiết bị") và tự động tạo phiếu thi công giao kỹ thuật viên.
-  - Tự động xác nhận thanh toán & gạch nợ khi đơn hàng trên sàn chuyển sang trạng thái *Hoàn thành*.
-  - Tự động nhập cọc khi đơn hàng ở trạng thái *Đã thanh toán* (đảm bảo ghi nhận đúng hồ sơ thu hộ).
-  - Tự động duyệt hợp đồng khi thỏa mãn các điều kiện: *Đã nộp tiền*, *Nhập cọc HĐ thành công*, *Đủ hồ sơ thông tin KH*, *Đã ký HĐ/PLAP*.
-  - Tự động phát hành hóa đơn và quản lý doanh thu - công nợ, đối soát với nhà cung cấp (Vendor) và hoàn ứng vật tư inside.
-- **Kỹ thuật viên (KTV TIN/PNC)**: Tiếp nhận thiết bị, thực hiện giao hàng, triển khai lắp đặt cho khách hàng và cập nhật hoàn tất phiếu thi công.
+  - Tự động tạo đơn hàng trên hệ thống nội bộ, xác nhận đơn hàng và cập nhật trạng thái *Đang chuẩn bị*.
+  - Đồng bộ đơn hàng về hệ thống quản lý đơn hàng tập trung (*Đã tạo tạm* / *Đang vận chuyển*).
+  - Tạo đơn hàng nhà cung cấp (Trạng thái: *Đã đặt hàng*).
+  - Tự động tạo phiếu xuất thiết bị và tự động tạo phiếu triển khai giao kỹ thuật viên.
+  - Tự động xác nhận thanh toán & gạch nợ khi đơn hàng chuyển sang trạng thái *Hoàn thành*.
+  - Tự động ghi nhận tiền đặt cọc khi đơn hàng ở trạng thái *Đã thanh toán*.
+  - Tự động duyệt hợp đồng khi thỏa mãn các điều kiện: *Đã nộp tiền*, *Ghi nhận cọc thành công*, *Đủ hồ sơ thông tin KH*, *Đã ký hợp đồng*.
+  - Tự động phát hành hóa đơn và quản lý doanh thu - công nợ, đối soát với nhà cung cấp và hoàn ứng vật tư.
+- **Kỹ thuật viên (KTV)**: Tiếp nhận thiết bị, thực hiện giao hàng, triển khai lắp đặt cho khách hàng và cập nhật hoàn tất phiếu triển khai.
 
 ---
 
-### Case Study 2: Luồng Tìm Kiếm Sản Phẩm & Kiểm Tra Bảo Hành Theo IMEI (Sequence Diagram)
-Luồng này mô tả sự tương tác chi tiết giữa các hệ thống Front-end, Back-end và các dịch vụ bổ trợ để xử lý tìm kiếm sản phẩm hoặc đề xuất gói bảo hành dựa trên số IMEI của thiết bị.
+### Case Study 2: Luồng Tìm Kiếm Sản Phẩm & Kiểm Tra Điều Kiện Theo Mã Thiết Bị (Sequence Diagram)
+Luồng này mô tả sự tương tác chi tiết giữa các hệ thống Front-end, Back-end và các dịch vụ bổ trợ để xử lý tìm kiếm sản phẩm hoặc đề xuất gói dịch vụ kèm theo dựa trên mã định danh thiết bị (Serial/IMEI).
 
 #### Các thành phần tham gia:
-- **FE RSA**: Giao diện Front-end tương tác với người dùng.
-- **BE RSA**: Back-end xử lý logic nghiệp vụ trung gian.
-- **PIM (Product Information Management)**: Quản lý thông tin sản phẩm và SKU.
-- **Bảo hành APP & Bảo hành Core**: Hệ thống quản lý thông tin và điều kiện bảo hành.
-- **OMS (Order Management System)**: Quản lý đơn hàng và thông tin xuất bán của thiết bị.
+- **Frontend (FE)**: Giao diện tương tác với người dùng.
+- **Backend API (BE)**: Tầng xử lý logic nghiệp vụ trung gian.
+- **Catalog Service**: Quản lý thông tin sản phẩm và mã hàng hóa (SKU).
+- **Service Platform & Core Service**: Hệ thống quản lý thông tin và điều kiện dịch vụ đi kèm.
+- **Order Service**: Quản lý đơn hàng và thông tin xuất bán của thiết bị.
 
 #### Kịch bản 1: Tìm kiếm sản phẩm thông thường
 1. Người dùng nhập sản phẩm cần tìm trên FE.
-2. FE gọi API `search SP` đến BE, BE chuyển tiếp yêu cầu đến PIM.
-3. PIM thực hiện kiểm tra nội bộ xem sản phẩm có thuộc danh mục bảo hành hay không.
-4. Nếu đúng, PIM gọi API `search SP` đến hệ thống Bảo hành APP -> Bảo hành Core để lấy thông tin gói bảo hành tương ứng.
-5. Thông tin gói bảo hành (Giá, thời gian bảo hành, nhà cung cấp) được trả ngược lại từ Bảo hành Core -> Bảo hành APP -> PIM -> BE -> FE để hiển thị cho người dùng.
+2. FE gọi API tìm kiếm sản phẩm đến BE, BE chuyển tiếp yêu cầu đến Catalog Service.
+3. Catalog Service kiểm tra xem sản phẩm có thuộc danh mục áp dụng dịch vụ kèm theo hay không.
+4. Nếu đúng, Catalog Service gọi API sang Service Platform -> Core Service để lấy thông tin gói dịch vụ tương ứng.
+5. Thông tin gói dịch vụ (Giá, thời hạn, điều kiện) được trả ngược lại qua BE -> FE để hiển thị cho người dùng.
 
-#### Kịch bản 2: Kiểm tra bảo hành và đề xuất gói bảo hành theo IMEI
-1. Người dùng nhập số IMEI của thiết bị trên FE.
-2. FE gọi API `search SP by imei` đến BE, BE chuyển tiếp yêu cầu đến PIM.
-3. PIM truy vấn SKU tương ứng với số IMEI đó (self-call) và trả thông tin SKU về BE.
-4. BE gọi API đến OMS để lấy thông tin **ngày xuất bán** của số IMEI này. OMS trả về ngày xuất bán.
-5. BE tự thực hiện kiểm tra so sánh ngày xuất bán với mốc **7 ngày**:
-   - **Trường hợp > 7 ngày**: BE trả về lỗi ngay lập tức (return error) cho FE hiển thị cho khách hàng (không đủ điều kiện mua gói bảo hành).
-   - **Trường hợp < 7 ngày**: BE gọi API `suggest gói bảo hành` đến Bảo hành APP -> Bảo hành Core để lấy danh sách gói bảo hành phù hợp.
-6. Danh sách gói bảo hành được gửi trả về từ Bảo hành Core -> Bảo hành APP -> PIM (để tích hợp thông tin imei) -> BE -> FE hiển thị cho người dùng lựa chọn mua kèm.
+#### Kịch bản 2: Kiểm tra điều kiện và đề xuất gói dịch vụ theo mã định danh thiết bị
+1. Người dùng nhập mã định danh thiết bị trên FE.
+2. FE gọi API kiểm tra theo mã thiết bị đến BE, BE chuyển tiếp yêu cầu đến Catalog Service.
+3. Catalog Service truy vấn SKU tương ứng với mã định danh đó và trả thông tin SKU về BE.
+4. BE gọi API đến Order Service để lấy thông tin **ngày xuất bán** của thiết bị này.
+5. BE thực hiện kiểm tra so sánh ngày xuất bán với mốc quy định (VD: **7 ngày**):
+   - **Trường hợp > 7 ngày**: BE trả về lỗi ngay lập tức cho FE hiển thị cho khách hàng (không đủ điều kiện mua gói bổ sung).
+   - **Trường hợp <= 7 ngày**: BE gọi API lấy danh sách gói dịch vụ phù hợp từ Service Platform -> Core Service.
+6. Danh sách gói phù hợp được gửi trả về FE để hiển thị cho người dùng lựa chọn mua kèm.
 
 ## How to work with the user
 - If the user is unclear → guide discovery

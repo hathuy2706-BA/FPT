@@ -1,6 +1,6 @@
 # TỔNG HỢP CÁC MÔ HÌNH & LOẠI PHÂN QUYỀN HỆ THỐNG CHUẨN QUỐC TẾ (ENTERPRISE ACCESS CONTROL)
 
-> Tài liệu này tổng hợp các mô hình phân quyền (Access Control Models), cơ chế thực thi (Enforcement Mechanisms) và chuẩn vận hành (Governance/IAM) đang được áp dụng tại các hệ thống lớn, đối chiếu theo các tiêu chuẩn chính thức của **NIST**, **TCSEC**, **OWASP**, **IETF OAuth 2.0** và kiến trúc của các nền tảng lớn (**AWS IAM, Google Zanzibar/Cloud IAM, Microsoft Entra ID, Salesforce, SAP, Keycloak, OPA, AWS Cedar**).
+> Tài liệu này tổng hợp các mô hình phân quyền (Access Control Models), cơ chế thực thi (Enforcement Mechanisms) và chuẩn vận hành (Governance/IAM) đối chiếu theo các tiêu chuẩn mở quốc tế (**NIST**, **TCSEC**, **OWASP**, **IETF OAuth 2.0**, **ANSI/INCITS 359**).
 
 ---
 
@@ -21,20 +21,20 @@
 - **Cơ chế**: Chủ sở hữu tài nguyên (Owner) toàn quyền quyết định ai được truy cập tài nguyên đó và với quyền gì (Đọc/Ghi/Thực thi).
 - **Ưu điểm**: Linh hoạt tối đa cho người dùng cuối (VD: tự chia sẻ file/thư mục cá nhân).
 - **Nhược điểm**: Dễ mất kiểm soát quyền lan rộng (*permission sprawl*), khó kiểm toán tập trung, rủi ro lộ dữ liệu nếu user chia sẻ nhầm.
-- **Ứng dụng thực tế**: Hệ điều hành (Linux/Windows file system), chia sẻ tài liệu cá nhân.
+- **Ứng dụng thực tế**: Hệ điều hành (hệ thống tệp POSIX/NTFS), chia sẻ tài liệu cá nhân.
 
 ### 1.2. MAC — Mandatory Access Control (Kiểm soát truy cập bắt buộc)
 - **Chuẩn tham chiếu**: TCSEC ("Orange Book"), mô hình toán học **Bell-LaPadula** (bảo mật: *no read up, no write down*), **Biba** (toàn vẹn: *no read down, no write up*), nguyên tắc **Tranquility** (*Strong/Weak*), NIST SP 800-53 (AC-3).
 - **Cơ chế**: Quyền truy cập do **cơ quan/chính sách trung tâm** cưỡng chế bằng nhãn bảo mật (*Security Labels/Clearance*: Public, Confidential, Secret, Top Secret). Chủ sở hữu dữ liệu **không thể tự ý thay đổi** quyền chia sẻ.
 - **Ưu điểm**: Độ an toàn cao nhất, chống rò rỉ dữ liệu có hệ thống.
 - **Nhược điểm**: Cứng nhắc, chi phí quản trị và gán nhãn dữ liệu rất cao.
-- **Ứng dụng thực tế**: Quốc phòng, tình báo, hệ điều hành bảo mật cao (**SELinux**), hệ thống phân loại dữ liệu mật cấp chính phủ.
+- **Ứng dụng thực tế**: Quốc phòng, tình báo, hệ điều hành bảo mật cao, hệ thống phân loại dữ liệu mật cấp chính phủ.
 
 ### 1.3. ACL — Access Control List (Danh sách kiểm soát truy cập)
 - **Cơ chế**: Là cấu trúc dữ liệu gắn trực tiếp lên từng đối tượng tài nguyên (file, bảng, bản ghi, API route), liệt kê tường minh cặp `(Subject/User/Group → Allowed Operations)`.
 - **Ưu điểm**: Dễ hiểu ở mức thấp, kiểm tra trực tiếp trên tài nguyên.
 - **Nhược điểm**: Khó bảo trì khi số lượng user và resource lên đến hàng triệu; khó trả lời câu hỏi *"User A hiện có quyền trên những tài nguyên nào?"*.
-- **Ứng dụng thực tế**: Network Firewall / Router ACL, POSIX/NTFS ACL, S3 Bucket ACL (đang được AWS khuyến nghị chuyển sang Policy-based).
+- **Ứng dụng thực tế**: Firewall / Router ACL, hệ thống tệp ACL, Object Storage ACL.
 
 ---
 
@@ -50,23 +50,23 @@
   4. **Dynamic Separation of Duty (`DSD` / `RBAC3`)**: Cấm kích hoạt đồng thời các Role xung đột trong cùng 1 **Session**.
 - **Ưu điểm**: Khớp tự nhiên với cơ cấu tổ chức doanh nghiệp, dễ kiểm toán tuân thủ (SOX, ISO 27001, PCI-DSS).
 - **Nhược điểm**: Dễ gặp hiện tượng **Role Explosion (Bùng nổ Role)** khi phát sinh quá nhiều biến thể quyền theo chi nhánh, hạn mức, thời gian hoặc ngoại lệ cá nhân.
-- **Ứng dụng thực tế**: Hầu hết hệ thống ERP, CRM, Back-office doanh nghiệp, Kubernetes RBAC, App nội bộ (như App Inventory ICT của FRT).
+- **Ứng dụng thực tế**: Hệ thống quản trị nguồn lực, quản lý khách hàng, Back-office doanh nghiệp, hệ thống điều phối hạ tầng và ứng dụng nội bộ đa đơn vị.
 
 ### 2.2. ABAC — Attribute-Based Access Control (Phân quyền theo Thuộc tính)
 - **Chuẩn tham chiếu**: **NIST SP 800-162** (*Guide to Attribute Based Access Control*), **OASIS XACML**.
 - **Cơ chế**: Quyết định truy cập được tính toán động tại thời điểm yêu cầu (real-time) dựa trên tổ hợp 4 nhóm thuộc tính (*Subject, Resource, Action, Environment*), trả về 1 trong 4 kết quả chuẩn XACML (**`Permit`**, **`Deny`**, **`NotApplicable`**, **`Indeterminate`**) thông qua các Combining Algorithms (như `Deny-Unless-Permit`, `Deny-Overrides`), và có thể kèm **`Obligations`** (bắt buộc PEP thực thi) hoặc **`Advice`** (khuyến nghị).
 - **Ưu điểm**: Cực kỳ linh hoạt và chi tiết (*fine-grained*), giải quyết triệt để bài toán *Role Explosion* và phân quyền theo ngữ cảnh/dữ liệu (*Row-Level Security / Data Scope*).
 - **Nhược điểm**: Khó trực quan hóa toàn cục ("Ai xem được cái gì?"), cần chuẩn hóa dữ liệu thuộc tính từ nhiều nguồn (HR, MDM, Asset).
-- **Ứng dụng thực tế**: AWS IAM Conditions, Google Cloud IAM Conditions, Microsoft Entra Conditional Access, hệ thống Zero Trust.
+- **Ứng dụng thực tế**: Nền tảng Cloud IAM phân quyền theo điều kiện động, hệ thống truy cập có điều kiện và kiến trúc Zero Trust.
 
 ### 2.3. PBAC — Policy-Based Access Control (Phân quyền dựa trên Chính sách / Policy-as-Code)
 - **Cơ chế**: Một bước tiến hóa triển khai của ABAC, trong đó toàn bộ quy tắc phân quyền được viết thành **chính sách khai báo độc lập (Policy-as-Code)** tách khỏi mã nguồn ứng dụng, đánh giá tập trung bởi **PDP (Policy Decision Point)** thông qua **PEP (Policy Enforcement Point)**.
-- **Công cụ chuẩn công nghiệp**: **Open Policy Agent (OPA / ngôn ngữ Rego)**, **AWS Cedar** (hỗ trợ `permit`/`forbid`, `when`/`unless`, phân cấp `in`, `Template-linked policies` và kiểm chứng toán học *automated reasoning*), **Cerbos**.
+- **Công cụ chuẩn công nghiệp**: Policy Engine khai báo tập trung hỗ trợ đánh giá quy tắc tách biệt khỏi mã nguồn ứng dụng (Policy-as-Code, kiểm chứng toán học *automated reasoning*).
 - **Ưu điểm**: Tập trung hóa logic phân quyền cho nhiều microservices; dễ review như code (Git PR, unit test policy); chứng minh hình thức không hở quyền.
 - **Nhược điểm**: Tăng độ phức tạp hạ tầng khi phải đồng bộ dữ liệu ngữ cảnh vào Policy Engine.
 
 ### 2.4. ReBAC — Relationship-Based Access Control (Phân quyền theo Quan hệ Đồ thị)
-- **Chuẩn tham chiếu**: **Google Zanzibar** (*USENIX ATC '19*), **OpenFGA (CNCF)**, **SpiceDB (AuthZed)**.
+- **Chuẩn tham chiếu**: **Đồ thị quan hệ phân tán (Graph-based Authorization / ReBAC)**.
 - **Cơ chế**: Quyền truy cập được quyết định dựa trên **đồ thị quan hệ (Relationship Graph)** giữa Chủ thể và Tài nguyên thông qua các bộ ba (*relation tuples*): `object#relation@subject`.
 - **Đặc điểm kỹ thuật nổi bật (Zanzibar)**:
   - **Userset Rewrites**: Gồm `_this`, *Computed Userset*, *Tuple-to-Userset (`->`)* cùng 3 phép toán tập hợp: **Union (`OR`)**, **Intersection (`AND`)**, và **Exclusion (`BUT NOT`)**.
@@ -77,7 +77,7 @@
 ### 2.5. TBAC — Task-Based Access Control (Phân quyền theo Tác vụ / Trạng thái Quy trình)
 - **Chuẩn tham chiếu**: **Roshan K. Thomas & Ravi Sandhu**.
 - **Cơ chế**: Quản lý ủy quyền chủ động (*active security*) theo từng bước công việc (*Authorization Steps*), các trạng thái bảo vệ (*Protection States*) và tập người được ủy thác (*Trustee Sets*), tự động cấp và thu hồi quyền khi tác vụ chuyển trạng thái.
-- **Ví dụ thực tế**: Nhân viên chỉ có quyền chỉnh sửa phiếu kiểm kê khi phiếu ở trạng thái `Mở`; khi phiếu chuyển sang `Đã đóng` hoặc `Hoàn tất`, quyền sửa tự động mất.
+- **Ví dụ thực tế**: Nhân viên chỉ có quyền chỉnh sửa chứng từ khi ở trạng thái `Mở`; khi chuyển sang `Đã đóng` hoặc `Hoàn tất`, quyền sửa tự động mất.
 
 ### 2.6. OrBAC — Organization-Based Access Control (Phân quyền theo Cấu trúc Tổ chức)
 - **Chuẩn tham chiếu**: **Anas Abou El Kalam et al.**.
@@ -94,10 +94,10 @@
   - **Claims-Based (`RFC 9068` / JWT / SAML)**: Các cặp key-value đã ký số trong token (`sub`, `scope`, `roles`, `tenant_id`, `acr`, `cnf`) làm đầu vào cho RBAC/ABAC và gắn kết khóa người gửi (*Sender-Constrained Tokens*: **DPoP / mTLS**) theo **RFC 9700**.
 
 ### 3.2. CapBAC — Capability-Based Access Control (Phân quyền theo Token Năng lực)
-- **Cơ chế**: Thay vì kiểm tra danh sách quyền tại server theo danh tính người gọi, hệ thống cấp một **Capability Token không thể giả mạo** chứa sẵn tham chiếu tới tài nguyên + quyền hạn được phép (VD: Pre-signed URL của AWS S3, Macaroons, UCAN). Ai sở hữu token hợp lệ thì được thực hiện đúng hành động ghi trong token cho đến khi hết hạn.
+- **Cơ chế**: Thay vì kiểm tra danh sách quyền tại server theo danh tính người gọi, hệ thống cấp một **Capability Token không thể giả mạo** chứa sẵn tham chiếu tới tài nguyên + quyền hạn được phép (VD: Pre-signed URL, token năng lực có chữ ký). Ai sở hữu token hợp lệ thì được thực hiện đúng hành động ghi trong token cho đến khi hết hạn.
 
 ### 3.3. UMA — User-Managed Access
-- **Chuẩn tham chiếu**: Kantara Initiative UMA 2.0 (mở rộng trên OAuth 2.0), được hỗ trợ trong **Keycloak Authorization Services**.
+- **Chuẩn tham chiếu**: Chuẩn UMA 2.0 (mở rộng trên OAuth 2.0) cho Authorization Server độc lập.
 - **Cơ chế**: Cho phép chính chủ sở hữu tài nguyên quản lý tập trung chính sách chia sẻ dữ liệu của mình cho bên thứ ba thông qua một Authorization Server độc lập.
 
 ---
@@ -131,17 +131,17 @@
 
 ---
 
-## 5. BẢNG SO SÁNH ÁP DỤNG TẠI CÁC HỆ THỐNG LỚN THỰC TẾ
+## 5. BẢNG SO SÁNH CÁC KIẾN TRÚC PHÂN QUYỀN TIÊU BIỂU
 
-| Hệ thống / Nền tảng | Mô hình cốt lõi | Điểm đặc trưng kiến trúc phân quyền | Bài học cho BA |
+| Dạng kiến trúc | Mô hình cốt lõi | Điểm đặc trưng kiến trúc phân quyền | Bài học cho BA |
 | :--- | :--- | :--- | :--- |
-| **AWS IAM & Verified Permissions** | **Hybrid: RBAC + ABAC + PBAC** | Policy JSON gồm `Principal + Action + Resource + Condition` (ABAC); **AWS Cedar** dùng kiểm chứng toán học cho policy ứng dụng. | Tách rõ điều kiện ngữ cảnh (`Condition`) thay vì tạo quá nhiều Role. |
-| **Google Cloud IAM** | **Hierarchical RBAC + IAM Conditions (ABAC)** | Thừa kế quyền theo cây tài nguyên `Organization → Folder → Project → Resource`; hỗ trợ điều kiện hết hạn tạm thời (JIT). | Thiết kế cây đơn vị kế thừa giúp giảm công gán quyền từng cấp. |
-| **Google Drive / YouTube / GitHub** | **ReBAC (Zanzibar / OpenFGA)** | Mô hình hóa quyền thành đồ thị quan hệ (`Owner`, `Editor`, `Viewer` kế thừa từ Folder/Org) + token nhất quán `ZedToken`. | Phù hợp cho hệ thống tài liệu, workspace chia sẻ chéo phức tạp. |
-| **Microsoft Entra ID** | **RBAC + Conditional Access (ABAC) + PIM (JIT)** | Đánh giá tín hiệu rủi ro, thiết bị, vị trí *trước khi cấp token*; hỗ trợ **PIM** nâng quyền JIT. | Kiểm soát quyền từ tầng Identity Provider trước khi vào App. |
-| **Salesforce CRM** | **Layered: Profiles + Permission Sets (RBAC) + Role Hierarchy + Sharing Rules (ABAC/ReBAC)** | Phân tách *Object/Field-level* (Profile/Permission Set) với *Record-level* (Org-Wide Defaults, Role Hierarchy, Sharing Rules). | Không gộp quyền chức năng với quyền nhìn thấy bản ghi vào một chỗ. |
-| **SAP S/4HANA** | **Authorization Objects + PFCG Roles + SoD** | Gắn chặt Role với Transaction Code, Organizational Units (Company Code, Plant) và bộ kiểm soát **SoD** nghiêm ngặt. | Với hệ thống tài chính/kho, phải gắn quyền theo đơn vị hạch toán & SoD. |
-| **Keycloak (Open Source IAM)** | **OIDC/OAuth2 + RBAC + ABAC + UMA** | Hỗ trợ Token Claims, Fine-Grained Authorization Services và tích hợp chuẩn doanh nghiệp không khóa chặt vendor. | Phù hợp làm nền tảng IdP + Authorization tập trung nội bộ. |
+| **Cloud IAM & Verified Policy** | **Hybrid: RBAC + ABAC + PBAC** | Policy JSON gồm `Principal + Action + Resource + Condition` (ABAC); Policy Engine kiểm chứng toán học cho policy ứng dụng. | Tách rõ điều kiện ngữ cảnh (`Condition`) thay vì tạo quá nhiều Role. |
+| **Phân cấp Tổ chức (Hierarchy IAM)** | **Hierarchical RBAC + Conditions (ABAC)** | Thừa kế quyền theo cây tài nguyên `Organization → Group → Project → Resource`; hỗ trợ điều kiện hết hạn tạm thời (JIT). | Thiết kế cây đơn vị kế thừa giúp giảm công gán quyền từng cấp. |
+| **Cộng tác & Chia sẻ Đồ thị** | **ReBAC** | Mô hình hóa quyền thành đồ thị quan hệ (`Owner`, `Editor`, `Viewer` kế thừa từ Folder/Org) + token nhất quán nhân quả. | Phù hợp cho hệ thống tài liệu, workspace chia sẻ chéo phức tạp. |
+| **Identity & Conditional Access** | **RBAC + Conditional Access (ABAC) + JIT** | Đánh giá tín hiệu rủi ro, thiết bị, vị trí *trước khi cấp token*; hỗ trợ nâng quyền tạm thời JIT. | Kiểm soát quyền từ tầng Identity Provider trước khi vào App. |
+| **CRM / Multi-Level Sharing** | **Layered: Profiles + Permission Sets (RBAC) + Role Hierarchy + Sharing Rules** | Phân tách *Object/Field-level* với *Record-level* (Org-Wide Defaults, Role Hierarchy, Sharing Rules). | Không gộp quyền chức năng với quyền nhìn thấy bản ghi vào một chỗ. |
+| **Enterprise Back-Office / Kho vận** | **Authorization Objects + Roles + SoD** | Gắn chặt Role với mã chức năng, đơn vị tổ chức (Company Code, Unit) và bộ kiểm soát **SoD** nghiêm ngặt. | Với hệ thống tài chính/kho, phải gắn quyền theo đơn vị hạch toán & SoD. |
+| **Open Identity Platform** | **OIDC/OAuth2 + RBAC + ABAC + UMA** | Hỗ trợ Token Claims, Fine-Grained Authorization Services không khóa chặt vào nhà cung cấp cụ thể. | Phù hợp làm nền tảng IdP + Authorization tập trung. |
 
 ---
 

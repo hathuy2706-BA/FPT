@@ -1,9 +1,9 @@
-# Acceptance Criteria Template · BA Zone
+# Acceptance Criteria Template 
 
 > Format: Given-When-Then (Gherkin syntax)  
 > Tối thiểu 3 AC cho mỗi User Story: Happy path + Edge case + Negative path
 >
-> Template chuẩn của **BA Zone** · Digital School — by **Phúc NT**
+> Template chuẩn hóa Acceptance Criteria (Given-When-Then)
 
 ---
 
@@ -54,5 +54,5 @@
 - [ ] QA có thể viết test case từ AC này
 
 ---
-*BA Zone · Digital School — by Phúc NT*
+*Chuẩn thực hành INVEST + Gherkin*
 

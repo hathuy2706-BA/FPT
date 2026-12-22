@@ -1,7 +1,7 @@
 # Detection Logic — Intent Classification
 
-> Compiled by **Phúc NT** · BA Zone · bazone.org
-> *Reference for the Ask Why elicitation skill — Digital School edition*
+> Tài liệu tham chiếu Discovery & Elicitation
+> *Reference for the Ask Why elicitation skill — EdTech Platform edition*
 
 Use this when the user's wording is ambiguous. Each intent type lists signal
 phrases and the recommended first response.
@@ -19,8 +19,8 @@ support feature X".
 **First response:** ask about the underlying problem, the impacted user, and
 the success metric before discussing any feature details.
 
-**Digital School example:**
-> "We need a progress tracker on the Digital School platform."
+**EdTech Platform example:**
+> "We need a progress tracker on the EdTech Platform platform."
 > → Don't design the tracker yet. Ask: *What problem does the learner have
 > today? Are they unaware of their progress, unmotivated to continue, or
 > unable to communicate it to their employer?*
@@ -37,7 +37,7 @@ slow", "we keep getting support tickets about".
 **First response:** use 5-Whys to drill from symptom to root cause. Ask for
 frequency and business impact before proposing any fix.
 
-**Digital School example:**
+**EdTech Platform example:**
 > "Learners say the video player keeps buffering."
 > → Is the problem the video player, the CDN, the learner's connection,
 > or the file encoding? Frequency? Which courses? Which devices?
@@ -47,7 +47,7 @@ frequency and business impact before proposing any fix.
 ## 3. Operational Pain
 
 **Signals:** "the ops team spends hours doing", "manual reconciliation",
-"copy-paste between systems", "BA Zone admin team does this by hand every week".
+"copy-paste between systems", "Platform X admin team does this by hand every week".
 
 **Risk:** users have built workarounds — the real cost is hidden labour.
 
@@ -68,7 +68,7 @@ the workaround be productised, but a different solution may serve better.
 **First response:** ask why the workaround exists, what the original gap was,
 and what would happen if the workaround were removed tomorrow.
 
-**Digital School example:**
+**EdTech Platform example:**
 > "We track learner attendance in a Google Sheet."
 > → Why? Does the LMS not have this feature? Is it an export/integration
 > problem? Or is it because the ops team needs a custom view the LMS
@@ -93,7 +93,7 @@ solutions.
 
 **Signals:** user names a specific technology, platform, or feature pattern
 as the requirement. "We need AI", "build a recommendation engine",
-"add a chatbot to Digital School", "use blockchain for certificates".
+"add a chatbot to EdTech Platform", "use blockchain for certificates".
 
 **Risk:** stakeholder has skipped problem-discovery entirely.
 
@@ -114,7 +114,7 @@ confirmed the problem justifies that type of solution.
 ## 7. Business Objective
 
 **Signals:** "our OKR this quarter is", "leadership wants us to", "the board
-asked for", "Digital School's goal for H2 is".
+asked for", "EdTech Platform's goal for H2 is".
 
 **Risk:** objective is high-level; multiple feature paths could satisfy it.
 
@@ -174,5 +174,5 @@ This question is safe for any of the 10 intent types and surfaces the
 right classification naturally.
 
 ---
-*Compiled by **Phúc NT** · BA Zone · bazone.org*
-*Advanced signal detection and escalation logic covered in Digital School BA Advanced.*
+*Ask Why Elicitation Reference*
+*Advanced signal detection and escalation logic covered in EdTech Platform BA Advanced.*

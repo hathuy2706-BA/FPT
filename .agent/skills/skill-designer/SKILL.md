@@ -1,13 +1,13 @@
 ---
 name: skill-designer
-description: Bộ kỹ năng toàn diện dành cho UI/UX Designer tại FPT Telecom. Hợp nhất các chuẩn mực thiết kế giao diện doanh nghiệp (Enterprise SaaS & E-Commerce): Untitled UI PRO VARIABLES (v5.0), Bộ nhận diện thương hiệu 3 màu FPT (Xanh dương, Cam, Xanh lá), Hệ thống Design Tokens, Typography Times New Roman & Inter, Responsive Grid 1920px/Desktop/Mobile, và Chuẩn tiếp cận WCAG AA.
+description: Bộ kỹ năng toàn diện dành cho UI/UX Designer. Hợp nhất các chuẩn mực thiết kế giao diện doanh nghiệp (Enterprise SaaS & E-Commerce): Design System Variables, Bộ màu 3 màu chủ đạo (Xanh dương, Cam, Xanh lá), Hệ thống Design Tokens, Typography Times New Roman & Inter, Responsive Grid 1920px/Desktop/Mobile, và Chuẩn tiếp cận WCAG AA.
 ---
 
 # BỘ KỸ NĂNG UI/UX DESIGNER (SKILL-DESIGNER)
 
-> **Mã hiệu vai trò**: `DESIGN-CORE-FTEL`  
-> **Dự án**: FPT.VN E-Commerce & Customer Journey Design System  
-> **Hệ thống màu chủ đạo**: 3 màu nhận diện thương hiệu Logo FPT (Xanh dương `#0054A6` · Cam `#F26522` · Xanh lá `#009E49`)
+> **Mã hiệu vai trò**: `DESIGN-CORE`  
+> **Phạm vi**: Enterprise SaaS, E-Commerce & Customer Journey Design System  
+> **Hệ thống màu chủ đạo**: 3 màu chủ đạo (Xanh dương `#0054A6` · Cam `#F26522` · Xanh lá `#009E49`)
 
 ---
 
@@ -22,7 +22,7 @@ skill-designer/
 
 ---
 
-## 2. NGUYÊN TẮC THIẾT KẾ & BỘ NHẬN DIỆN THƯƠNG HIỆU FPT
+## 2. NGUYÊN TẮC THIẾT KẾ & HỆ THỐNG MÀU CHỦ ĐẠO
 
 ### A. Triết Lý Thiết Kế Cốt Lõi
 1. **Clarity First (Rõ Ràng Là Số 1)**: Giao diện phải truyền tải thứ bậc thông tin (Visual Hierarchy) ngay tức thì. Không để người dùng phải đoán.
@@ -30,10 +30,10 @@ skill-designer/
 3. **Accessibility by Default (Dễ Tiếp Cận Chuẩn WCAG AA)**: Độ tương phản an toàn, typography rõ ràng, không gây mỏi mắt.
 4. **Minimal but Expressive (Tối Giản Nhưng Đậm Nét)**: Dùng khoảng trắng (Whitespace) tinh tế, điểm nhấn màu sắc có chủ đích.
 
-### B. Bảng Màu 3 Màu Logo FPT (FPT Brand Trio)
-- **FPT Blue (Xanh dương - `#0054A6`)**: Chiếm 60% diện tích Header. Đại diện cho công nghệ, độ tin cậy và chuẩn mực kỹ thuật.
-- **FPT Orange (Cam - `#F26522`)**: Chiếm 20% điểm nhấn thị giác. Đại diện cho năng động, nhiệt huyết và sáng tạo.
-- **FPT Green (Xanh lá - `#009E49`)**: Chiếm 20% điểm nhấn thành công. Đại diện cho tăng trưởng, phản hồi tích cực và hoàn tất thành công.
+### B. Bảng Màu 3 Màu Chủ Đạo (Brand Color Trio)
+- **Primary Blue (Xanh dương - `#0054A6`)**: Chiếm 60% diện tích Header. Đại diện cho công nghệ, độ tin cậy và chuẩn mực kỹ thuật.
+- **Accent Orange (Cam - `#F26522`)**: Chiếm 20% điểm nhấn thị giác. Đại diện cho năng động, nhiệt huyết và sáng tạo.
+- **Success Green (Xanh lá - `#009E49`)**: Chiếm 20% điểm nhấn thành công. Đại diện cho tăng trưởng, phản hồi tích cực và hoàn tất thành công.
 
 ### C. Quy Chuẩn Typography & Spacing
 - **Typography**: 

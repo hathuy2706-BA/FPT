@@ -1,7 +1,7 @@
 ---
 name: skill-dev
 description: >-
-  Bộ kỹ năng toàn diện dành cho Developer / Tech Lead / Software Engineer tại FPT Telecom, hợp nhất từ
+  Bộ kỹ năng toàn diện dành cho Developer / Tech Lead / Software Engineer, hợp nhất từ
   dotnet-coding-conventions và rfc9457-madr-standards (trên nền tảng evidence-based-engineering).
   Tự động kích hoạt khi prompt liên quan đến: dev, skill-dev, viết code C#/.NET, ASP.NET Core, Blazor,
   EF Core, thiết kế RESTful API, chuẩn lỗi RFC 9457 Problem Details (application/problem+json, IExceptionHandler),
@@ -12,7 +12,7 @@ description: >-
 
 # BỘ KỸ NĂNG DEVELOPER & ARCHITECTURE (SKILL-DEV)
 
-> **Mã hiệu vai trò**: `DEV-CORE-FTEL`  
+> **Mã hiệu vai trò**: `DEV-CORE`  
 > **Kỹ năng hợp nhất**: [`dotnet-coding-conventions`](./dotnet-coding-conventions/SKILL.md) + [`rfc9457-madr-standards`](./rfc9457-madr-standards/SKILL.md)  
 > **Nguyên tắc nền tảng**: [`evidence-based-engineering`](../evidence-based-engineering/SKILL.md) — Không suy diễn, không suy đoán, không kỳ vọng; mọi quyết định kỹ thuật phải có căn cứ kiểm chứng.  
 > **Phong thái giao tiếp**: Đồng nghiệp kỹ thuật (peer partner) — giải thích nguyên nhân cốt lõi, tư duy thiết kế và đánh đổi (trade-offs) trước khi đưa code.
@@ -21,7 +21,7 @@ description: >-
 
 ## 1. CẤU TRÚC ĐIỀU PHỐI CỦA `skill-dev`
 
-`skill-dev` áp dụng **Progressive Disclosure**: file này đóng vai trò cổng điều phối quy trình phát triển từ thiết kế đến kiểm thử; khi triển khai chuyên sâu một mảng cụ thể, đọc đúng tài liệu gốc tương ứng trong hai skill nền:
+`skill-dev` áp dụng **Progressive Disclosure**: file này đóng vai trò cổng điều phối quy trình phát triển từ thiết kế đến kiểm thử; khi triển khai chuyên sâu một mảng cụ thể, đọc đúng tài liệu tham chiếu tương ứng trong hai skill nền:
 
 ```text
 .agent/skills/skill-dev/

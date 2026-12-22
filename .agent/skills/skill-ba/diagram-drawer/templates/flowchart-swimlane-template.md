@@ -29,7 +29,7 @@ flowchart TB
         Pay[2. Thanh toán online]
     end
 
-    subgraph DVKH["DVKH / FES"]
+    subgraph CSKH["CSKH / VẬN HÀNH"]
         direction TB
         Verify[3. Xác minh thông tin]
         Cancel[Hủy đơn hàng]
@@ -37,7 +37,7 @@ flowchart TB
 
     subgraph SYS["HỆ THỐNG TỰ ĐỘNG"]
         direction TB
-        CreateOrder[4. Tạo đơn hàng FTEL]
+        CreateOrder[4. Tạo đơn hàng nội bộ]
         CheckPayment{5. Kiểm tra thanh toán?}
         AutoApprove[6. Tự động duyệt HĐ]
         Billing[7. Phát hành hóa đơn]
@@ -95,7 +95,7 @@ flowchart TB
 
 | Làn (Vai trò) | Trách Nhiệm Chính | Hệ Thống Sử Dụng |
 | :--- | :--- | :--- |
-| **[Tên vai trò 1]** | Mô tả các công việc chính của vai trò này | Tên phần mềm/công cụ (Ví dụ: CRM, Inside) |
+| **[Tên vai trò 1]** | Mô tả các công việc chính của vai trò này | Tên phần mềm/công cụ nội bộ |
 | **[Tên vai trò 2]** | Mô tả các công việc chính của vai trò này | Tên phần mềm/công cụ |
 | **Hệ Thống** | Các bước xử lý tự động, đồng bộ dữ liệu | Hệ thống Core, API Gateways |
 

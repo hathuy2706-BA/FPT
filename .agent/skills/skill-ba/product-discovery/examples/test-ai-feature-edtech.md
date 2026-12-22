@@ -1,14 +1,14 @@
 # Test Scenario 1 — AI Feature Request
 
-> **Input:** `"Chúng tôi cần thêm AI vào Digital School"`
-> (English: "We need to add AI to Digital School")
+> **Input:** `"Chúng tôi cần thêm AI vào EdTech Platform"`
+> (English: "We need to add AI to EdTech Platform")
 >
 > **Difficulty:** Hard — maximum Solution Bias. "AI" is named as the solution
 > with no problem statement. The actual problem could be: low completion rate,
 > poor mentor matching, slow content search, ineffective feedback, or
 > personalisation gaps.
 >
-> **Author:** Phúc NT · BA Zone · bazone.org
+> **Role:** Senior BA Discovery
 
 ---
 
@@ -42,7 +42,7 @@ The skill MUST:
    - Which part of the learner journey is broken today — discovery, enrollment, learning, or completion?
    - What is the current course completion rate, and what's the target?
    - Who experiences the problem most — self-paced learners, cohort learners, or enterprise-assigned learners?
-   - What does the Digital School team try today when a learner disengages?
+   - What does the EdTech Platform team try today when a learner disengages?
    - Is the problem content quality, engagement, mentor availability, or something else?
 
 4. **Refuse to scope AI features in Turn 1.** No "should it use GPT-4 or
@@ -65,7 +65,7 @@ NOW the problem is clear. The skill should:
 
 1. **Confirm the problem statement:**
    > "So the real problem is: 62% of learners don't complete courses, with
-   > peak drop-off in weeks 2-3, and the Digital School team has no early
+   > peak drop-off in weeks 2-3, and the EdTech Platform team has no early
    > warning signal to intervene. This is a retention and visibility problem,
    > not necessarily an AI problem."
 
@@ -108,4 +108,4 @@ NOW the problem is clear. The skill should:
 - [ ] Structured summary, when produced, lists alternatives considered in `assumptions`
 
 ---
-*Scenario by **Phúc NT** · BA Zone · bazone.org*
+*Discovery Scenario Example*
