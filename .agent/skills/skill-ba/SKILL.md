@@ -19,6 +19,15 @@ Toàn bộ các kỹ năng nghiệp vụ BA được gom tập trung và phân l
 ```
 skill-ba/
 ├── SKILL.md                          # Tài liệu cổng điều phối toàn diện vai trò BA
+├── product-discovery/                # (Mới) Ask Why Elicitation: Intent, 5 tầng BABOK, chống Solution Bias
+│   ├── SKILL.md
+│   ├── references/
+│   └── templates/
+├── ba-copilot-pro/                   # (Mới - Bổ trợ kỹ thuật IT BA) Decision Table, State Matrix, API Mapping, CR Impact, 3-Lens Audit
+│   ├── SKILL.md
+│   ├── playbooks/
+│   ├── templates/
+│   └── scripts/
 ├── ba-senior/                        # Kỹ năng BA Senior: Khám phá bài toán, URD, SRS, giải pháp
 │   ├── SKILL.md
 │   ├── templates/                    # Mẫu URD, US template, PRD template
@@ -55,11 +64,21 @@ skill-ba/
 ## 2. BẢN ĐỒ KỸ NĂNG & QUY TRÌNH BA STEP-BY-STEP
 
 ```
-[1. Khám Phá & Phỏng Vấn] ──► [2. Viết URD/SRS] ──► [3. Vẽ Sơ Đồ BPMN/Flow] ──► [4. Viết User Story & AC] ──► [5. Xuất Sơ Đồ Figma]
-        (ba-senior)               (ba-senior)            (diagram-drawer)           (user-story-ac-writer)        (figma-bpmn-exporter)
+[0. Discovery & Ask Why] ──► [1. Phân Tích Hệ Thống & Audit] ──► [2. Viết URD/SRS] ──► [3. Vẽ Sơ Đồ BPMN/Flow] ──► [4. Viết User Story & AC] ──► [5. Xuất Sơ Đồ Figma]
+   (product-discovery)            (ba-copilot-pro: bổ trợ)         (ba-senior)            (diagram-drawer)           (user-story-ac-writer)        (figma-bpmn-exporter)
 ```
 
-### Bước 1: Khám Phá Bài Toán & Đặc Tả Nghiệp Vụ (`ba-senior`)
+### Bước 0: Khai Thác Yêu Cầu Đầu Vào (`product-discovery` — `ask-why-ba`)
+- **Tài liệu hướng dẫn**: [`product-discovery/SKILL.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/product-discovery/SKILL.md)
+- **Khi nào dùng**: Yêu cầu từ stakeholder còn mơ hồ, có dấu hiệu *Solution Bias*, hoặc cần rà soát đủ 5 tầng BABOK + bảng Known/Unknown trước khi viết URD/PRD.
+- **Nguyên tắc**: Chỉ làm khâu Discovery/Elicitation (3–5 câu hỏi/lượt), không tự sinh BRD/URD hay ghi đè template FPT.
+
+### Bước 1 (Bổ trợ kỹ thuật IT BA): Phân Tích Chuyên Sâu, Impact & Spec Audit (`ba-copilot-pro`)
+- **Tài liệu hướng dẫn**: [`ba-copilot-pro/SKILL.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/ba-copilot-pro/SKILL.md)
+- **Khi nào dùng**: Cần lập **Decision Table**, **State Transition Matrix**, **Data Dictionary**, **Cross-System API Field Mapping**, phát hiện `[CODE-DRIFT]`, đánh giá tác động **Change Request 6 chiều**, kiểm định spec qua **3-Lens Adversarial Audit**, đặc tả **AI/LLM feature**, hoặc chạy `scripts/check_traceability.py --strict` / `scripts/financial_case_calc.py`.
+- **Nguyên tắc cô lập**: Không thay thế template `.doc`/`.docx` của `ba-senior`, `diagram-drawer`, `user-story-ac-writer`, `skill-po`, `skill-qc`.
+
+### Bước 2: Khám Phá Bài Toán & Đặc Tả Nghiệp Vụ Chuẩn FPT (`ba-senior`)
 - **Tài liệu hướng dẫn**: [`ba-senior/SKILL.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/ba-senior/SKILL.md)
 - **Nội dung thực thi**:
   - Khám phá vấn đề kinh doanh thực sự (Root Cause), không chỉ nghe theo yêu cầu bề nổi.
@@ -69,23 +88,23 @@ skill-ba/
     - Toàn bộ nội dung sử dụng font `Times New Roman` (Tiêu đề 1 size 16 Bold, Tiêu đề 2 size 15 Bold, Tiêu đề 3 size 14 Bold, Nội dung size 13 Regular) theo User Rule 19.
     - Cố định bảng và mục lục trong sườn tài liệu, không tràn viền (User Rule 21).
 
-### Bước 2: Thiết Kế Sơ Đồ Nghiệp Vụ (`diagram-drawer`)
+### Bước 3: Thiết Kế Sơ Đồ Nghiệp Vụ (`diagram-drawer`)
 - **Tài liệu hướng dẫn**: [`diagram-drawer/SKILL.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/diagram-drawer/SKILL.md)
 - **Quy chuẩn bắt buộc (User Rule 16)**:
   - Tất cả các sơ đồ (Flowchart, BPMN 2.0, Sequence Diagram, State Machine) **bắt buộc phải sử dụng nền trắng (White background)**.
   - Phân định rõ các Swimlane (Khách hàng, Frontend fpt.vn, Backend API, CRM, Billing, Cổng thanh toán).
-
-### Bước 3: Xuất Sơ Đồ Lên Figma Board (`figma-bpmn-exporter`)
-- **Tài liệu hướng dẫn**: [`figma-bpmn-exporter/SKILL.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/figma-bpmn-exporter/SKILL.md)
-- **Nội dung thực thi**:
-  - Chạy script: `python3 .agent/skills/skill-ba/figma-bpmn-exporter/scripts/build_plugin.py`
-  - Load plugin vào Figma Desktop để chuyển đổi file SVG thành vector native editable trực tiếp trên Figma board của dự án.
 
 ### Bước 4: Viết User Story & Acceptance Criteria (`user-story-ac-writer`)
 - **Tài liệu hướng dẫn**: [`user-story-ac-writer/SKILL.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/user-story-ac-writer/SKILL.md)
 - **Quy chuẩn bắt buộc**:
   - Đảm bảo 6 tiêu chí **INVEST**: Independent (Độc lập), Negotiable (Có thể thương lượng), Valuable (Có giá trị), Estimable (Ước lượng được), Small (Vừa vặn trong sprint), Testable (Kiểm thử được).
   - Format Acceptance Criteria theo cú pháp Gherkin: `Given - When - Then` rõ ràng, có đầy đủ Happy Path, Edge Cases và Error Handling.
+
+### Bước 5: Xuất Sơ Đồ Lên Figma Board (`figma-bpmn-exporter`)
+- **Tài liệu hướng dẫn**: [`figma-bpmn-exporter/SKILL.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-ba/figma-bpmn-exporter/SKILL.md)
+- **Nội dung thực thi**:
+  - Chạy script: `python3 .agent/skills/skill-ba/figma-bpmn-exporter/scripts/build_plugin.py`
+  - Load plugin vào Figma Desktop để chuyển đổi file SVG thành vector native editable trực tiếp trên Figma board của dự án.
 
 ---
 
