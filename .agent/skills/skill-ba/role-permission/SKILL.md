@@ -9,7 +9,7 @@ description: >-
 > **Thuộc bộ kỹ năng**: `skill-ba` (Business Analysis Core)  
 > **Tham chiếu thực tế nội bộ**: [`references/ict-app-inventory-case-study.md`](references/ict-app-inventory-case-study.md) *(Mẫu Ma trận Phân quyền App Inventory ICT)*  
 > **Tham chiếu chuẩn quốc tế**: [`references/access-control-models.md`](references/access-control-models.md)  
-> **Template đặc tả**: [`templates/role-permission-spec-template.md`](templates/role-permission-spec-template.md)
+> **Bộ Template chuẩn theo từng mô hình**: `templates/Role-*.md` (xem Mục 3 bên dưới) & template tổng quát rút gọn [`templates/role-permission-spec-template.md`](templates/role-permission-spec-template.md)
 
 ---
 
@@ -105,10 +105,23 @@ Trước khi bàn giao đặc tả phân quyền cho Dev/QA hoặc nhúng vào U
 
 ---
 
-## 3. HƯỚNG DẪN SỬ DỤNG TÀI LIỆU THAM KHẢO TRONG SKILL
+## 3. BẢNG ĐIỀU PHỐI TÀI LIỆU & TEMPLATE CHUẨN THEO MÔ HÌNH
 
-| Khi bạn cần... | Đọc file này |
-| :--- | :--- |
-| Tra cứu đầy đủ các mô hình phân quyền ở các hệ thống lớn (NIST, Google Zanzibar, AWS Cedar, OPA, Entra, Salesforce, SAP, Keycloak, OAuth2, SoD, PAM/JIT...) để tư vấn kiến trúc hoặc chọn giải pháp | [`references/access-control-models.md`](references/access-control-models.md) |
-| Xem lại mẫu Ma trận Phân quyền, quy ước đặt tên quyền `O/X`, ràng buộc Data Scope & SoD từ tài liệu thực tế (`App Inventory ICT`) | [`references/ict-app-inventory-case-study.md`](references/ict-app-inventory-case-study.md) |
-| Soạn nhanh một bản đặc tả Role & Permission đầy đủ theo chuẩn BA để đưa vào Confluence, URD hoặc giao cho Dev/QA | [`templates/role-permission-spec-template.md`](templates/role-permission-spec-template.md) |
+Sau khi hoàn thành **Bước 1 (Chọn mô hình)**, mở đúng template tương ứng trong `templates/` để có đầy đủ các bước thực hiện, danh mục hạng mục bắt buộc và bảng đặc tả chi tiết:
+
+| Mô hình / Loại phân quyền | Template chuẩn tương ứng | Phạm vi áp dụng chính |
+| :--- | :--- | :--- |
+| **RBAC** *(NIST INCITS 359)* | [`templates/Role-RBAC.md`](templates/Role-RBAC.md) | Phân quyền theo Vai trò (Flat, Hierarchical, Constrained/SoD, Symmetric) + Data Scope cơ bản |
+| **ABAC** *(NIST SP 800-162)* | [`templates/Role-ABAC.md`](templates/Role-ABAC.md) | Thuộc tính 4 chiều (*Subject × Resource × Action × Environment*), PEP/PDP/PIP, `Deny-Overrides` |
+| **PBAC** *(Policy-as-Code)* | [`templates/Role-PBAC.md`](templates/Role-PBAC.md) | Chính sách khai báo tập trung (**OPA/Rego**, **AWS Cedar**, Cerbos), Invariants & GitOps lifecycle |
+| **ReBAC** *(Google Zanzibar)* | [`templates/Role-ReBAC.md`](templates/Role-ReBAC.md) | Đồ thị quan hệ lồng nhau (**OpenFGA**, **SpiceDB**), Tuples `object#relation@subject` & Consistency Token |
+| **Hybrid Đa Tầng** *(Hệ thống lớn)* | [`templates/Role-Hybrid.md`](templates/Role-Hybrid.md) | Kiến trúc lai 3 tầng (Gateway/Token → RBAC+SoD → ABAC/ReBAC Data Scope) & Multi-Tenant B2B |
+| **SoD, PAM & JIT** *(Quản trị & Đặc quyền)* | [`templates/Role-SoD-PAM-JIT.md`](templates/Role-SoD-PAM-JIT.md) | Static/Dynamic SoD (Maker-Checker), Vaulting, Just-In-Time Elevation & Break-Glass |
+| **OAuth2, Claims, CapBAC & Zero Trust** | [`templates/Role-OAuth2-ZeroTrust.md`](templates/Role-OAuth2-ZeroTrust.md) | API Scopes, JWT/OIDC Claims, Pre-signed Capability Token, NIST SP 800-207 (PEP/PE/PA) |
+| **MAC, DAC & ACL** *(Cổ điển / Bảo mật nhãn)* | [`templates/Role-MAC-DAC-ACL.md`](templates/Role-MAC-DAC-ACL.md) | Nhãn độ mật Bell-LaPadula/Biba (MAC), Owner Sharing (DAC), Access Control List (ACL) |
+| **TBAC & OrBAC** *(Quy trình & Đa tổ chức)* | [`templates/Role-TBAC-OrBAC.md`](templates/Role-TBAC-OrBAC.md) | Phân quyền theo trạng thái Workflow (TBAC) & trừu tượng hóa đa tổ chức (OrBAC) |
+| **Tổng quát rút gọn (Quick-Start)** | [`templates/role-permission-spec-template.md`](templates/role-permission-spec-template.md) | Bản mẫu gọn cho bài toán RBAC + Data Scope đơn giản |
+
+**Tài liệu nền tảng tham khảo thêm:**
+- Toàn bộ lý thuyết chuẩn quốc tế & so sánh hệ thống lớn: [`references/access-control-models.md`](references/access-control-models.md)
+- Mẫu Ma trận Phân quyền thực tế (`O/X`, `Domain_Entity_Action`, `SoD`, `Data Scope`): [`references/ict-app-inventory-case-study.md`](references/ict-app-inventory-case-study.md)

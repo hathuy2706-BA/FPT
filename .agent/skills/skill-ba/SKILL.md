@@ -121,4 +121,4 @@ skill-ba/
 - **Template URD mẫu**: `.agent/skills/skill-ba/ba-senior/templates/urd-template.md`
 - **Template User Story**: `.agent/skills/skill-ba/ba-senior/templates/templateus.doc` (và `us-template.md`)
 - **Template PRD chuẩn**: `.agent/skills/skill-ba/ba-senior/templates/prd_new.docx`
-- **Template Phân quyền (Role & Permission)**: `.agent/skills/skill-ba/role-permission/templates/role-permission-spec-template.md`
+- **Template Phân quyền (Role & Permission)**: `.agent/skills/skill-ba/role-permission/templates/` (`Role-RBAC.md`, `Role-ABAC.md`, `Role-PBAC.md`, `Role-ReBAC.md`, `Role-Hybrid.md`, `Role-SoD-PAM-JIT.md`, `Role-OAuth2-ZeroTrust.md`, `Role-MAC-DAC-ACL.md`, `Role-TBAC-OrBAC.md`)
