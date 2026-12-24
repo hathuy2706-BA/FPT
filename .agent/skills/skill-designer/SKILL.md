@@ -1,6 +1,6 @@
 ---
 name: skill-designer
-description: Bộ kỹ năng toàn diện dành cho UI/UX Designer tại FPT Telecom. Hợp nhất các chuẩn mực thiết kế giao diện doanh nghiệp (Enterprise SaaS & E-Commerce): Untitled UI PRO VARIABLES (v5.0), Bộ nhận diện thương hiệu 3 màu FPT (Xanh dương, Cam, Xanh lá), Hệ thống Design Tokens, Typography Times New Roman & Inter, Responsive Grid 1920px/Desktop/Mobile, và Chuẩn tiếp cận WCAG AA.
+description: Bộ kỹ năng toàn diện dành cho UI/UX Designer tại FPT Telecom. Hợp nhất các chuẩn mực thiết kế giao diện doanh nghiệp (Enterprise SaaS & E-Commerce): Untitled UI PRO VARIABLES (v5.0), Bộ nhận diện thương hiệu 3 màu FPT (Xanh dương, Cam, Xanh lá), Hệ thống Design Tokens, Typography Times New Roman & Inter, Responsive Grid 1920px/Desktop/Mobile, Chuẩn tiếp cận WCAG AA, và Thư viện Layout Blueprints cho Website, Mobile App, Slide Demo 16:9, Product Roadmap, SaaS Analytics Dashboard, Kanban & User Flow Wireframe.
 ---
 
 # BỘ KỸ NĂNG UI/UX DESIGNER (SKILL-DESIGNER)
@@ -16,8 +16,14 @@ description: Bộ kỹ năng toàn diện dành cho UI/UX Designer tại FPT Tel
 ```
 skill-designer/
 ├── SKILL.md                          # Tài liệu cổng điều phối vai trò UI/UX Designer
-└── core-designer/                    # Tài liệu đặc tả Design System chuẩn hóa tiếng Việt
-    └── design_md_CMS_VI.md           # Hướng dẫn chi tiết Untitled UI PRO VARIABLES (v5.0)
+├── core-designer/                    # Tài liệu đặc tả Design System chuẩn hóa tiếng Việt
+│   └── design_md_CMS_VI.md           # Hướng dẫn chi tiết Untitled UI PRO VARIABLES (v5.0)
+└── layouts/                          # Thư viện Layout Blueprints (Website, App, Slide Demo, PO/BA UI)
+    ├── SKILL.md                      # Cổng tra cứu chọn Layout Blueprint theo bài toán
+    ├── 01-website-landing-layouts.md # Website & SaaS Demo Showcase (Bento, Split Hero, Live Mockup)
+    ├── 02-mobile-app-layouts.md      # Mobile App (Discovery/Booking, Sticky Footer, Fintech Wallet)
+    ├── 03-slide-demo-layouts.md      # Slide Design Demo 16:9 (Cover, KPI Callouts, Device Walkthrough)
+    └── 04-po-ba-workspace-layouts.md # PO/BA Workspace (Roadmap Gantt/Swimlane, Analytics/CRM, Kanban, Wireflow)
 ```
 
 ---
@@ -49,5 +55,11 @@ skill-designer/
 
 ---
 
-## 3. TÀI LIỆU CHI TIẾT THAM KHẢO
-- Xem tài liệu đặc tả đầy đủ các Components (Buttons, Inputs, Badges, Tables, Cards, Modals, Responsive Strategy 1920px) tại: [`core-designer/design_md_CMS_VI.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-designer/core-designer/design_md_CMS_VI.md).
+## 3. TÀI LIỆU CHI TIẾT & THƯ VIỆN LAYOUT BLUEPRINTS
+- **Design System & Tokens (`Untitled UI PRO VARIABLES v5.0`)**: Xem đặc tả đầy đủ Components, Tokens, Responsive Strategy 1920px tại [`core-designer/design_md_CMS_VI.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-designer/core-designer/design_md_CMS_VI.md).
+- **Thư viện Layout Blueprints (`layouts/`)**:
+  - Cổng chọn nhanh Layout theo bài toán: [`layouts/SKILL.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-designer/layouts/SKILL.md)
+  - Website & SaaS Demo Showcase: [`layouts/01-website-landing-layouts.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-designer/layouts/01-website-landing-layouts.md)
+  - Mobile App (Discovery, Booking, Fintech): [`layouts/02-mobile-app-layouts.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-designer/layouts/02-mobile-app-layouts.md)
+  - Slide Design Demo 16:9: [`layouts/03-slide-demo-layouts.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-designer/layouts/03-slide-demo-layouts.md)
+  - PO & BA Workspace (Roadmap, Analytics/CRM Dashboard, Kanban, Wireflow): [`layouts/04-po-ba-workspace-layouts.md`](file:///Users/hathuy/Documents/FPT-1/.agent/skills/skill-designer/layouts/04-po-ba-workspace-layouts.md)
