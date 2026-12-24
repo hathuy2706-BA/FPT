@@ -97,7 +97,11 @@ Khi user yêu cầu đưa sơ đồ BPMN lên Figma board để lưu trữ/chia 
 - Các rule hệ thống đặt trong `<div class="alert-box">` hoặc bảng quy tắc nghiệp vụ với mã `BR-01`, `BR-02`...
 
 #### 7. Business Rules & Revision History
-- **Mã Business Rule chuẩn (Global Rule 23)**: Chỉ dùng đúng định dạng **`BR-01`, `BR-02`, ...**, tuyệt đối KHÔNG gắn thêm tiền tố/chữ cái khác (không dùng `CART-BR-01` hay `[MODULE]-BR-01`). Mỗi khi bắt đầu một bảng quy tắc nghiệp vụ của tính năng mới thì **reset lại từ `BR-01`**. Khi thêm/xóa/gộp rule trong bảng đó phải **cập nhật mọi cross-reference** trong tính năng tương ứng.
+- Business Rules (Global Rule 23): chỉ dùng `BR-01, BR-02...` (không thêm tiền tố; reset lại từ `BR-01` cho mỗi bảng nghiệp vụ mới).
+- **Quy chuẩn rã User Story, Acceptance Criteria & Feature Traceability trong PRD (Bắt buộc)**:
+  - Thứ tự `US` (Mục 6.1) và `AC` (Mục 6.2) phải đi **tuần tự theo từng Step hành trình người dùng** (VD: Login/Khởi tạo phiên ➔ Tạo mới/Chọn thêm ➔ Xem/Chỉnh sửa ➔ Thanh toán/Xác nhận ➔ Hoàn tất/Xử lý ngoại lệ), tránh xếp lộn xộn không tuân thủ trình tự thao tác.
+  - Mọi `AC` phải map đầy đủ 1-1 với `US` (không bỏ sót AC đã đặc tả khỏi bảng US, không khai báo AC trên US mà thiếu bảng AC tương ứng).
+  - Bảng `Feature & Requirement Traceability` (Mục 7.2) phải map khớp 100% với toàn bộ `US` bên trên (Mục 6) và toàn bộ danh mục tính năng `FR` chi tiết bên dưới (Mục 8).
 - Revision History: cập nhật mỗi lần sửa: ngày + tác giả (tên thực) + mô tả chi tiết thay đổi.
 
 #### 7b. Chỉnh sửa file .doc (HTML-based) an toàn

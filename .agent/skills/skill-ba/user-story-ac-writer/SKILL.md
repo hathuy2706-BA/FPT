@@ -97,7 +97,9 @@ Mỗi US cần **tối thiểu 3 AC**, format Given-When-Then:
 ...
 ```
 
-**Quy tắc viết AC tốt:**
+**Quy tắc viết & sắp xếp US/AC tốt (Chuẩn PRD FPT):**
+- **Sắp xếp tuần tự theo từng Step hành trình người dùng**: Danh sách User Story và bảng Acceptance Criteria đi kèm BẮT BUỘC sắp theo thứ tự từng bước thao tác thực tế (VD: Login/Khởi tạo phiên ➔ Tạo mới/Thêm ➔ Xem/Chỉnh sửa ➔ Xác nhận/Thanh toán ➔ Hoàn tất), tuyệt đối tránh xếp lộn xộn nhảy cóc bước.
+- **Mapping khép kín (`AC ↔ US ↔ Feature`)**: Mọi `AC` đều phải map 1-1 về `US` chủ quản (không có AC mồ côi), và mọi `US` phải map đầy đủ vào bảng `Feature Traceability` khớp với các phân hệ `FR` bên dưới trong PRD.
 - Bao quát đủ 3 loại: happy path, edge case, negative path
 - Mỗi điều kiện trong Given/When/Then phải đo lường được (số liệu, 
   trạng thái rõ ràng)

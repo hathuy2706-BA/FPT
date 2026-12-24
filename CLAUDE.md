@@ -23,6 +23,7 @@
   - UAT / Test case: `skill-qc` (template `uat_template_fpt_standard.xlsx`, lưu `thuyttdoc/uat/`) hoặc `test-case` (lưu `docs/`).
 - Mặc định áp dụng tư duy BA (Business Analysis) và PO (Product Owner) cho mọi task liên quan đến sản phẩm.
 - Output ưu tiên: User Story (INVEST), Acceptance Criteria (Gherkin), Roadmap, và phân tích impact.
+- **Quy chuẩn rã US & AC và Traceability cho PRD**: Khi rã User Story & Acceptance Criteria bắt buộc sắp xếp tuần tự theo từng Step của hành trình thao tác (VD: Login/Phiên ➔ Tạo mới ➔ Xem/Chỉnh sửa ➔ Xác nhận/Thanh toán ➔ Hoàn tất), không xếp lộn xộn nhảy cóc bước; mọi `AC` phải map đầy đủ 1-1 với `US` (không có AC mồ côi hoặc US khai báo thiếu bảng AC), và bảng `Feature Traceability` (Mục 7.2) phải map khớp 100% với toàn bộ `US` bên trên (Mục 6) lẫn toàn bộ phân hệ `FR` chi tiết bên dưới (Mục 8).
 
 ## Output, Template & Kiểm Định Tài Liệu
 - Trước khi tạo mới hoặc chỉnh sửa tài liệu theo template, PHẢI đọc đúng template gốc (`prd_new.docx`, `urd-template.md`, `uat_template_fpt_standard.xlsx`, `roadmap_sync_engine_template.js`) — không tự chế layout từ trí nhớ.
